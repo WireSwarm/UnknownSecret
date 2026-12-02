@@ -1,0 +1,173 @@
+/* Rôle : feuille racine, Tailwind 4 et les tokens (socle Graphanet et MasqIP : seule source des valeurs de style). */
+@import "tailwindcss";
+
+@theme static {
+  /* Police (arbitrage S1 : B1) : Inter embarquée, la plus proche de SF Pro, identique sur tout poste. */
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  /* Neutres ardoise bleutée de L1.9 gardés (S1 : C2), accent et couleurs aux valeurs système d'Apple. */
+  --color-surface: oklch(98% 0.005 250);
+  --color-panel: oklch(100% 0 0);
+  --color-ink: oklch(25% 0.02 250);
+  --color-muted: oklch(50% 0.02 250);
+  --color-line: oklch(88% 0.01 250);
+  --color-hair: oklch(25% 0.02 250 / 11%);
+  --color-fill: oklch(50% 0.02 250 / 10%);
+  --color-fill-strong: oklch(50% 0.02 250 / 20%);
+  --color-accent: #007aff;
+  --color-accent-soft: rgb(0 122 255 / 12%);
+  --color-accent-ink: #fff;
+  --color-danger: #ff3b30;
+  --color-glyph: #fff;
+  --color-tip: oklch(25% 0.02 250);
+  --color-tip-ink: oklch(98% 0.005 250);
+
+  --shadow-float: 0 8px 28px oklch(25% 0.03 250 / 14%), 0 0 0 0.5px oklch(25% 0.03 250 / 8%);
+  --shadow-card: 0 2px 6px oklch(25% 0.03 250 / 16%);
+
+  --text-2xs: 0.65rem;
+
+  /* Halos de fond : orange et framboise de la marque (même dégradé que le logo), très dilués (la marque ne pilote pas l'accent). */
+  --color-halo-a: oklch(72% 0.12 50 / 14%);
+  --color-halo-b: oklch(60% 0.15 10 / 10%);
+
+  /* Barres de défilement internes : pouce en capsule, discret au repos, plus net au survol et à la saisie. */
+  --color-scroll-thumb: oklch(45% 0.02 250 / 38%);
+  --color-scroll-thumb-hover: oklch(45% 0.02 250 / 60%);
+  --color-scroll-thumb-active: oklch(45% 0.02 250 / 78%);
+  --size-scroll: 0.75rem;
+  --size-scroll-pad: 0.1875rem;
+  --size-scroll-inset: 0.75rem;
+
+  /* Couleurs porteuses de sens, 4,5:1 sur --color-panel dans les deux thèmes (vérifié par styles.test.ts). */
+  --color-ok: oklch(50% 0.14 150);
+  --color-warn: oklch(52% 0.14 65);
+  --color-danger-ink: oklch(52% 0.22 25);
+}
+
+/* Sombre ardoise bleutée (L1.9 : D1, gardé en S1). `src/ui/theme.ts` pose toujours le thème résolu
+   en data-theme, mode système compris : un seul sélecteur suffit. Sans `:root` pour que la planche
+   (docs de design) puisse poser les deux thèmes côte à côte dans une même page. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface: oklch(20% 0.014 250);
+  --color-panel: oklch(25% 0.016 250);
+  --color-ink: oklch(93% 0.008 250);
+  --color-muted: oklch(70% 0.02 250);
+  --color-line: oklch(34% 0.016 250);
+  --color-hair: oklch(93% 0.008 250 / 12%);
+  --color-fill: oklch(70% 0.02 250 / 16%);
+  --color-fill-strong: oklch(70% 0.02 250 / 26%);
+  --color-accent: #0a84ff;
+  --color-accent-soft: rgb(10 132 255 / 24%);
+  --color-danger: #ff453a;
+  --color-tip: oklch(93% 0.008 250);
+  --color-tip-ink: oklch(20% 0.014 250);
+  --shadow-float: 0 10px 32px oklch(5% 0.02 250 / 50%), 0 0 0 0.5px oklch(93% 0.008 250 / 8%);
+  --shadow-card: 0 2px 6px oklch(5% 0.02 250 / 55%);
+  --color-halo-a: oklch(60% 0.12 50 / 16%);
+  --color-halo-b: oklch(45% 0.15 10 / 14%);
+  --color-scroll-thumb: oklch(78% 0.02 250 / 36%);
+  --color-scroll-thumb-hover: oklch(78% 0.02 250 / 58%);
+  --color-scroll-thumb-active: oklch(78% 0.02 250 / 78%);
+  --color-ok: oklch(78% 0.15 150);
+  --color-warn: oklch(80% 0.14 70);
+  --color-danger-ink: oklch(74% 0.17 25);
+}
+
+/* Verre (S1 : A2, Liquid Glass) : panneaux flottants translucides au-dessus du schéma. */
+.net-glass {
+  background: color-mix(in srgb, var(--color-panel) 72%, transparent);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: var(--shadow-float);
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Barres de défilement internes (toute zone qui défile sauf la page elle-même) : une seule recette.
+   Chromium et Safari : pseudo-éléments ; le pouce est une bordure transparente sur fond clippé, d'où sa marge.
+   Les coins arrondis du panneau sont épargnés par la marge de piste. Firefox : repli standard, sous @supports,
+   car dans Chromium récent scrollbar-color/-width désactiveraient les pseudo-éléments. */
+*:not(:root)::-webkit-scrollbar {
+  width: var(--size-scroll);
+  height: var(--size-scroll);
+  background: transparent;
+}
+*:not(:root)::-webkit-scrollbar-track,
+*:not(:root)::-webkit-scrollbar-corner {
+  background: transparent;
+  margin-block: var(--size-scroll-inset);
+  margin-inline: var(--size-scroll-inset);
+}
+*:not(:root)::-webkit-scrollbar-thumb {
+  background-color: var(--color-scroll-thumb);
+  background-clip: padding-box;
+  border: var(--size-scroll-pad) solid transparent;
+  border-radius: 999px;
+  min-height: 2rem;
+  min-width: 2rem;
+}
+*:not(:root)::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-scroll-thumb-hover);
+}
+*:not(:root)::-webkit-scrollbar-thumb:active {
+  background-color: var(--color-scroll-thumb-active);
+}
+@supports not selector(::-webkit-scrollbar) {
+  *:not(:root) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scroll-thumb-hover) transparent;
+  }
+}
+
+/* Fond d'écran : un halo discret aux teintes de la marque derrière le verre (le verre floute quelque chose). */
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(60rem 40rem at 8% -10%, var(--color-halo-a), transparent 70%),
+    radial-gradient(50rem 36rem at 100% 110%, var(--color-halo-b), transparent 70%),
+    var(--color-surface);
+  background-attachment: fixed;
+}
+
+/* Mouvement : entrée en fondu des vues et des toasts, coupée par prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .us-enter {
+    animation: us-rise 280ms ease-out both;
+  }
+  .us-toast {
+    animation: us-rise 200ms ease-out both;
+  }
+  @keyframes us-rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+/* Écran de démarrage de index.html : même fond que l'application, fondu à la sortie. */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  transition: opacity 300ms ease-out;
+}
+#splash[data-done] {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #splash {
+    transition: none;
+  }
+}

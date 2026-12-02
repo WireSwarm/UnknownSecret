@@ -36,9 +36,12 @@ bun run dev
 
 | Command | Description |
 |---|---|
-| `bun run dev` | Start the development server with HMR |
-| `bun run build` | Build the production bundle into `dist/` |
+| `bun run dev` | Start the development server with HMR (port 5187) |
+| `bun run build` | Build the production bundle into `dist/` (`UNKNOWNSECRET_BASE` sets the base path, default `/`) |
 | `bun run single` | Build the app into a single portable HTML file |
+| `bun run check` | Biome, TypeScript, header and dash checks |
+| `bun run test` | Unit tests (Vitest) |
+| `bun run e2e` | End-to-end tests (Playwright, port 5188) |
 
 ## Deployment
 

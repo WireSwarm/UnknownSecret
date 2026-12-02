@@ -1,0 +1,23 @@
+# Rôle : image, lancement manuel → image statique sur ghcr.io privé, taguée SHA, que l'ERP sert sous /secret/ (chantier ERP).
+# Wrappers bun run uniquement : build, smoke puis push, comme la CI de l'ERP.
+name: image
+on:
+  workflow_dispatch:
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - run: bun run docker:build
+      - run: bun run docker:smoke
+      # Déclenchement manuel seulement (M3 : décision sur le déclencheur après la bascule) : seul un lancement manuel produit un tag.
+      - if: github.event_name == 'workflow_dispatch'
+        run: bun run docker:push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
