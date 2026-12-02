@@ -1,4 +1,4 @@
-// Rôle : point d'entrée du cœur pur (sans React ni DOM), vide pour l'instant : le cœur arrive en M1.
+// Rôle : point d'entrée du cœur pur (sans React ni DOM) : génération, entropie, clés de stockage, configuration, préréglages, statistiques, cassage, vérification Unicode, historique, traductions.
 // Contrainte : `src/core` n'importe ni React, ni `src/ui`, ni `src/app` ; se teste sans navigateur.
 
 export {
@@ -10,6 +10,8 @@ export {
   type HierarchyId,
   isInDenyList,
 } from "./charsets";
+export * from "./config";
+export * from "./crack";
 export {
   BAR_LABEL_OFFSET_PX,
   BIGINT_LENGTH_LIMIT,
@@ -30,6 +32,24 @@ export {
   type GenerateResult,
   generatePassword,
 } from "./generate";
+export * from "./history";
+export * from "./i18n";
 export { buildPool, customCopies, type PoolParams } from "./pool";
+export * from "./presets";
 export { cryptoRandomInt, cryptoUint32, makeRandomInt, type RandomInt } from "./random";
-export { STORAGE_KEYS } from "./storage-keys";
+export * from "./stats";
+export * from "./storage-keys";
+// `RandomInt` y est déclaré localement : M1a l'exporte depuis `random.ts`, on ne le réexporte pas ici.
+export {
+  BASE_ALPHABET,
+  BASE_LENGTH,
+  type CheckSample,
+  checkFields,
+  generateBase,
+  newCheckSample,
+  pickSuffix,
+  REPLACEMENT_CHAR,
+  SPECIAL_SUFFIXES,
+  type UnicodeCheckField,
+  type UnicodeCheckFieldId,
+} from "./unicode-check";
