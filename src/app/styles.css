@@ -670,3 +670,918 @@ body {
   margin: 0;
   -webkit-appearance: none;
 }
+
+/* ==========================================================================================
+   Lot M2c : panneau Configuration, reproduction fidèle de l'origine (legacy/src/index.css et GeneratorPanel.jsx).
+   Chaque dimension est celle de l'origine, nommée ici ; seules les COULEURS passent par les tokens du socle :
+   les blancs translucides de l'origine deviennent l'encre du thème (`--color-ink`) au même taux de transparence,
+   l'indigo `--primary` devient l'accent bleu. Les couleurs porteuses de sens gardent leur teinte.
+   ========================================================================================== */
+:root {
+  /* Dimensions d'origine. */
+  --cfg-pad: 1.25rem;
+  --cfg-gap-section: 1.5rem;
+  --cfg-gap-grid: 2rem;
+  --cfg-title-size: 1.125rem;
+  --cfg-title-line: 1.75rem;
+  --cfg-title-track: -0.02em;
+  --cfg-btn-pad: 0.75rem 1.5rem;
+  --cfg-btn-radius: 14px;
+  --cfg-btn-ease: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --cfg-label-size: 0.75rem;
+  --cfg-label-track: 0.08em;
+  --cfg-ua-control-size: 13.3333px;
+  --cfg-ascii-pad: 1.25rem 0.5rem 1rem 0.5rem;
+  --cfg-ascii-radius: 8px;
+  --cfg-ascii-label-size: 0.65rem;
+  --cfg-check-radius: 0.5rem;
+  --cfg-check-box: 16px;
+  --cfg-check-box-radius: 4px;
+  --cfg-included-size: 13px;
+  --cfg-set-height: 40px;
+  --cfg-set-min: 110px;
+  --cfg-set-pad: 0 16px;
+  --cfg-set-size: 0.75rem;
+  --cfg-set-track: 0.05em;
+  --cfg-set-ease: all 0.2s ease;
+  --cfg-set-pct-size: 0.7em;
+  --cfg-set-pct-opacity: 0.75;
+  --cfg-set-hover-scale: 1.08;
+  --cfg-set-included-scale: 1.02;
+  --cfg-sub-title-size: 0.85rem;
+  --cfg-sub-title-track: 0.05em;
+  --cfg-card-radius: 0.5rem;
+  --cfg-secondary-pad: 0.15rem 0.25rem 0.15rem 0.875rem;
+  --cfg-secondary-radius: 6px;
+  --cfg-secondary-bar-width: 2px;
+  --cfg-secondary-bar-height: 70%;
+  --cfg-secondary-label-track: 0.06em;
+  --cfg-switch-w: 48px;
+  --cfg-switch-h: 28px;
+  --cfg-switch-knob: 22px;
+  --cfg-switch-inset: 2px;
+  --cfg-switch-travel: 20px;
+  --cfg-thumb: 24px;
+  --cfg-thumb-lift: -10px;
+  --cfg-track: 4px;
+  --cfg-input-pad: 0.6rem 1rem;
+  --cfg-input-pad-left: 2.2rem;
+  --cfg-input-pad-right-wide: 1.5rem;
+  --cfg-input-pad-right-conflict: 8rem;
+  --cfg-input-size: 0.875rem;
+  --cfg-input-radius: 10px;
+  --cfg-input-icon-left: 1rem;
+  --cfg-dupe-size: 10px;
+  --cfg-dupe-pad: 4px 8px;
+  --cfg-dupe-radius: 4px;
+  --cfg-warn-pad: 12px;
+  --cfg-warn-gap: 12px;
+  --cfg-warn-radius: 8px;
+  --cfg-help-pad: 1.25rem;
+  --cfg-help-w: 280px;
+  --cfg-help-radius: 12px;
+  --cfg-help-blur: 12px;
+  --cfg-help-gap: 5px;
+  --cfg-help-left-shift: 240px;
+  --cfg-help-margin: 10px;
+  --cfg-ghost-size-w: 2.5rem;
+  --cfg-ghost-percent-w: 2rem;
+  --cfg-fade-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Couleurs : l'encre du thème au taux de transparence des blancs de l'origine. */
+  --cfg-ink-90: color-mix(in srgb, var(--color-ink) 90%, transparent);
+  --cfg-ink-80: color-mix(in srgb, var(--color-ink) 80%, transparent);
+  --cfg-title: color-mix(in srgb, var(--color-ink) 50%, transparent);
+  --cfg-line-faint: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  --cfg-line: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  --cfg-line-strong: color-mix(in srgb, var(--color-ink) 20%, transparent);
+  --cfg-wash-faint: color-mix(in srgb, var(--color-ink) 3%, transparent);
+  --cfg-wash: color-mix(in srgb, var(--color-ink) 5%, transparent);
+  --cfg-wash-strong: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  --cfg-wash-badge: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  --cfg-help: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  --cfg-well: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  --cfg-secondary-label: color-mix(in srgb, var(--color-ink) 78%, transparent);
+  --cfg-accent-wash: color-mix(in srgb, var(--color-accent) 3%, transparent);
+  --cfg-accent-dash: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  --cfg-accent-line: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  --cfg-accent-line-included: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  --cfg-accent-line-hover: color-mix(in srgb, var(--color-accent) 70%, transparent);
+  --cfg-accent-fill-hover: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  --cfg-accent-fill-included: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  --cfg-accent-fill-child: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  --cfg-accent-ring: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  --cfg-accent-ghost-line: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  --cfg-glow-active: 0 0 15px color-mix(in srgb, var(--color-accent) 40%, transparent);
+  --cfg-glow-hover: 0 0 12px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  --cfg-glow-included: 0 0 8px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  --cfg-glow-switch: 0 0 10px color-mix(in srgb, var(--color-accent) 40%, transparent);
+  --cfg-secondary-hue: #4fd8ff;
+  --cfg-bar-from: color-mix(in srgb, var(--color-accent) 65%, transparent);
+  --cfg-bar-to: color-mix(in srgb, var(--cfg-secondary-hue) 35%, transparent);
+  --cfg-lift-glow: 0 32px 64px -20px color-mix(in srgb, var(--color-accent) 20%, transparent);
+  --cfg-lift: -8px;
+  /* Couleurs porteuses de sens : teinte d'origine (étiquette ASCII, badge « Inclus dans », conflit, avertissement). */
+  --cfg-ascii: var(--color-ok);
+  --cfg-ascii-glow: color-mix(in srgb, var(--cfg-ascii) 40%, transparent);
+  --cfg-included: oklch(48% 0.2 295);
+  --cfg-danger: #ef4444;
+  --cfg-danger-bg: color-mix(in srgb, var(--cfg-danger) 5%, transparent);
+  --cfg-danger-line: color-mix(in srgb, var(--cfg-danger) 30%, transparent);
+  --cfg-danger-btn: color-mix(in srgb, var(--cfg-danger) 15%, transparent);
+  --cfg-danger-btn-hover: color-mix(in srgb, var(--cfg-danger) 30%, transparent);
+  --cfg-danger-ink: oklch(45% 0.2 25);
+  --cfg-warn-bg: color-mix(in srgb, #eab308 10%, transparent);
+  --cfg-warn-line: color-mix(in srgb, #eab308 30%, transparent);
+  --cfg-warn-glow: 0 0 10px color-mix(in srgb, #eab308 5%, transparent);
+  --cfg-warn-icon: var(--color-caution);
+  --cfg-warn-title: var(--color-ink);
+  --cfg-warn-text: color-mix(in srgb, var(--color-caution) 80%, var(--color-ink));
+  --cfg-help-title: oklch(52% 0.22 350);
+  --cfg-help-hover: var(--color-info);
+  --cfg-help-hover-glow: color-mix(in srgb, var(--color-info) 60%, transparent);
+  --cfg-help-shadow:
+    0 20px 25px -5px oklch(25% 0.03 250 / 25%), 0 10px 10px -5px oklch(25% 0.03 250 / 12%);
+  --cfg-slider-track: color-mix(in srgb, var(--color-ink) 85%, transparent);
+  --cfg-slider-track-glow: 0 0 10px color-mix(in srgb, var(--color-ink) 20%, transparent);
+  --cfg-slider-thumb: var(--color-ink);
+  --cfg-slider-thumb-glow: 0 0 20px color-mix(in srgb, var(--color-ink) 35%, transparent);
+  --cfg-knob: #fff;
+}
+[data-theme="dark"] {
+  --cfg-well: rgb(0 0 0 / 20%);
+  --cfg-included: #a78bfa;
+  --cfg-danger-ink: #fca5a5;
+  --cfg-warn-title: #fef9c3;
+  --cfg-warn-text: rgb(254 240 138 / 80%);
+  --cfg-help-title: #f472b6;
+  --cfg-help-shadow: 0 20px 25px -5px rgb(0 0 0 / 40%), 0 10px 10px -5px rgb(0 0 0 / 20%);
+  --cfg-slider-thumb-glow: 0 0 20px color-mix(in srgb, var(--color-ink) 90%, transparent);
+  --cfg-ascii: #10b981;
+}
+
+.cfg-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--cfg-pad);
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: normal;
+}
+.cfg-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cfg-gap-section);
+}
+.cfg-row {
+  display: flex;
+  align-items: center;
+}
+.cfg-col {
+  display: flex;
+  flex-direction: column;
+}
+.cfg-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--cfg-title-size);
+  line-height: var(--cfg-title-line);
+  font-weight: 700;
+  letter-spacing: var(--cfg-title-track);
+}
+.cfg-title svg {
+  color: var(--color-accent);
+}
+.cfg-label {
+  text-transform: uppercase;
+  font-size: var(--cfg-label-size);
+  font-weight: 600;
+  letter-spacing: var(--cfg-label-track);
+  color: var(--color-muted);
+}
+.cfg-muted {
+  color: var(--color-muted);
+}
+.cfg-mono {
+  font-family: var(--font-secret);
+}
+.cfg-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.cfg-relaxed {
+  line-height: 1.625;
+}
+
+/* Bouton fantôme (Réinitialiser) : `.btn.btn-ghost` d'origine, avec text-xs (interligne 1rem) et survol accent. */
+.cfg-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  padding: var(--cfg-btn-pad);
+  border-radius: var(--cfg-btn-radius);
+  border: 1px solid var(--cfg-line);
+  background: var(--cfg-wash);
+  color: var(--color-ink);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1rem;
+  cursor: pointer;
+  transition: var(--cfg-btn-ease);
+}
+.cfg-btn-ghost:hover {
+  background: var(--cfg-wash-strong);
+  border-color: var(--cfg-line-strong);
+  transform: translateY(-2px);
+  color: var(--color-accent);
+}
+
+/* Longueur : valeur et maximum éditables au clic. */
+.cfg-length {
+  width: 100%;
+  margin-top: 1rem;
+}
+.cfg-length-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.cfg-length-value {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-secret);
+  font-weight: 700;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+.cfg-length-value:hover {
+  text-decoration: underline;
+}
+.cfg-max-value {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-secret);
+  color: var(--color-muted);
+  cursor: pointer;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.cfg-max-value:hover {
+  color: var(--color-accent);
+}
+.cfg-ghost-input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px dashed var(--cfg-accent-ghost-line);
+  color: var(--color-accent);
+  font-family: var(--font-secret);
+  font-size: var(--cfg-ua-control-size);
+  line-height: normal;
+  font-weight: bold;
+  width: var(--cfg-ghost-size-w);
+  text-align: center;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.cfg-ghost-input::-webkit-outer-spin-button,
+.cfg-ghost-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.cfg-ghost-input[data-plain] {
+  color: var(--color-accent);
+}
+.cfg-ghost-percent {
+  width: var(--cfg-ghost-percent-w);
+  text-align: center;
+}
+.cfg-percent {
+  font-weight: 700;
+  cursor: pointer;
+}
+.cfg-percent:hover {
+  text-decoration: underline;
+}
+
+/* Curseur : fil de 4 px et pouce de 24 px à halo (origine : `input[type=range]`). */
+input[type="range"].cfg-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  margin: 1rem 0;
+  font-size: var(--cfg-ua-control-size);
+}
+input[type="range"].cfg-range:focus {
+  outline: none;
+}
+input[type="range"].cfg-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+input[type="range"].cfg-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: var(--cfg-thumb);
+  width: var(--cfg-thumb);
+  border-radius: 50%;
+  background: var(--cfg-slider-thumb);
+  cursor: pointer;
+  box-shadow: var(--cfg-slider-thumb-glow);
+  margin-top: var(--cfg-thumb-lift);
+  transition: transform 0.1s;
+}
+input[type="range"].cfg-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+input[type="range"].cfg-range::-webkit-slider-runnable-track {
+  width: 100%;
+  height: var(--cfg-track);
+  cursor: pointer;
+  background: var(--cfg-slider-track);
+  border-radius: 2px;
+  box-shadow: var(--cfg-slider-track-glow);
+}
+input[type="range"].cfg-range::-moz-range-thumb {
+  height: var(--cfg-thumb);
+  width: var(--cfg-thumb);
+  border: none;
+  border-radius: 50%;
+  background: var(--cfg-slider-thumb);
+  cursor: pointer;
+  box-shadow: var(--cfg-slider-thumb-glow);
+}
+input[type="range"].cfg-range::-moz-range-track {
+  height: var(--cfg-track);
+  cursor: pointer;
+  background: var(--cfg-slider-track);
+  border-radius: 2px;
+  box-shadow: var(--cfg-slider-track-glow);
+}
+
+/* Groupe ASCII : encadré pointillé, étiquette verte, cinq cases. */
+.cfg-ascii {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+  position: relative;
+  width: 100%;
+  background: var(--cfg-accent-wash);
+  border: 1px dashed var(--cfg-accent-dash);
+  border-radius: var(--cfg-ascii-radius);
+  padding: var(--cfg-ascii-pad);
+}
+.cfg-ascii-label {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: var(--cfg-ascii-label-size);
+  color: var(--cfg-ascii);
+  text-shadow: 0 0 8px var(--cfg-ascii-glow);
+  user-select: none;
+}
+.cfg-checks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.cfg-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: var(--cfg-check-radius);
+  cursor: pointer;
+  border: 1px solid var(--cfg-line);
+  box-sizing: border-box;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.cfg-check:has(:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.cfg-check[data-checked] {
+  border-color: var(--cfg-accent-line);
+}
+.cfg-check[data-checked][data-included] {
+  border-color: var(--cfg-line);
+}
+.cfg-check:not([data-checked]):hover {
+  background: var(--cfg-wash-strong);
+}
+.cfg-check[data-included] {
+  opacity: 0.4;
+}
+.cfg-check-box {
+  width: var(--cfg-check-box);
+  height: var(--cfg-check-box);
+  min-width: var(--cfg-check-box);
+  flex-shrink: 0;
+  border: 2px solid var(--cfg-line-strong);
+  background-color: var(--cfg-well);
+  border-radius: var(--cfg-check-box-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  color: var(--color-accent-ink);
+}
+.cfg-check[data-checked] .cfg-check-box {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+.cfg-check[data-included] .cfg-check-box {
+  border-color: color-mix(in srgb, var(--color-ink) 15%, transparent);
+  background-color: color-mix(in srgb, var(--cfg-included) 15%, transparent);
+  color: color-mix(in srgb, var(--cfg-included) 70%, transparent);
+}
+.cfg-check-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+.cfg-check-text {
+  flex: 1;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  user-select: none;
+  color: var(--cfg-ink-90);
+}
+.cfg-included-badge {
+  position: absolute;
+  top: -10px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--cfg-included-size);
+  color: var(--cfg-included);
+  background: var(--cfg-wash-badge);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 1;
+  font-style: italic;
+  line-height: 1.4;
+}
+.cfg-included-badge svg {
+  flex-shrink: 0;
+}
+.cfg-included-badge strong {
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Jeux de caractères : capsules (états : actif, survolé, inclus, enfant). */
+.cfg-sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+.cfg-set {
+  height: var(--cfg-set-height);
+  min-width: var(--cfg-set-min);
+  padding: var(--cfg-set-pad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: revert;
+  font-size: var(--cfg-set-size);
+  letter-spacing: var(--cfg-set-track);
+  font-weight: 700;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: var(--cfg-set-ease);
+  background: var(--cfg-well);
+  color: var(--color-muted);
+  border: 1px solid var(--cfg-line);
+  transform: scale(1);
+}
+.cfg-set:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.cfg-set[data-look="child"] {
+  background: var(--cfg-accent-fill-child);
+  color: var(--cfg-ink-80);
+  border-color: var(--cfg-accent-line);
+}
+.cfg-set[data-look="included"] {
+  background: var(--cfg-accent-fill-included);
+  color: var(--cfg-ink-90);
+  border-color: var(--cfg-accent-line-included);
+  box-shadow: var(--cfg-glow-included);
+}
+.cfg-set[data-look="hover"] {
+  background: var(--cfg-accent-fill-hover);
+  color: var(--color-ink);
+  border-color: var(--cfg-accent-line-hover);
+  box-shadow: var(--cfg-glow-hover);
+}
+.cfg-set[data-look="active"] {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent);
+  box-shadow: var(--cfg-glow-active);
+}
+.cfg-set[data-scale="included"] {
+  transform: scale(var(--cfg-set-included-scale));
+}
+.cfg-set[data-scale="hover"] {
+  transform: scale(var(--cfg-set-hover-scale));
+}
+.cfg-set-inner {
+  display: flex;
+  align-items: center;
+}
+.cfg-set-pct {
+  font-size: var(--cfg-set-pct-size);
+  opacity: var(--cfg-set-pct-opacity);
+}
+.cfg-apple-glow {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-ink) 50%, transparent));
+}
+
+/* Options et avancé. */
+.cfg-sub-title {
+  text-transform: uppercase;
+  font-size: var(--cfg-sub-title-size);
+  letter-spacing: var(--cfg-sub-title-track);
+  color: var(--cfg-title);
+  font-weight: 600;
+}
+.cfg-options-title {
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--cfg-line);
+}
+.cfg-card {
+  padding: 0.75rem;
+  border-radius: var(--cfg-card-radius);
+  display: flex;
+  flex-direction: column;
+  background: var(--cfg-wash-faint);
+  border: 1px solid var(--cfg-line-faint);
+}
+.cfg-advanced-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  background: none;
+  border: none;
+  border-bottom: 1px dashed var(--cfg-line);
+  padding: 0 0 0.5rem;
+  font: revert;
+  color: var(--color-ink);
+}
+.cfg-advanced-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.cfg-advanced-toggle h3 {
+  font-family: inherit;
+  line-height: inherit;
+}
+.cfg-chevron {
+  color: var(--color-muted);
+  transition: transform 0.2s ease;
+}
+.cfg-chevron-open {
+  transform: rotate(180deg);
+}
+.cfg-advanced-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cfg-advanced-body {
+    animation: cfg-fade-in 0.2s ease;
+  }
+  @keyframes cfg-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Interrupteur : `.toggle-switch` d'origine (48 x 28, bouton rond de 22). */
+.cfg-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.cfg-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--cfg-switch-w);
+  height: var(--cfg-switch-h);
+  background: var(--cfg-wash-strong);
+  border-radius: 999px;
+  position: relative;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+  border: 1px solid var(--cfg-line);
+  flex-shrink: 0;
+  margin: 0;
+  font-size: var(--cfg-ua-control-size);
+}
+.cfg-switch::after {
+  content: "";
+  position: absolute;
+  top: var(--cfg-switch-inset);
+  left: var(--cfg-switch-inset);
+  width: var(--cfg-switch-knob);
+  height: var(--cfg-switch-knob);
+  background: var(--cfg-knob);
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
+}
+.cfg-switch:checked {
+  background: var(--color-accent);
+  box-shadow: var(--cfg-glow-switch);
+  border-color: transparent;
+}
+.cfg-switch:checked::after {
+  transform: translateX(var(--cfg-switch-travel));
+}
+.cfg-toggle:has(.cfg-switch:focus-visible) .cfg-switch {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.cfg-secondary {
+  position: relative;
+  padding: var(--cfg-secondary-pad);
+  background: var(--cfg-accent-wash);
+  border-radius: var(--cfg-secondary-radius);
+}
+.cfg-secondary::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--cfg-secondary-bar-width);
+  height: var(--cfg-secondary-bar-height);
+  background: linear-gradient(to bottom, var(--cfg-bar-from), var(--cfg-bar-to));
+  border-radius: 1px;
+}
+.cfg-secondary .cfg-label {
+  color: var(--cfg-secondary-label);
+  font-weight: 500;
+  letter-spacing: var(--cfg-secondary-label-track);
+}
+
+/* Champs : `.input-field` d'origine et les surcharges en ligne de chaque champ. */
+.cfg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.cfg-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.cfg-input-icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  left: var(--cfg-input-icon-left);
+  color: var(--color-muted);
+  z-index: 10;
+}
+.cfg-input-right {
+  position: absolute;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 0.5rem;
+}
+.cfg-input {
+  width: 100%;
+  padding: var(--cfg-input-pad);
+  padding-left: var(--cfg-input-pad-left);
+  border-radius: var(--cfg-input-radius);
+  background: var(--cfg-wash-faint);
+  border: 1px solid var(--cfg-line-faint);
+  color: var(--color-ink);
+  font-family: var(--font-secret);
+  font-size: var(--cfg-input-size);
+  line-height: normal;
+  transition: all 0.3s ease;
+  outline: none;
+}
+.cfg-input[data-wide] {
+  padding-right: var(--cfg-input-pad-right-wide);
+}
+.cfg-input[data-conflict] {
+  padding-right: var(--cfg-input-pad-right-conflict);
+  background: var(--cfg-danger-bg);
+  border-color: var(--cfg-danger-line);
+}
+.cfg-input:focus {
+  box-shadow: 0 0 0 4px var(--cfg-accent-ring);
+}
+.cfg-input::placeholder {
+  color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+}
+.cfg-field-hint {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  margin-top: 3px;
+  font-style: italic;
+}
+.cfg-dupe {
+  font: revert;
+  font-size: var(--cfg-dupe-size);
+  background: var(--cfg-danger-btn);
+  color: var(--cfg-danger-ink);
+  padding: var(--cfg-dupe-pad);
+  border-radius: var(--cfg-dupe-radius);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--cfg-danger-line);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.cfg-dupe:hover {
+  background: var(--cfg-danger-btn-hover);
+}
+.cfg-dupe:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.cfg-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cfg-warn-gap);
+  padding: var(--cfg-warn-pad);
+  border-radius: var(--cfg-warn-radius);
+  margin-top: 4px;
+  background: var(--cfg-warn-bg);
+  border: 1px solid var(--cfg-warn-line);
+  box-shadow: var(--cfg-warn-glow);
+}
+.cfg-warn > svg {
+  color: var(--cfg-warn-icon);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.cfg-warn h4 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--cfg-warn-title);
+  margin: 0;
+  letter-spacing: var(--cfg-title-track);
+}
+.cfg-warn p {
+  font-size: 0.75rem;
+  color: var(--cfg-warn-text);
+  line-height: 1.625;
+  margin: 0;
+}
+
+/* Popover d'aide : bouton info, bulle de verre de 280 px. */
+.cfg-help-wrap {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+}
+.cfg-help-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cfg-help);
+  transition: all 0.2s ease;
+  border-radius: 50%;
+  font-size: var(--cfg-ua-control-size);
+  font-weight: 400;
+}
+.cfg-help-btn:hover,
+.cfg-help-btn[data-open] {
+  color: var(--cfg-help-hover);
+}
+.cfg-help-btn:hover {
+  text-shadow: 0 0 8px var(--cfg-help-hover-glow);
+}
+.cfg-help-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.cfg-help-pop {
+  position: fixed;
+  width: var(--cfg-help-w);
+  z-index: 9999;
+  background: color-mix(in srgb, var(--color-panel) 70%, transparent);
+  backdrop-filter: blur(var(--cfg-help-blur));
+  -webkit-backdrop-filter: blur(var(--cfg-help-blur));
+  border: 1px solid var(--cfg-line-strong);
+  padding: var(--cfg-help-pad);
+  border-radius: var(--cfg-help-radius);
+  box-shadow: var(--cfg-help-shadow);
+  color: var(--color-ink);
+  line-height: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cfg-help-pop {
+    animation: cfg-pop-in 0.2s var(--cfg-fade-ease);
+  }
+  @keyframes cfg-pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+}
+.cfg-help-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  font: revert;
+}
+.cfg-help-close svg {
+  display: inline;
+  vertical-align: baseline;
+}
+.cfg-help-pop h4 {
+  margin: 0 0 0.5rem 0;
+  color: var(--cfg-help-title);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: var(--cfg-title-track);
+}
+.cfg-help-pop div {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+/* Carte parente : « survol forcé » tant que l'aide est ouverte (origine : `.glass-card.force-hover`, sans effet tant que la souris est dessus). */
+.net-glass[data-force-hover]:not(:hover) {
+  transform: translateY(var(--cfg-lift));
+  box-shadow: var(--cfg-lift-glow);
+}
+.net-glass:has(> [role="tabpanel"]) {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
