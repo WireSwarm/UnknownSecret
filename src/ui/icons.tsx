@@ -50,6 +50,11 @@ const PATHS = {
   activity: "M22 12h-4l-3 9L9 3l-3 9H2",
   "book-open": "M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z",
   "clipboard-check": "M9 4h6v3H9zM8 5.5H6v15h12v-15h-2M9 14l2 2 4-4",
+  // Lot M2c : panneau Configuration.
+  eraser: "M4 15l8-8 6 6-5 5H8zM8 20h12M9 10l6 6",
+  sparkles:
+    "M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6zM18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8zM18 3l.5 1.5L20 5l-1.5.5L18 7l-.5-1.5L16 5l1.5-.5z",
+  "shield-alert": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v4M12 15.5h.01",
 } as const;
 
 export type IconName = keyof typeof PATHS;
@@ -59,11 +64,16 @@ export function Icon({
   name,
   size = 20,
   filled = false,
+  strokeWidth = 1.75,
+  className,
 }: {
   name: IconName;
   size?: number;
   /** Pictogramme plein (étoile de favori). */
   filled?: boolean;
+  /** Épaisseur du trait (défaut 1,75). */
+  strokeWidth?: number;
+  className?: string;
 }) {
   return (
     <svg
@@ -72,7 +82,8 @@ export function Icon({
       viewBox="0 0 24 24"
       fill={filled ? "currentColor" : "none"}
       stroke="currentColor"
-      strokeWidth={1.75}
+      strokeWidth={strokeWidth}
+      className={className}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

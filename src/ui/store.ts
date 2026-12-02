@@ -108,7 +108,16 @@ export interface AppState {
   setUnicodeCheckOpen(open: boolean): void;
   /** « Limiter à 72 octets » : mode octets avec la cible 72 (`handleByteChange(72)`). */
   fixBcrypt(): void;
+  /**
+   * Lot M2c : glisser du curseur de longueur en cours (`isScrambling` de l'oracle). La carte de sortie lit `active`
+   * pour afficher le « scramble » (texte aléatoire ou puces de `length` caractères) ; le panneau Configuration l'allume
+   * à chaque mouvement du curseur et l'éteint quand un nouveau mot de passe arrive.
+   */
+  sliderDrag: SliderDrag;
+  setSliderDrag(sliderDrag: SliderDrag): void;
 }
+
+export type SliderDrag = { active: boolean; length: number };
 
 /** Fabrique un magasin sur les dépendances données (les tests passent des stockages en mémoire). */
 export function createAppStore(deps: StoreDeps) {
@@ -141,6 +150,7 @@ export function createAppStore(deps: StoreDeps) {
     result: { password: "", entropy: 0 },
     statsOpen: false,
     unicodeCheckOpen: false,
+    sliderDrag: { active: false, length: 0 },
 
     setLang: (next) => {
       local.set(STORAGE_KEYS.lang, serializeLanguage(next));
@@ -212,6 +222,7 @@ export function createAppStore(deps: StoreDeps) {
     toggleStats: () => set({ statsOpen: !get().statsOpen }),
     setUnicodeCheckOpen: (unicodeCheckOpen) => set({ unicodeCheckOpen }),
     fixBcrypt: () => set({ config: limitToBcrypt(get().config) }),
+    setSliderDrag: (sliderDrag) => set({ sliderDrag }),
   }));
 
   // Sauvegarde automatique : une tranche n'est réécrite que si elle a changé.
