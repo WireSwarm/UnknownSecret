@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { type ActiveSet, type Config, DEFAULT_CONFIG, parseConfig, SETS_ORDER } from "./config";
-import { legacyDefaultConfig, legacyPath } from "./legacy-oracle";
+import { fixturePath, readFixture } from "./parite.test-utils";
 import {
   advanceClearConfirm,
   applyPreset,
@@ -177,7 +177,7 @@ describe("import (GeneratorPanel.jsx:671-725)", () => {
   it("le configDiff reconstruit vaut { ...DEFAULT_CONFIG, ...configDiff } (même ordre de clés)", () => {
     const diff = { length: 7, targetByteSize: null, tokens: ["emojis"] };
     expect(JSON.stringify(rebuildConfig(diff))).toBe(
-      JSON.stringify({ ...legacyDefaultConfig(), ...diff }),
+      JSON.stringify({ ...readFixture<Record<string, unknown>>("config-default"), ...diff }),
     );
   });
   it("champ de configDiff invalide = défaut", () => {
@@ -360,12 +360,10 @@ describe("enregistrement, suppression, effacement, application", () => {
 describe("préréglages par défaut (GeneratorPanel.jsx:260-277)", () => {
   it("defaults.json est identique à celui de l'oracle", () => {
     const mine = readFileSync(new URL("./data/defaults.json", import.meta.url), "utf8");
-    expect(mine).toBe(readFileSync(legacyPath("data/default_presets/defaults.json"), "utf8"));
+    expect(mine).toBe(readFileSync(fixturePath("defaults"), "utf8"));
   });
   it("ids, noms, jeux et configurations comme l'oracle", () => {
-    const raw = JSON.parse(
-      readFileSync(legacyPath("data/default_presets/defaults.json"), "utf8"),
-    ) as {
+    const raw = JSON.parse(readFileSync(fixturePath("defaults"), "utf8")) as {
       name: string;
       activeSet: string | null;
       configDiff: Record<string, unknown>;

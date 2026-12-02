@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { legacyPath } from "./legacy-oracle";
+import { readFixture } from "./parite.test-utils";
 import {
   BASE_ALPHABET,
   BASE_LENGTH,
@@ -23,17 +23,12 @@ function seq(values: number[]) {
 }
 
 describe("alphabet et suffixes (UnicodeChecker.jsx:33-47)", () => {
-  const src = readFileSync(legacyPath("components/generator/UnicodeChecker.jsx"), "utf8");
+  const frozen = readFixture<{ alphabet: string; suffixes: string[] }>("unicode-check");
   it("même alphabet de base que l'oracle", () => {
-    const m = src.match(/const charset = '([^']+)'/);
-    expect(m?.[1]).toBe(BASE_ALPHABET);
+    expect(frozen.alphabet).toBe(BASE_ALPHABET);
   });
   it("mêmes 17 suffixes que l'oracle, dans le même ordre", () => {
-    const block = src.slice(
-      src.indexOf("const SPECIAL_SUFFIXES = ["),
-      src.indexOf("];", src.indexOf("const SPECIAL_SUFFIXES")),
-    );
-    const oracle = [...block.matchAll(/'([^']+)'/g)].map((m) => m[1]);
+    const oracle = frozen.suffixes;
     expect(oracle).toHaveLength(17);
     expect([...SPECIAL_SUFFIXES]).toEqual(oracle);
   });

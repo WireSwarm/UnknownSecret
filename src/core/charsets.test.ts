@@ -1,23 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { buildCharset, CHAR_SETS, getCharsetSizes, HIERARCHY, isInDenyList } from "./charsets";
-import { legacy } from "./oracle.test-utils";
+import { oracleCharsetProof, proof, readFixture } from "./parite.test-utils";
 
 const TOGGLES = ["lowercase", "uppercase", "numbers", "basic_symbols", "advanced_symbols"];
 
 describe("parité buildCharset avec l'oracle", () => {
   it("CHAR_SETS identique", () => {
-    expect({ ...CHAR_SETS }).toEqual(legacy.CHAR_SETS);
+    expect({ ...CHAR_SETS }).toEqual(readFixture<Record<string, string>>("charsets-sets"));
   });
 
   for (const level of HIERARCHY) {
     it(`jeu ${level} identique élément par élément`, () => {
-      expect(buildCharset({ tokens: [level] })).toEqual(legacy.buildCharset({ tokens: [level] }));
+      expect(proof(buildCharset({ tokens: [level] }))).toEqual(
+        oracleCharsetProof({ tokens: [level] }),
+      );
     });
   }
 
   it("tailles des jeux identiques", () => {
     const sizes = getCharsetSizes();
-    expect(sizes).toEqual(legacy.getCharsetSizes());
+    expect(sizes).toEqual(readFixture<Record<string, number>>("charsets-sizes"));
     console.info("tailles des jeux :", JSON.stringify(sizes));
   });
 
@@ -28,7 +30,7 @@ describe("parité buildCharset avec l'oracle", () => {
       const toggles = TOGGLES.filter((_, i) => mask & (1 << i));
       for (const level of levels) {
         const tokens = level ? [...toggles, level] : toggles;
-        expect(buildCharset({ tokens })).toEqual(legacy.buildCharset({ tokens }));
+        expect(proof(buildCharset({ tokens }))).toEqual(oracleCharsetProof({ tokens }));
         n++;
       }
     }
@@ -44,7 +46,7 @@ describe("parité buildCharset avec l'oracle", () => {
       [],
     ];
     for (const tokens of cases) {
-      expect(buildCharset({ tokens })).toEqual(legacy.buildCharset({ tokens }));
+      expect(proof(buildCharset({ tokens }))).toEqual(oracleCharsetProof({ tokens }));
     }
   });
 
@@ -57,7 +59,7 @@ describe("parité buildCharset avec l'oracle", () => {
       { tokens: ["alphanums"], includeChars: "é😀", excludeChars: "é0" },
       { tokens: ["lowercase", "numbers"], excludeChars: "abc123" },
     ];
-    for (const c of cases) expect(buildCharset(c)).toEqual(legacy.buildCharset(c));
+    for (const c of cases) expect(proof(buildCharset(c))).toEqual(oracleCharsetProof(c));
   });
 
   it("résultats sans doublon, un élément par point de code", () => {

@@ -42,13 +42,13 @@ import {
   toggleCheck,
   tokensFromChecks,
 } from "./config";
-import { legacyDefaultConfig } from "./legacy-oracle";
+import { readFixture } from "./parite.test-utils";
 
 const ALL_SETS: (ActiveSet | null)[] = [null, "ascii", ...SETS_ORDER];
 
 describe("DEFAULT_CONFIG (GeneratorPanel.jsx:78-99)", () => {
   it("a les mêmes clés, le même ordre et les mêmes valeurs que l'oracle", () => {
-    const oracle = legacyDefaultConfig();
+    const oracle = readFixture<Record<string, unknown>>("config-default");
     expect(Object.keys(DEFAULT_CONFIG)).toEqual(Object.keys(oracle));
     expect(JSON.stringify(DEFAULT_CONFIG)).toBe(JSON.stringify(oracle));
   });

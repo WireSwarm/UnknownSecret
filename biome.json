@@ -10,9 +10,9 @@
       "**",
       "!**/*.gen.ts",
       "!**/*.svg",
-      "!legacy",
       "!scripts/scan_unicode_ranges.js",
       "!src/core/data",
+      "!src/core/__fixtures__",
       "!src/app/fonts-noto.css"
     ]
   },

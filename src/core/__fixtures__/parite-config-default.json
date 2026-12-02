@@ -1,0 +1,28 @@
+{
+  "length": 50,
+  "tokens": [
+    "lowercase",
+    "uppercase",
+    "numbers",
+    "basic_symbols",
+    "advanced_symbols"
+  ],
+  "exclude": "",
+  "include": "",
+  "ensureCommon": true,
+  "maxPossible": 128,
+  "randomLength": false,
+  "lengthDeviation": 5,
+  "ensureMinAscii": false,
+  "minAsciiPercent": 5,
+  "customCharset": "",
+  "standardCharsetDisabled": false,
+  "customWeight": 0,
+  "isPostQuantum": false,
+  "targetByteSize": 72,
+  "lower": true,
+  "upper": true,
+  "numbers": true,
+  "basic": true,
+  "advanced": true
+}
