@@ -147,7 +147,7 @@ export function Header() {
   const choice = useTheme((s) => s.choice);
   const cycle = useTheme((s) => s.cycle);
   return (
-    <header className="net-glass relative z-20 flex items-center gap-3 rounded-full py-2 pr-3 pl-3 sm:pl-4">
+    <header className="net-glass absolute inset-x-6 top-6 z-20 flex items-center gap-3 rounded-full py-2 pr-3 pl-3 sm:pl-4">
       <img
         src={logoMark}
         alt=""

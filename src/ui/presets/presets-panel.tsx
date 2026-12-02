@@ -1,7 +1,6 @@
 // Rôle : carte des préréglages (parité P23 à P26) : « Configurations personnalisées » (importer, exporter, effacer à triple confirmation, sauvegarder, pastilles, suppression par Shift ou par bouton) puis « Configurations par défaut » (Basic, Extended, Full), import en conflit et glisser-déposer sur toute la page.
 // Contrainte : toute la logique vient de `src/core/presets.ts` et du magasin ; le préréglage actif est détecté par `findActivePresetId` (rien n'est allumé au premier lancement, Q6).
 import { type ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 
 import {
   DEFAULT_PRESETS,
@@ -16,9 +15,7 @@ import {
 } from "@/core";
 import { useT } from "../i18n";
 import { Icon } from "../icons";
-import { Button } from "../kit/button";
 import { GlassCard } from "../kit/glass-card";
-import { IconButton } from "../kit/icon-button";
 import { toast } from "../kit/toast";
 import { useApp } from "../store";
 import { type ClearLevel, createClearConfirm } from "./clear-confirm";
@@ -113,15 +110,30 @@ export function PresetsPanel() {
   const apply = (p: Preset) => loadPreset(p);
 
   return (
-    <GlassCard id="presets-glass-card" className="flex flex-col gap-6 p-6">
+    <GlassCard id="presets-glass-card" className="mt-4 flex flex-col gap-6 p-6 leading-[normal]">
       <h2 className="sr-only">{t("slot_presets")}</h2>
 
-      <section aria-labelledby="custom-configs-title" className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 id="custom-configs-title" className="flex items-center gap-2 text-lg font-bold">
-            <span className="text-accent">
-              <Icon name="save" size={18} />
-            </span>
+      <section
+        id="presets-section"
+        aria-labelledby="custom-configs-title"
+        className="relative flex flex-col gap-4"
+      >
+        {dragging && (
+          <div data-testid="preset-drop-overlay" id="preset-drop-overlay" className="fid-drop">
+            <div id="preset-drop-content" className="fid-drop-content">
+              <Icon name="import" size={32} className="opacity-80" />
+              <span className="fid-drop-title">{t("drop_json_import")}</span>
+              <span className="fid-drop-sub">{t("presets_added_to_list")}</span>
+            </div>
+          </div>
+        )}
+        {/* L'origine ne passe jamais à la ligne ; avec des préréglages (trois boutons) elle élargit la carte à 450 px sous 390 px
+            de large et fait déborder la page : dans ce seul cas, les boutons passent sous le titre. */}
+        <div
+          className={`flex items-center justify-between ${presets.length > 0 ? "flex-wrap gap-y-2" : ""}`}
+        >
+          <h3 id="custom-configs-title" className="fid-h3">
+            <Icon name="save" size={18} className="text-accent" />
             {t("custom_configurations")}
           </h3>
           <div className="flex items-center gap-2">
@@ -135,70 +147,80 @@ export function PresetsPanel() {
               onChange={onPick}
               className="hidden"
             />
-            <IconButton
-              icon="import"
-              label={t("import_presets_title")}
-              size={16}
-              className="h-8 w-10 rounded-full bg-fill hover:bg-fill-strong"
+            <button
+              type="button"
+              title={t("import_presets_title")}
+              aria-label={t("import_presets_title")}
+              className="us-btn us-btn-ghost us-focus leading-4 hover:text-accent!"
               onClick={() => fileInput.current?.click()}
-            />
-            <IconButton
-              icon="export"
-              label={t("export_presets_title")}
-              size={16}
+            >
+              <Icon name="import" size={14} />
+            </button>
+            <button
+              type="button"
+              title={t("export_presets_title")}
+              aria-label={t("export_presets_title")}
               disabled={presets.length === 0}
-              className="h-8 w-10 rounded-full bg-fill hover:bg-fill-strong"
+              className="us-btn us-btn-ghost us-focus leading-4 hover:text-accent! disabled:cursor-default!"
               onClick={() => downloadText(EXPORT_FILENAME, exportPresets(presets), EXPORT_MIME)}
-            />
+            >
+              <Icon name="export" size={14} />
+            </button>
             {presets.length > 0 && (
-              <Button
-                variant="soft"
+              <button
+                type="button"
                 data-testid="preset-clear"
                 data-level={clearLevel}
-                className={`h-8 px-3 text-xs ${clearLevel > 0 ? "text-danger-ink! ring-1 ring-danger/50" : ""}`}
+                className={`us-btn us-btn-ghost us-focus leading-4 ${clearLevel > 0 ? "text-danger-ink! border-danger/50!" : ""}`}
                 onClick={() => clearRef.current?.press()}
               >
                 {clearLabel}
-              </Button>
+              </button>
             )}
           </div>
         </div>
 
         {creating && (
-          <div className="us-enter flex w-full items-center gap-2">
-            <input
-              // biome-ignore lint/a11y/noAutofocus: le champ n'apparaît qu'après le clic sur « Sauvegarder », comme à l'origine.
-              autoFocus
-              value={name}
-              placeholder={t("preset_name_placeholder")}
-              aria-label={t("preset_name_placeholder")}
-              onChange={(e) => setName(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") submitName();
-              }}
-              className="us-focus h-10 flex-1 rounded-full border border-hair bg-fill px-4 text-sm text-ink placeholder:text-muted"
-            />
-            <IconButton
-              icon="check"
-              label={t("confirm_save")}
-              size={20}
-              className="size-10 text-muted! hover:text-ok!"
+          <div className="fid-name-row">
+            <div className="relative flex-1">
+              <input
+                // biome-ignore lint/a11y/noAutofocus: le champ n'apparaît qu'après le clic sur « Sauvegarder », comme à l'origine.
+                autoFocus
+                value={name}
+                placeholder={t("preset_name_placeholder")}
+                aria-label={t("preset_name_placeholder")}
+                onChange={(e) => setName(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") submitName();
+                }}
+                className="us-focus fid-name-input"
+              />
+            </div>
+            <button
+              type="button"
+              title={t("confirm_save")}
+              aria-label={t("confirm_save")}
+              className="us-icon-btn us-focus fid-confirm-save"
               onClick={submitName}
-            />
-            <IconButton
-              icon="trash"
-              label={t("cancel_save")}
-              size={18}
-              className="size-10 text-danger-ink!"
+            >
+              <Icon name="check" size={24} />
+            </button>
+            <button
+              type="button"
+              title={t("cancel_save")}
+              aria-label={t("cancel_save")}
+              className="us-icon-btn us-focus fid-cancel-save"
               onClick={() => {
                 setCreating(false);
                 setName("");
               }}
-            />
+            >
+              <Icon name="trash" size={18} />
+            </button>
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-6 p-1" data-testid="user-presets">
+        <div className="fid-chips" data-testid="user-presets">
           {presets.map((p) => (
             <PresetChip
               key={p.id}
@@ -215,36 +237,33 @@ export function PresetsPanel() {
             <button
               type="button"
               onClick={() => setCreating(true)}
-              className="us-focus flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-hair bg-fill px-4 text-muted transition-colors hover:text-ink"
+              className="us-focus fid-save-btn"
             >
               <Icon name="plus" size={16} />
-              <span className="text-xs font-semibold tracking-wider uppercase">
-                {t("save_current")}
-              </span>
+              <span className="fid-save-label">{t("save_current")}</span>
             </button>
           )}
         </div>
 
         {presets.length > 0 && (
-          <p
-            data-testid="shift-hint"
-            className={`mt-2 text-xs text-muted transition-opacity ${shift ? "invisible opacity-0" : "opacity-70"}`}
-          >
+          <p data-testid="shift-hint" className="fid-hint" data-shift={shift || undefined}>
             {t("hold_shift_pre")}
-            <kbd className="rounded bg-fill px-1.5 py-0.5 font-sans text-2xs">Shift</kbd>
+            <kbd className="fid-kbd">Shift</kbd>
             {t("hold_shift_post")}
           </p>
         )}
       </section>
 
-      <section aria-labelledby="default-configs-title" className="flex flex-col gap-4">
-        <h3 id="default-configs-title" className="flex items-center gap-2 text-lg font-bold">
-          <span className="text-accent">
-            <Icon name="settings" size={18} />
-          </span>
+      <section
+        id="default-presets-section"
+        aria-labelledby="default-configs-title"
+        className="flex flex-col gap-4"
+      >
+        <h3 id="default-configs-title" className="fid-h3">
+          <Icon name="sliders" size={18} className="text-accent" />
           {t("default_configurations")}
         </h3>
-        <div className="flex flex-wrap items-center gap-6 p-1" data-testid="default-presets">
+        <div id="default-presets-list" className="fid-chips" data-testid="default-presets">
           {DEFAULT_PRESETS.map((p) => (
             <PresetChip
               key={p.id}
@@ -256,22 +275,6 @@ export function PresetsPanel() {
           ))}
         </div>
       </section>
-
-      {dragging &&
-        // Portail : le verre (`backdrop-filter`) de la carte retiendrait une surcouche fixe dans ses bords.
-        createPortal(
-          <div
-            data-testid="preset-drop-overlay"
-            className="pointer-events-none fixed inset-0 z-40 grid place-items-center bg-surface/80 p-4 backdrop-blur-lg"
-          >
-            <div className="net-glass flex max-w-sm flex-col items-center gap-2 rounded-3xl border-2 border-dashed border-accent px-10 py-8 text-center text-accent">
-              <Icon name="import" size={32} />
-              <span className="text-base font-semibold">{t("drop_json_import")}</span>
-              <span className="text-xs text-muted">{t("presets_added_to_list")}</span>
-            </div>
-          </div>,
-          document.body,
-        )}
 
       {shownConflict && (
         <ImportConflictDialog

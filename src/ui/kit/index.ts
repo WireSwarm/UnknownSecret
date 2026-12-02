@@ -5,11 +5,9 @@ export { askConfirm, ConfirmDialog, ConfirmHost, type ConfirmOptions } from "./c
 export { copyText } from "./copy";
 export { Field } from "./field";
 export { GlassCard } from "./glass-card";
-export { HelpPopover } from "./help-popover";
 export { IconButton } from "./icon-button";
 export { Modal } from "./modal";
 export { Slider } from "./slider";
-export { Slot } from "./slot";
 export { Switch } from "./switch";
 export { toast } from "./toast";
 export { Toasts } from "./toasts";

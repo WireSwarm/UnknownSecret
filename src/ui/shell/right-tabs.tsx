@@ -5,7 +5,6 @@ import { ConfigPanel } from "../config/config-panel";
 import { HistoryPanel } from "../history/history-panel";
 import { useT } from "../i18n";
 import { Icon } from "../icons";
-import { Capsule } from "../kit/button";
 import { TABS, type Tab, useApp } from "../store";
 
 export function RightTabs() {
@@ -39,12 +38,8 @@ export function RightTabs() {
   ];
 
   return (
-    <aside className="flex min-h-[32rem] flex-col gap-2 wide:max-h-[calc(100dvh-9rem)]">
-      <div
-        role="tablist"
-        aria-label={t("right_panel_label")}
-        className="flex shrink-0 gap-1.5 px-1"
-      >
+    <aside className="fid-aside">
+      <div role="tablist" aria-label={t("right_panel_label")} className="fid-tabs">
         {tabs.map((x) => (
           <button
             key={x.id}
@@ -60,19 +55,19 @@ export function RightTabs() {
             data-testid={`tab-${x.id}`}
             onClick={() => setTab(x.id)}
             onKeyDown={(e) => move(e, x.id)}
-            className={`us-focus flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors ${tab === x.id ? "bg-accent text-accent-ink" : "bg-fill text-ink hover:bg-fill-strong"}`}
+            className="us-focus fid-tab"
           >
             <Icon name={x.icon} size={14} />
             {x.label}
             {x.id === "history" && count > 0 && (
-              <Capsule tone={tab === x.id ? "onAccent" : "strong"}>
-                <span data-testid="history-badge">{count}</span>
-              </Capsule>
+              <span className="fid-tab-badge" data-testid="history-badge">
+                {count}
+              </span>
             )}
           </button>
         ))}
       </div>
-      <div className="net-glass min-h-0 flex-1 overflow-hidden rounded-3xl">
+      <div className="net-glass fid-aside-card rounded-3xl border border-hair">
         <div
           role="tabpanel"
           id="panel-config"
@@ -87,7 +82,7 @@ export function RightTabs() {
           id="panel-history"
           aria-labelledby="tab-history"
           hidden={tab !== "history"}
-          className="h-full overflow-y-auto"
+          className="fid-hist-wrap"
         >
           <HistoryPanel />
         </div>

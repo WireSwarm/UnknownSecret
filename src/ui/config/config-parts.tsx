@@ -252,9 +252,10 @@ export function CfgHelp({ title, content }: { title: string; content: string }) 
       </button>
       {open &&
         createPortal(
-          // biome-ignore lint/a11y/noStaticElementInteractions: le survol de la bulle ne fait que retarder la fermeture (Échap et le bouton Fermer restent).
           <div
             ref={popover}
+            role="dialog"
+            aria-label={title}
             className="glass-popover cfg-help-pop"
             style={{ top: place.top, left: place.left }}
             onMouseEnter={cancelClose}

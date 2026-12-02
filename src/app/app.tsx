@@ -11,7 +11,7 @@ import { ShortcutsDialog } from "@/ui/shell/shortcuts-dialog";
 
 export function App() {
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-page flex-col gap-6 px-4 py-4">
+    <div className="flex min-h-dvh flex-col p-4">
       <Header />
       <Home />
       <GlobalEffects />

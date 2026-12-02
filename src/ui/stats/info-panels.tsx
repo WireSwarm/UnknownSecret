@@ -1,5 +1,5 @@
 // Rôle : panneaux d'information sous les cartes Bcrypt et Compatibilité : panneau bleu (explication) et panneau jaune (limite dépassée, risque de compatibilité) avec son bouton d'action.
-// Contrainte : textes par les clés d'origine ; le panneau jaune n'existe qu'avec le panneau bleu ouvert, comme à l'origine.
+// Contrainte : textes par les clés d'origine ; le panneau jaune n'existe qu'avec le panneau bleu ouvert, comme à l'origine ; tailles de `PasswordStats.jsx`.
 import { useT } from "../i18n";
 import { Icon, type IconName } from "../icons";
 
@@ -18,23 +18,17 @@ export function InfoPanel({
 }) {
   const t = useT();
   return (
-    <section
-      id={id}
-      aria-label={title}
-      className="us-fade-in flex items-start gap-3 rounded-xl border border-info/25 bg-info/10 p-3"
-    >
-      <span className="mt-0.5 shrink-0 text-info">
-        <Icon name={icon} size={18} />
-      </span>
+    <section id={id} aria-label={title} className="fid-fade fid-info">
+      <Icon name={icon} size={18} className="fid-info-icon" />
       <div className="min-w-0 flex-1">
-        <h4 className="text-sm font-bold text-ink">{title}</h4>
-        <p className="mt-1 text-xs leading-normal text-muted">{text}</p>
+        <h4>{title}</h4>
+        <p>{text}</p>
       </div>
       <button
         type="button"
         aria-label={t("about_close")}
         onClick={onClose}
-        className="us-focus flex size-6 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:text-ink"
+        className="us-focus fid-info-close"
       >
         <Icon name="close" size={14} />
       </button>
@@ -58,21 +52,17 @@ export function WarnPanel({
   actionTestId: string;
 }) {
   return (
-    <section
-      id={id}
-      aria-label={title}
-      className="us-fade-in flex flex-col gap-1.5 rounded-xl border border-caution/25 bg-caution/10 p-3"
-    >
-      <h5 className="flex items-center gap-1.5 text-xs font-bold text-caution">
+    <section id={id} aria-label={title} className="fid-fade fid-warn">
+      <div className="fid-warn-head">
         <Icon name="warn" size={14} />
-        {title}
-      </h5>
-      <p className="text-2xs leading-snug text-ink">{text}</p>
+        <h5>{title}</h5>
+      </div>
+      <p>{text}</p>
       <button
         type="button"
         data-testid={actionTestId}
         onClick={onAction}
-        className="us-focus mt-1 self-start rounded-full border border-caution/40 bg-caution/15 px-3 py-1 text-2xs font-semibold text-caution transition-colors hover:bg-caution/25"
+        className="us-focus fid-warn-btn"
       >
         {action}
       </button>
