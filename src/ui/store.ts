@@ -81,6 +81,15 @@ export interface AppState {
   clearHistory(): void;
   requestRegenerate(): void;
   requestCopy(): void;
+  /** Dernier mot de passe copié (mémoire de la session, jamais enregistrée) : sert à n'ajouter qu'une fois à l'historique. */
+  lastCopied: string | null;
+  /**
+   * À appeler à chaque copie du mot de passe affiché : la PREMIÈRE copie d'un mot de passe donné l'ajoute à
+   * l'historique, les suivantes ne font rien. Rend `true` si une entrée a été ajoutée.
+   */
+  recordCopy(password: string, entropy: number): boolean;
+  /** À appeler à chaque génération : le nouveau mot de passe n'a pas encore été copié (`setHasBeenCopied(false)`, l'oracle). */
+  resetCopied(): void;
 }
 
 /** Fabrique un magasin sur les dépendances données (les tests passent des stockages en mémoire). */
@@ -108,6 +117,7 @@ export function createAppStore(deps: StoreDeps) {
     tab: "config",
     regenerateRequests: 0,
     copyRequests: 0,
+    lastCopied: null,
 
     setLang: (next) => {
       local.set(STORAGE_KEYS.lang, serializeLanguage(next));
@@ -143,6 +153,14 @@ export function createAppStore(deps: StoreDeps) {
     clearHistory: () => set({ history: clearKeepingFavorites(get().history) }),
     requestRegenerate: () => set({ regenerateRequests: get().regenerateRequests + 1 }),
     requestCopy: () => set({ copyRequests: get().copyRequests + 1 }),
+    recordCopy: (password, entropy) => {
+      const already = get().lastCopied === password;
+      set({ lastCopied: password });
+      if (already) return false;
+      get().addCopied({ password, entropy, timestamp: deps.now(), alreadyCopied: false });
+      return true;
+    },
+    resetCopied: () => set({ lastCopied: null }),
   }));
 
   // Sauvegarde automatique : une tranche n'est réécrite que si elle a changé.

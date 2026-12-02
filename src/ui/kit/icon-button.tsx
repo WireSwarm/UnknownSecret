@@ -9,6 +9,7 @@ export function IconButton({
   label,
   pressed,
   size = 18,
+  filled,
   className = "",
   type = "button",
   ...rest
@@ -17,6 +18,7 @@ export function IconButton({
   label: string;
   pressed?: boolean;
   size?: number;
+  filled?: boolean;
 }) {
   return (
     <button
@@ -27,7 +29,7 @@ export function IconButton({
       className={`us-focus flex size-8 shrink-0 items-center justify-center rounded-full transition-colors disabled:pointer-events-none disabled:opacity-50 ${pressed ? "bg-accent-soft text-accent" : "text-ink hover:bg-fill"} ${className}`}
       {...rest}
     >
-      <Icon name={icon} size={size} />
+      <Icon name={icon} size={size} filled={filled} />
     </button>
   );
 }

@@ -67,3 +67,15 @@ describe.each([
     expect(contrast(value as string, theme["--color-panel"] as string)).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+// Lot M2e : l'étoile de favori est un composant graphique porteur de sens, seuil de 3:1 (WCAG 1.4.11) sur le panneau.
+describe.each([
+  ["clair", light],
+  ["sombre", dark],
+] as const)("contraste du favori en thème %s", (_name, theme) => {
+  it("fav tient 3:1 sur le panneau", () => {
+    const value = theme["--color-fav"];
+    expect(value, "--color-fav manque").toBeDefined();
+    expect(contrast(value as string, theme["--color-panel"] as string)).toBeGreaterThanOrEqual(3);
+  });
+});
