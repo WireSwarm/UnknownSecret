@@ -168,6 +168,18 @@ test("chaque scénario a son aide", async ({ page }) => {
   await open(page, { config: { targetByteSize: null, length: 8 } });
   await openStats(page);
   await expect(page.getByTestId("scramble")).toHaveCount(0, { timeout: 10_000 });
+  // Cause de l'instabilité : l'entrée échelonnée de la section (retard de 450 ms, 0,8 s) déplace le bouton d'aide après que
+  // Playwright l'a jugé stable ; le pointeur le quitte, et l'aide, qui se ferme 600 ms hors survol, disparaît avant l'assertion
+  // quand la machine est chargée. On attend donc la fin des animations finies avant de cliquer.
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every(
+        (a) =>
+          a.playState !== "running" ||
+          a.effect?.getComputedTiming().iterations === Number.POSITIVE_INFINITY,
+      ),
+  );
   await page
     .getByTestId("crack-offline-fast")
     .getByRole("button", { name: "Aide", exact: true })

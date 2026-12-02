@@ -142,7 +142,10 @@ test.describe("copie, historique, régénération, octets", () => {
     context,
   }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    // Horloge de la page figée avant le clic : les 2 s de « Copié ! » ne dépendent plus de la charge de la machine.
+    await page.clock.install();
     await open(page);
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
     const secret = await current(page);
     const copyButton = page.getByTestId("copy-button");
     await expect(copyButton).toHaveText("Copier");
@@ -153,9 +156,10 @@ test.describe("copie, historique, régénération, octets", () => {
     await expect
       .poll(() => copyButton.evaluate((el) => getComputedStyle(el).color))
       .toBe("rgb(16, 185, 129)");
-    await page.waitForTimeout(1000);
+    await page.clock.runFor(1000);
     await expect(copyButton).toHaveText("Copié !");
-    await expect(copyButton).toHaveText("Copier", { timeout: 2000 });
+    await page.clock.runFor(1100);
+    await expect(copyButton).toHaveText("Copier");
     // Une seule entrée, même après une seconde copie du même mot de passe.
     expect(await store<number>(page, "s.history.length")).toBe(1);
     await copyButton.click();

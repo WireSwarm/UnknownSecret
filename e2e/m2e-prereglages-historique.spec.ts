@@ -286,7 +286,7 @@ test.describe("préréglages", () => {
     const overlay = page.getByTestId("preset-drop-overlay");
     await expect(overlay).toHaveCount(0);
 
-    // Glisser sans lâcher : la surcouche s'ouvre sur toute la fenêtre.
+    // Glisser sans lâcher : la surcouche s'ouvre sur la section « Configurations personnalisées » (comme à l'origine).
     await page.evaluate(() => {
       const dt = new DataTransfer();
       dt.items.add(new File(["[]"], "x.json", { type: "application/json" }));
@@ -298,10 +298,10 @@ test.describe("préréglages", () => {
     await expect(overlay).toContainText("Déposer un fichier JSON pour importer");
     await expect(overlay).toContainText("Les préréglages seront ajoutés à votre liste");
     const box = await overlay.boundingBox();
-    const viewport = page.viewportSize();
-    expect(box?.width).toBe(viewport?.width);
-    expect(box?.height).toBe(viewport?.height);
-    // Aucun texte de la page ne traverse la surcouche : le texte est dans un panneau en verre au centre.
+    const section = await page.locator("#presets-section").boundingBox();
+    expect(box?.width).toBeCloseTo(section?.width ?? 0, 0);
+    expect(box?.height).toBeCloseTo(section?.height ?? 0, 0);
+    // Aucun texte de la page ne traverse la surcouche : fond assez opaque et flou, le texte reste lisible.
     const covers = await page.evaluate(() => {
       const o = document.querySelector('[data-testid="preset-drop-overlay"]');
       const hint = document.querySelector('[data-testid="user-presets"]');
