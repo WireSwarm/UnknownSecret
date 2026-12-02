@@ -1,5 +1,5 @@
 // Rôle : e2e du lot M2d : statistiques, Bcrypt, Compatibilité, analyse zxcvbn (calcul réel et raccourci), post-quantique, vérification Unicode en trois étapes et copie.
-// Contrainte : la configuration se pose par le stockage local avant chargement ; le mot de passe affiché est celui de l'affichage provisoire (`provisional-password`).
+// Contrainte : la configuration se pose par le stockage local avant chargement ; le mot de passe se lit dans la carte de sortie après avoir cliqué sur l'œil (masqué, il n'est pas dans le DOM).
 import { expect, type Page, test } from "@playwright/test";
 
 import { DEFAULT_CONFIG } from "../src/core/config";
@@ -17,13 +17,18 @@ async function open(page: Page, seed: Seed = {}) {
     }
   }, params);
   await page.goto("/");
-  await expect(page.getByTestId("provisional-password")).not.toBeEmpty();
+  await expect(page.getByTestId("password-field")).not.toHaveAttribute("data-length", "0");
 }
 
 // Le magasin de l'application, lu et piloté depuis la page (le serveur de dev sert les mêmes modules).
 const storeModule = "/src/ui/store.ts";
-const password = (page: Page) => page.getByTestId("provisional-password").innerText();
-const openStats = (page: Page) => page.getByTestId("provisional-stats").click();
+const password = async (page: Page) => {
+  if (!(await page.getByTestId("password-text").count())) {
+    await page.getByTestId("toggle-visibility").click();
+  }
+  return page.getByTestId("password-text").innerText();
+};
+const openStats = (page: Page) => page.getByTestId("toggle-stats").click();
 const times = (page: Page) =>
   page.locator('[data-testid^="crack-"][data-testid$="-value"]').allInnerTexts();
 

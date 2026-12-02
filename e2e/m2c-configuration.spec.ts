@@ -17,7 +17,19 @@ const params = (page: Page) =>
     JSON.parse(localStorage.getItem("unknownsecret.params") ?? "null"),
   ) as Promise<Params>;
 const cfg = async (page: Page) => (await params(page)).config;
-const password = (page: Page) => page.getByTestId("provisional-password").innerText();
+const password = async (page: Page) => {
+  // Le mot de passe est masqué par défaut : on l'affiche par l'œil avant de le lire.
+  if (!(await page.getByTestId("password-text").count())) {
+    await page.getByTestId("toggle-visibility").click();
+  }
+  return page.getByTestId("password-text").innerText();
+};
+// Mot de passe réellement généré (magasin) : pendant le glisser, l'écran montre le scramble, pas le mot de passe.
+const generated = (page: Page) =>
+  page.evaluate(async (module) => {
+    const { useApp } = await import(/* @vite-ignore */ module as string);
+    return useApp.getState().result.password as string;
+  }, "/src/ui/store.ts");
 const adv = (page: Page) => page.locator("#advanced-title");
 const openAdvanced = async (page: Page) => {
   await adv(page).click();
@@ -121,7 +133,7 @@ test.describe("curseur", () => {
     page,
   }) => {
     await toLengthMode(page, 60);
-    const before = await password(page);
+    const before = await generated(page);
     const start = await thumbAt(page, 60 / 128);
     await page.mouse.move(start.x, start.y);
     await page.mouse.down();
@@ -129,13 +141,13 @@ test.describe("curseur", () => {
     await page.mouse.move(mid.x, mid.y, { steps: 6 });
     await expect(page.locator("#config-portal-content")).toHaveAttribute("data-scramble", "true");
     expect((await cfg(page)).length).toBe(60);
-    expect(await password(page)).toBe(before);
+    expect(await generated(page)).toBe(before);
     const shown = Number(await page.locator("#current-length-val").innerText());
     expect(shown).toBeGreaterThan(60);
     await page.mouse.up();
     await expect.poll(async () => (await cfg(page)).length).toBe(shown);
     await expect(page.locator("#config-portal-content")).toHaveAttribute("data-scramble", "false");
-    expect(await password(page)).not.toBe(before);
+    expect(await generated(page)).not.toBe(before);
     expect([...(await password(page))].length).toBe(shown);
   });
 
@@ -148,12 +160,12 @@ test.describe("curseur", () => {
 
   test("clavier : la génération part au relâchement de la touche", async ({ page }) => {
     await toLengthMode(page, 60);
-    const before = await password(page);
+    const before = await generated(page);
     await page.locator("#length-slider").focus();
     await page.keyboard.down("ArrowRight");
     await expect(page.locator("#length-slider")).toHaveValue("61");
     expect((await cfg(page)).length).toBe(60);
-    expect(await password(page)).toBe(before);
+    expect(await generated(page)).toBe(before);
     await page.keyboard.up("ArrowRight");
     await expect.poll(async () => (await cfg(page)).length).toBe(61);
     await expect(page.locator("#config-portal-content")).toHaveAttribute("data-scramble", "false");

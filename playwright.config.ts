@@ -1,5 +1,5 @@
 // Rôle : config Playwright, parcours e2e contre le serveur Vite lancé par Playwright.
-// Contrainte : chromium seul, port 5188 (le 5187 reste le serveur de dev ; jamais 5173, 5174, 5176, 5180, 5183).
+// Contrainte : chromium pour tout, Firefox pour les tests @firefox seulement, port 5188 (le 5187 reste le serveur de dev ; jamais 5173, 5174, 5176, 5180, 5183).
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 5188;
@@ -15,6 +15,12 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"], baseURL: `http://localhost:${PORT}` },
+    },
+    {
+      // Firefox : seulement les tests étiquetés @firefox (masquage et inspection, bugs 1 et 2), pour ne pas alourdir le reste.
+      name: "firefox",
+      grep: /@firefox/,
+      use: { ...devices["Desktop Firefox"], baseURL: `http://localhost:${PORT}` },
     },
   ],
   webServer: {
