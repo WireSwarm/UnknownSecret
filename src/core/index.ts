@@ -31,5 +31,5 @@ export {
   generatePassword,
 } from "./generate";
 export { buildPool, customCopies, type PoolParams } from "./pool";
-export { cryptoRandomInt, cryptoUint32, type RandomInt } from "./random";
+export { cryptoRandomInt, cryptoUint32, makeRandomInt, type RandomInt } from "./random";
 export { STORAGE_KEYS } from "./storage-keys";
