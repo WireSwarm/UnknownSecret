@@ -55,7 +55,9 @@ function contrast(foreground: string, background: string): number {
 }
 
 // Les couleurs de texte porteuses de sens, plus le texte atténué.
-const TEXT_TOKENS = ["ok", "warn", "danger-ink", "muted"].map((name) => `--color-${name}`);
+const TEXT_TOKENS = ["ok", "warn", "danger-ink", "caution", "info", "muted"].map(
+  (name) => `--color-${name}`,
+);
 
 describe.each([
   ["clair", light],

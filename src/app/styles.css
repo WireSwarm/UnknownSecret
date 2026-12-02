@@ -59,6 +59,9 @@
   --color-fav: oklch(62% 0.16 85);
   --shadow-glow: 0 0 1.25rem var(--color-accent-soft);
   --shadow-bar: 0 0 0.5rem var(--color-accent);
+  /* Lot M2d : jaune « prudence » (#FACC15 d'origine) et bleu « information » (#60A5FA d'origine), texte 4,5:1 sur le panneau. */
+  --color-caution: oklch(52% 0.12 90);
+  --color-info: oklch(50% 0.17 255);
 }
 
 /* Sombre ardoise bleutée (L1.9 : D1, gardé en S1). `src/ui/theme.ts` pose toujours le thème résolu
@@ -90,6 +93,8 @@
   --color-warn: oklch(80% 0.14 70);
   --color-danger-ink: oklch(74% 0.17 25);
   --color-fav: oklch(86% 0.17 95);
+  --color-caution: oklch(86% 0.16 95);
+  --color-info: oklch(76% 0.12 250);
 }
 
 /* Verre (S1 : A2, Liquid Glass) : panneaux flottants translucides au-dessus du schéma. */
@@ -236,5 +241,82 @@ body {
 @media (prefers-reduced-motion: reduce) {
   #splash {
     transition: none;
+  }
+}
+
+/* Lot M2d : repli des statistiques (grille 0fr vers 1fr, ressort d'origine), panneaux d'information, entrées échelonnées. */
+.us-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 400ms ease,
+    visibility 0s linear 500ms;
+}
+.us-collapse[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s, 0s, 0s;
+}
+.us-collapse > div {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .us-collapse {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* `spectacularEntrance` d'origine : 0,8 s, retard échelonné de 350 à 650 ms, état de départ tenu pendant le retard. */
+  .us-spectacular-1,
+  .us-spectacular-2,
+  .us-spectacular-3,
+  .us-spectacular-4 {
+    animation: us-spectacular 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .us-spectacular-1 {
+    animation-delay: 350ms;
+  }
+  .us-spectacular-2 {
+    animation-delay: 450ms;
+  }
+  .us-spectacular-3 {
+    animation-delay: 550ms;
+  }
+  .us-spectacular-4 {
+    animation-delay: 650ms;
+  }
+  @keyframes us-spectacular {
+    0% {
+      opacity: 0;
+      transform: translateY(30px) scale(0.9);
+      filter: blur(10px);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(-5px) scale(1.03);
+      filter: blur(0);
+    }
+    75% {
+      transform: translateY(3px) scale(0.98);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  /* `fadeIn` d'origine : ouverture d'un panneau d'information. */
+  .us-fade-in {
+    animation: us-fade-in 300ms ease both;
+  }
+  @keyframes us-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
   }
 }

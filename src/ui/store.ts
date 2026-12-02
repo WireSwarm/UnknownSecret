@@ -6,6 +6,8 @@ import {
   type ActiveSet,
   addCopiedPassword,
   applyPreset,
+  buildActiveGroups,
+  buildPool,
   type Config,
   type CopiedPassword,
   clearKeepingFavorites,
@@ -13,9 +15,12 @@ import {
   defaultConfig,
   deleteEntry,
   deletePreset,
+  type GenerateResult,
+  generatePassword,
   type HistoryEntry,
   type Language,
   LEGACY_STORAGE_KEYS,
+  limitToBcrypt,
   makeHistoryId,
   type Preset,
   type PresetId,
@@ -61,6 +66,12 @@ export interface AppState {
   /** Compteurs de demandes : les écrans de sortie les observent (régénérer, copier) sans que la coquille les connaisse. */
   regenerateRequests: number;
   copyRequests: number;
+  /** Mot de passe courant (tranche minimale du lot M2d ; la carte de sortie du lot M2b la reprend). */
+  result: GenerateResult;
+  /** Statistiques dépliées (bouton statistiques de la carte de sortie ; fermées par défaut). */
+  statsOpen: boolean;
+  /** Carte « Vérification de compatibilité Unicode » dépliée. */
+  unicodeCheckOpen: boolean;
 
   setLang(lang: Language): void;
   setTab(tab: Tab): void;
@@ -90,6 +101,13 @@ export interface AppState {
   recordCopy(password: string, entropy: number): boolean;
   /** À appeler à chaque génération : le nouveau mot de passe n'a pas encore été copié (`setHasBeenCopied(false)`, l'oracle). */
   resetCopied(): void;
+  /** Génère un mot de passe depuis la configuration courante (garde anti-course par compteur, comme l'oracle). */
+  generate(): Promise<void>;
+  setStatsOpen(open: boolean): void;
+  toggleStats(): void;
+  setUnicodeCheckOpen(open: boolean): void;
+  /** « Limiter à 72 octets » : mode octets avec la cible 72 (`handleByteChange(72)`). */
+  fixBcrypt(): void;
 }
 
 /** Fabrique un magasin sur les dépendances données (les tests passent des stockages en mémoire). */
@@ -103,6 +121,8 @@ export function createAppStore(deps: StoreDeps) {
     deps.navigatorLanguage,
   );
   deps.onLanguage?.(lang);
+
+  let generationId = 0;
 
   const store = create<AppState>()((set, get) => ({
     lang,
@@ -118,6 +138,9 @@ export function createAppStore(deps: StoreDeps) {
     regenerateRequests: 0,
     copyRequests: 0,
     lastCopied: null,
+    result: { password: "", entropy: 0 },
+    statsOpen: false,
+    unicodeCheckOpen: false,
 
     setLang: (next) => {
       local.set(STORAGE_KEYS.lang, serializeLanguage(next));
@@ -161,6 +184,34 @@ export function createAppStore(deps: StoreDeps) {
       return true;
     },
     resetCopied: () => set({ lastCopied: null }),
+    generate: async () => {
+      const current = ++generationId;
+      const { config } = get();
+      const result = await generatePassword(
+        {
+          length: config.length,
+          charset: buildPool(config),
+          mandatoryChars: config.include,
+          ensureRobustness: config.ensureCommon,
+          activeGroups: buildActiveGroups(config),
+          randomizeLength: config.randomLength,
+          lengthDeviation: config.lengthDeviation,
+          ensureMinAscii: config.ensureMinAscii,
+          minAsciiPercent: config.minAsciiPercent,
+          targetByteSize: config.targetByteSize,
+          excludeChars: config.exclude,
+        },
+        deps.rng,
+      );
+      // Garde anti-course : un tirage plus récent a pris la main pendant l'attente.
+      if (current !== generationId) return;
+      // Un nouveau tirage n'a pas encore été copié (`setHasBeenCopied(false)` de l'oracle).
+      set({ result, lastCopied: null });
+    },
+    setStatsOpen: (statsOpen) => set({ statsOpen }),
+    toggleStats: () => set({ statsOpen: !get().statsOpen }),
+    setUnicodeCheckOpen: (unicodeCheckOpen) => set({ unicodeCheckOpen }),
+    fixBcrypt: () => set({ config: limitToBcrypt(get().config) }),
   }));
 
   // Sauvegarde automatique : une tranche n'est réécrite que si elle a changé.
@@ -180,6 +231,19 @@ export function createAppStore(deps: StoreDeps) {
   return store;
 }
 
+/**
+ * Génère au démarrage, à chaque changement de configuration (comme l'oracle) et à chaque demande de
+ * régénération (raccourci `r`, palette). Rend la fonction d'arrêt.
+ */
+export function startAutoGenerate(store: ReturnType<typeof createAppStore>): () => void {
+  void store.getState().generate();
+  return store.subscribe((state, prev) => {
+    if (state.config !== prev.config || state.regenerateRequests !== prev.regenerateRequests) {
+      void state.generate();
+    }
+  });
+}
+
 /** Magasin de l'application, branché sur le navigateur (stockages tolérants, `crypto` pour les identifiants). */
 export const useApp = createAppStore({
   local: browserStore("local"),
@@ -191,3 +255,5 @@ export const useApp = createAppStore({
     if (typeof document !== "undefined") document.documentElement.lang = lang;
   },
 });
+
+startAutoGenerate(useApp);

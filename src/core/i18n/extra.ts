@@ -69,6 +69,11 @@ export const frExtra = {
   confirm_cancel: "Annuler",
   toast_dismiss: "Fermer la notification",
   copy_failed: "Copie impossible",
+
+  // Lot M2d : états des cartes lus par les lecteurs d'écran (la couleur seule ne suffit pas) et marque de l'affichage provisoire.
+  stat_state_ok: "Sans risque",
+  stat_state_caution: "Prudence",
+  provisional_label: "Affichage provisoire",
 } as const;
 
 /** Libellés anglais des mêmes textes : le texte anglais d'origine, tel qu'il était en dur. */
@@ -132,4 +137,8 @@ export const enExtra = {
   confirm_cancel: "Cancel",
   toast_dismiss: "Dismiss notification",
   copy_failed: "Copy failed",
+
+  stat_state_ok: "No risk",
+  stat_state_caution: "Caution",
+  provisional_label: "Provisional display",
 } as const;
