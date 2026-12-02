@@ -80,5 +80,6 @@ Le reste de l'inventaire §6 (points 3, 4, 9 à 20) : reproduit à l'identique, 
 - [x] Phase 1 : spec `docs/specs/refonte.md` écrite (2026-12-02), 13 questions en §11 avec défauts, le chantier avance avec les défauts. Constat : `g s` est pris par `/stock` dans l'ERP, défaut `g u`
 - [ ] Phase 1 : catalogue visuel à produire après les captures, puis à arbitrer par Arnaud (bloque M2b à M2e, pas M1 ni M2a)
 - [x] M0 socle (2026-12-02) : PR #2 mergée. Socle MasqIP, ancien code dans `legacy/` (oracle de parité, à retirer en fin de M2), `CLAUDE.md`, base `UNKNOWNSECRET_BASE`, ports 5187 (dev) et 5188 (e2e), `single` conservé, docker build et smoke OK, push ghcr non fait
-- [~] M1 cœur : M1a (`feat/m1a-generation`, worktree `~/UnknownSecret-wt/m1a`) et M1b (`feat/m1b-etat`, worktree `~/UnknownSecret-wt/m1b`) lancés en sous-agents le 2026-12-02, PR à relire et merger
+- [x] M1 cœur (2026-12-02) : M1a (PR #3) et M1b (PR #4) mergées, 247 tests verts. Génération portée à l'identique de l'oracle puis C1, C2, C3 ; parité et comportements surprenants reproduits sans correction dans `src/core/PARITE.md` (10 points) et `src/core/PARITE-ETAT.md` (Q14 à Q25), à soumettre à Arnaud. Piège : `import * as z from "zod"` (l'export nommé `z` est `undefined` sous Vitest)
+- [~] M2a coquille : sous-agent lancé le 2026-12-02 (`feat/m2a-coquille`, worktree `~/UnknownSecret-wt/m2a`), PR à relire et merger
 - [ ] M2 interface (lots M2a à M2f de la spec §10) · M3 image · M4 ERP
