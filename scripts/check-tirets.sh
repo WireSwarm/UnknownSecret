@@ -7,9 +7,9 @@ set -uo pipefail
 # U+2010 à U+2015 et U+2212, en octets : ce fichier est lui-même scanné par sa propre boucle.
 INTERDITS=$(printf '\xe2\x80\x90\xe2\x80\x91\xe2\x80\x92\xe2\x80\x93\xe2\x80\x94\xe2\x80\x95\xe2\x88\x92')
 
-# Les inventaires de parité et la fixture i18n figée citent les libellés d'origine (cadratins compris) : exclus.
+# Les inventaires de parité citent les libellés d'origine (cadratins compris) : exclus.
 trouve=$(git ls-files -z -- \
-  ':!:bun.lock' ':!:*.gen.ts' ':!:*.png' ':!:*.svg' ':!:docs/specs/parite/*' ':!:docs/marque/*' ':!:src/core/__fixtures__/parite-i18n.json' \
+  ':!:bun.lock' ':!:*.gen.ts' ':!:*.png' ':!:*.svg' ':!:docs/specs/parite/*' ':!:docs/marque/*' \
   | xargs -0 grep -nI "[$INTERDITS]" 2>/dev/null)
 
 if [ -n "$trouve" ]; then

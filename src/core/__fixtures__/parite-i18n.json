@@ -1964,7 +1964,7 @@
   },
   {
    "key": "compat_confirmed",
-   "value": "If all 3 steps pass, your system is Unicode compatible — you can safely use passwords containing rare characters."
+   "value": "If all 3 steps pass, your system is Unicode compatible \u2014 you can safely use passwords containing rare characters."
   },
   {
    "key": "field1_label",
