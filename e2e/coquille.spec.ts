@@ -27,7 +27,7 @@ test("la page s'affiche : logo, nom, sous-titre, emplacements nommés, écran de
     "Carte de sortie",
     "Statistiques et sécurité",
     "Préréglages",
-    "Vérification Unicode",
+    "Vérification de compatibilité Unicode",
   ]) {
     await expect(page.getByRole("heading", { name })).toBeVisible();
   }
