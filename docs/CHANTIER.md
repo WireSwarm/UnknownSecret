@@ -57,10 +57,25 @@ Phase 1 (salve, captures de l'outil d'origine, catalogue d'arbitrage visuel, spe
 10. **Build en fichier unique (`single`).** Défaut : conservé.
 11. **Le bug d'inspection.** Peux-tu décrire le symptôme en une phrase (ce que tu fais, ce qui se passe) ? Défaut : je le cherche moi-même sur l'outil d'origine et je te montre ce que je trouve avant de corriger.
 
+## Salve du kickoff : réponses d'Arnaud (2026-12-02)
+
+Sans réponse = défaut retenu : 1 (« UnknownSecret », `/secret/`, `g s` si libre), 3 (clair et sombre, couleurs porteuses de sens gardées), 4 (accent bleu système, arbitré par catalogue), 6 (compart.com gardé, `noopener`), 7 (pages.dev témoin, intouché), 10 (build `single` conservé).
+
+2. **Logo** : fourni, `docs/marque/logo-unknownsecret.svg` (déplacé depuis `~/unknownsecret-logo-tmmp.svg`). Une empreinte digitale d'où s'échappent des caractères (`$ ฿ あ Ω ¥ θ # *`) et des étincelles, même dégradé orange `#D0672F` vers framboise `#C83756` que MasqIP, mot « UNKNOWNSECRET » et signature « PASSWORD GENERATOR » en gris `#3C3B3B`. Il remplace le bouclier et le titre en dégradé indigo vers cyan. À faire en M2 : extraire l'empreinte seule (en-tête, favicon, icône du rail ERP), mot en `currentColor` (illisible sur fond sombre).
+5. **Polices** : oui, embarquées. Leur rôle (Arnaud) : « afficher le plus de caractères possibles ». Critère de choix : la couverture Unicode d'abord, le poids de l'image ensuite.
+8. **Sécurité du mot de passe produit** :
+   - (a) **À corriger** : les caractères interdits s'appliquent au jeu courant, quel qu'il soit, « de telle sorte qu'ils n'apparaissent jamais dans le mot de passe généré ». Lecture retenue : JAMAIS = y compris les caractères injectés par « Assurer la compatibilité » et « Garantir ASCII » (inventaire §6 point 2, côté exclusions seulement). Un caractère à la fois obligatoire et interdit reste le conflit affiché par l'interface (comportement d'origine).
+   - (b) **`crypto.getRandomValues`** pour le mot de passe de test Unicode. Arnaud se souvenait d'un arbitrage possible : cherché le 2026-12-02 dans l'historique git (`-S Math.random`), les docs supprimés au commit `07a416c` et les mémoires de session, aucune trace. Donc crypto.
+   - (c) **Tirage par rejet** à la place de `% max`.
+9. **Dépendances** : `wrangler2` et `framer-motion` retirés.
+11. **Bug d'inspection, symptôme donné par Arnaud** : en mode inspection, quand le texte défile (de droite à gauche), les caractères qui bougent sont recouverts par les mêmes caractères restés immobiles ; il y a des trous ; d'autres apparaissent hors champ. « Ça ne respecte pas du tout ce que c'est censé faire, tu peux totalement review cette partie » : **carte blanche sur la mise en oeuvre du mode inspection**, à fonctions égales (un caractère = une cible, agrandissement au survol, défilement automatique aux bords, infobulle U+XXXX, clic vers compart.com puis sortie du mode, espaces visibles).
+
+Le reste de l'inventaire §6 (points 3, 4, 9 à 20) : reproduit à l'identique, question par question dans la spec si un point gêne.
+
 ## État
 
 - [x] Kickoff (2026-12-02) : dépôt cloné dans `~/UnknownSecret`, branche `refonte`, inventaire de parité, ce fichier, salve posée
-- [ ] Phase 1 : réponses d'Arnaud à la salve
+- [x] Phase 1 : salve répondue (2026-12-02), logo déposé dans `docs/marque/`
 - [ ] Phase 1 : captures de l'outil d'origine (clair impossible, sombre ; chaque état de l'inventaire), repro des deux bugs
 - [ ] Phase 1 : catalogue visuel, spec `docs/specs/refonte.md` avec tableau de parité
 - [ ] M0 socle · M1 cœur · M2 interface · M3 image · M4 ERP
