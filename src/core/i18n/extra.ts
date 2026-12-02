@@ -73,7 +73,12 @@ export const frExtra = {
   // Lot M2d : états des cartes lus par les lecteurs d'écran (la couleur seule ne suffit pas) et marque de l'affichage provisoire.
   stat_state_ok: "Sans risque",
   stat_state_caution: "Prudence",
-  provisional_label: "Affichage provisoire",
+
+  // Lot M2b : carte de sortie (masquage rendu par nos soins, mode inspection au clavier).
+  password_hidden_label: (n: number) => `mot de passe masqué, ${n} caractères`,
+  inspect_group_label:
+    "Caractères du mot de passe : flèches pour passer de l'un à l'autre, Entrée pour inspecter, Échap pour quitter",
+  inspect_char_hidden: (n: number) => `Caractère ${n}`,
 } as const;
 
 /** Libellés anglais des mêmes textes : le texte anglais d'origine, tel qu'il était en dur. */
@@ -140,5 +145,9 @@ export const enExtra = {
 
   stat_state_ok: "No risk",
   stat_state_caution: "Caution",
-  provisional_label: "Provisional display",
+
+  password_hidden_label: (n: number) => `hidden password, ${n} characters`,
+  inspect_group_label:
+    "Password characters: arrow keys to move between them, Enter to inspect, Escape to leave",
+  inspect_char_hidden: (n: number) => `Character ${n}`,
 } as const;

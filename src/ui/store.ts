@@ -72,6 +72,8 @@ export interface AppState {
   statsOpen: boolean;
   /** Carte « Vérification de compatibilité Unicode » dépliée. */
   unicodeCheckOpen: boolean;
+  /** Glisser du curseur de longueur en cours (le scramble de la carte de sortie le lit) : posé par le panneau Configuration. */
+  sliderDrag: { active: boolean; length: number };
 
   setLang(lang: Language): void;
   setTab(tab: Tab): void;
@@ -106,6 +108,7 @@ export interface AppState {
   setStatsOpen(open: boolean): void;
   toggleStats(): void;
   setUnicodeCheckOpen(open: boolean): void;
+  setSliderDrag(sliderDrag: { active: boolean; length: number }): void;
   /** « Limiter à 72 octets » : mode octets avec la cible 72 (`handleByteChange(72)`). */
   fixBcrypt(): void;
 }
@@ -141,6 +144,7 @@ export function createAppStore(deps: StoreDeps) {
     result: { password: "", entropy: 0 },
     statsOpen: false,
     unicodeCheckOpen: false,
+    sliderDrag: { active: false, length: 0 },
 
     setLang: (next) => {
       local.set(STORAGE_KEYS.lang, serializeLanguage(next));
@@ -211,6 +215,7 @@ export function createAppStore(deps: StoreDeps) {
     setStatsOpen: (statsOpen) => set({ statsOpen }),
     toggleStats: () => set({ statsOpen: !get().statsOpen }),
     setUnicodeCheckOpen: (unicodeCheckOpen) => set({ unicodeCheckOpen }),
+    setSliderDrag: (sliderDrag) => set({ sliderDrag }),
     fixBcrypt: () => set({ config: limitToBcrypt(get().config) }),
   }));
 

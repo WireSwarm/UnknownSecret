@@ -28,7 +28,7 @@ function scrollToUnicodeCheck() {
   }, 100);
 }
 
-export function StatsPanel() {
+export function StatsPanel({ embedded = false }: { embedded?: boolean } = {}) {
   const t = useT();
   const password = useApp((s) => s.result.password);
   const open = useApp((s) => s.statsOpen);
@@ -48,11 +48,13 @@ export function StatsPanel() {
   });
   const bcrypt = bcryptState(password);
 
+  // Intégrée à la carte de sortie : même fond que le mot de passe (comme l'origine), sans carte propre.
+  const Wrapper = embedded ? "section" : GlassCard;
   return (
-    <GlassCard
+    <Wrapper
       aria-labelledby="stats-heading"
       data-testid="stats-panel"
-      className="flex flex-col gap-2"
+      className={`flex flex-col gap-2 ${embedded ? "pt-3" : ""}`}
     >
       <h2 id="stats-heading" className="sr-only">
         {t("slot_stats")}
@@ -178,6 +180,6 @@ export function StatsPanel() {
           )}
         </div>
       </div>
-    </GlassCard>
+    </Wrapper>
   );
 }
