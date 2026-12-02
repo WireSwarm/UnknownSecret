@@ -606,7 +606,8 @@ body {
   font: inherit;
   letter-spacing: inherit;
   line-height: inherit;
-  text-shadow: inherit;
+  /* Pas d'ombre : sous un texte à remplissage transparent (dégradé), elle se voit comme un double du glyphe. */
+  text-shadow: none;
   cursor: inherit;
   /* `scale` et `translate` (décalage vers l'intérieur de la bande) suivent la même courbe : le pointeur reste dans la boîte pendant la croissance. */
   transition:
