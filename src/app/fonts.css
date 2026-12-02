@@ -1,0 +1,3 @@
+/* Rôle : polices embarquées : Inter pour l'interface, quatre Noto pour afficher les mots de passe (aucune requête vers un tiers). */
+@import "@fontsource-variable/inter";
+@import "./fonts-noto.css";

@@ -1,10 +1,10 @@
-// Rôle : point d'entrée du navigateur : thème, rendu React, puis retrait de l'écran de démarrage.
+// Rôle : point d'entrée du navigateur : thème, polices, rendu React, puis retrait de l'écran de démarrage.
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { startTheme } from "@/ui/theme";
 import { App } from "./app";
-import "@fontsource-variable/inter";
+import "#fonts";
 import "./styles.css";
 
 startTheme();

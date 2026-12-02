@@ -15,10 +15,15 @@
     "e2e": "playwright test",
     "docker:build": "bash scripts/docker-build.sh",
     "docker:smoke": "bash scripts/docker-smoke.sh",
-    "docker:push": "bash scripts/docker-push.sh"
+    "docker:push": "bash scripts/docker-push.sh",
+    "gen:fonts": "bun scripts/gen-fonts.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.2.8",
+    "@fontsource/noto-sans": "5.3.0",
+    "@fontsource/noto-sans-math": "5.3.0",
+    "@fontsource/noto-sans-symbols": "5.3.0",
+    "@fontsource/noto-sans-symbols-2": "5.3.0",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "zod": "4.4.3",

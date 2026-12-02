@@ -15,7 +15,8 @@
     "noEmit": true,
     "types": ["bun", "vite/client"],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "#zxcvbn-worker": ["./src/ui/zxcvbn-worker-factory.ts"]
     }
   },
   "include": ["src", "e2e", "scripts", "vite.config.ts", "vitest.config.ts", "playwright.config.ts"]
