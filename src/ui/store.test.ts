@@ -168,7 +168,7 @@ describe("actions (fonctions pures du cœur)", () => {
     expect(created?.name).toBe("Mien");
     a().resetConfig();
     expect(a().config).toEqual(DEFAULT_CONFIG);
-    expect(a().activeSet).toBeNull();
+    expect(a().activeSet).toBe("ascii");
     if (created) a().loadPreset(created);
     expect(a().config.length).toBe(77);
     expect(a().activeSet).toBe("symbols_set");
