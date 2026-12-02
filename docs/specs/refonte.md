@@ -10,7 +10,7 @@
 
 ### 1.1 Catalogue visuel
 
-À arbitrer par Arnaud avant M2 (un code du type `A1 B2 ...`). Axes : accent (défaut : bleu système, le dégradé orange vers framboise du logo reste la marque), disposition générale, carte de sortie du mot de passe, sélecteur de jeux emboîtés, jauge d'entropie. Le résultat sera consigné ici.
+Arbitré par Arnaud le 2026-12-02 : **`A1 B1 C1 D1 E1`, tout comme l'origine**. « Fais tout le catalogue comme l'origine, essaie de ne rien modifier à part les couleurs et le menu et le logo. » Donc : accent bleu système et tokens du socle en clair et en sombre (A1), deux colonnes avec onglets Configuration et Historique à droite (B1), mot de passe sur une ligne dans le champ en capsule avec ses trois boutons et le grand bouton Copier dessous (C1), jeux de caractères en capsules du plus grand au plus petit (D1), jauge sans repère ajouté (E1). Au-delà des cinq axes, la consigne vaut pour tout : formes, tailles, placements, animations et textes de l'origine sont reproduits au plus près, les captures et le CSS de `legacy/` font foi. Seuls changent les couleurs, le menu (en-tête de la coquille) et le logo.
 
 ### 1.2 Réponses à la salve (résumé, le détail est dans `docs/CHANTIER.md`)
 
