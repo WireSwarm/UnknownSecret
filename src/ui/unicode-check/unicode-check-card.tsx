@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { type CheckSample, checkFields, cryptoRandomInt, newCheckSample } from "@/core";
 import { type TFunction, useT } from "../i18n";
-import { Icon } from "../icons";
+import { DiceIcon, Icon } from "../icons";
 import { copyText } from "../kit/copy";
 import { GlassCard } from "../kit/glass-card";
 import { toast } from "../kit/toast";
@@ -126,7 +126,7 @@ function CheckerField({
                   data-tone="primary"
                   className="us-icon-btn us-focus fid-uc-copy"
                 >
-                  <Icon name="dice" size={18} />
+                  <DiceIcon size={18} />
                 </button>
               )}
               <CopyButton
