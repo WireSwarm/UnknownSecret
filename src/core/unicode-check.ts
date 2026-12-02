@@ -2,7 +2,7 @@
 // Contrainte : l'aléa est injecté (`RandomInt`) ; correction C2 : la production passe une source `crypto`, jamais `Math.random`.
 
 /** Tirage d'un entier dans `[0, maxExclusive)`. M1a fournit `cryptoRandomInt` ; les tests passent une source déterministe. */
-export type RandomInt = (maxExclusive: number) => number;
+import type { RandomInt } from "./random";
 
 /** Alphabet des 10 caractères de base (`UnicodeChecker.jsx:38`). */
 export const BASE_ALPHABET =

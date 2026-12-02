@@ -76,6 +76,9 @@ Le reste de l'inventaire §6 (points 3, 4, 9 à 20) : reproduit à l'identique, 
 
 - [x] Kickoff (2026-12-02) : dépôt cloné dans `~/UnknownSecret`, branche `refonte`, inventaire de parité, ce fichier, salve posée
 - [x] Phase 1 : salve répondue (2026-12-02), logo déposé dans `docs/marque/`
-- [ ] Phase 1 : captures de l'outil d'origine (clair impossible, sombre ; chaque état de l'inventaire), repro des deux bugs
-- [ ] Phase 1 : catalogue visuel, spec `docs/specs/refonte.md` avec tableau de parité
-- [ ] M0 socle · M1 cœur · M2 interface · M3 image · M4 ERP
+- [~] Phase 1 : captures de l'outil d'origine et repro des deux bugs : sous-agent lancé le 2026-12-02 (worktree `~/UnknownSecret-wt/origine`, port 5186), livrables attendus `docs/specs/parite/captures/`, `captures.md`, `bugs.md`, non commités par lui
+- [x] Phase 1 : spec `docs/specs/refonte.md` écrite (2026-12-02), 13 questions en §11 avec défauts, le chantier avance avec les défauts. Constat : `g s` est pris par `/stock` dans l'ERP, défaut `g u`
+- [ ] Phase 1 : catalogue visuel à produire après les captures, puis à arbitrer par Arnaud (bloque M2b à M2e, pas M1 ni M2a)
+- [x] M0 socle (2026-12-02) : PR #2 mergée. Socle MasqIP, ancien code dans `legacy/` (oracle de parité, à retirer en fin de M2), `CLAUDE.md`, base `UNKNOWNSECRET_BASE`, ports 5187 (dev) et 5188 (e2e), `single` conservé, docker build et smoke OK, push ghcr non fait
+- [~] M1 cœur : M1a (`feat/m1a-generation`, worktree `~/UnknownSecret-wt/m1a`) et M1b (`feat/m1b-etat`, worktree `~/UnknownSecret-wt/m1b`) lancés en sous-agents le 2026-12-02, PR à relire et merger
+- [ ] M2 interface (lots M2a à M2f de la spec §10) · M3 image · M4 ERP

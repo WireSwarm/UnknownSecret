@@ -1,6 +1,8 @@
 // Rôle : historique de session (entrée, ajout à la copie, tri, favoris, renommage, effacement qui garde les favoris).
 // Contrainte : fonctions pures sur des tableaux ; ids et dates injectés ; règle `beforeunload` (des favoris existent).
+
 import * as z from "zod";
+import type { RandomInt } from "./random";
 
 /** Une entrée : `{ id, password, entropy, timestamp, favorite, name }` (`App.jsx:21-28`). */
 export const HistoryEntrySchema = z.object({
@@ -14,7 +16,6 @@ export const HistoryEntrySchema = z.object({
 export type HistoryEntry = z.infer<typeof HistoryEntrySchema>;
 
 /** Tirage d'un entier dans `[0, maxExclusive)` (même contrat que `unicode-check.ts`). */
-type RandomInt = (maxExclusive: number) => number;
 
 /**
  * Identifiant : l'horodatage suivi de trois chiffres tirés, comme `Date.now().toString() + 3 chiffres`
