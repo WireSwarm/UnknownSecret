@@ -1,5 +1,5 @@
 // Rôle : dictionnaires FR et EN, fonction `translate` (repli EN puis clé) et détection de la langue.
-// Contrainte : même résolution que `legacy/src/i18n/index.jsx` ; la langue du navigateur est passée en paramètre (pas de DOM).
+// Contrainte : même résolution que l'origine (`origin/main`, v1.0.2, `1c6a2d4`), `i18n/index.jsx` ; la langue du navigateur est passée en paramètre (pas de DOM).
 
 import { enLegacy } from "./en-legacy";
 import { enExtra, frExtra } from "./extra";

@@ -1,6 +1,6 @@
-# Parité du cœur de génération (lot M1a) avec l'oracle `legacy/`
+# Parité du cœur de génération (lot M1a) avec l'oracle d'origine (figé en fixtures)
 
-Oracle : `legacy/src/utils/passwordGen.js` (jeux, aléa, génération, entropie), `GeneratorPanel.jsx` `handleGenerate` (pool, pondération), `EntropyMeter.jsx` (paliers, barre, notation scientifique). Fichiers : `random.ts`, `charsets.ts`, `pool.ts`, `generate.ts`, `entropy.ts`. Les helpers de test sont `random.test-utils.ts` (suites déterministes) et `oracle.test-utils.ts` (accès typé à l'oracle, `window.crypto` simulé).
+Oracle : l'origine (`origin/main`, v1.0.2, `1c6a2d4`), qui était dans `legacy/` jusqu'au 2026-12-02 ; ses sorties sont figées dans `src/core/__fixtures__/parite-*.json` et les tests comparent le cœur à ces fixtures. Fichiers d'origine : `src/utils/passwordGen.js` (jeux, aléa, génération, entropie), `GeneratorPanel.jsx` `handleGenerate` (pool, pondération), `EntropyMeter.jsx` (paliers, barre, notation scientifique). Fichiers : `random.ts`, `charsets.ts`, `pool.ts`, `generate.ts`, `entropy.ts`. Les helpers de test sont `random.test-utils.ts` (suites déterministes) et `parite.test-utils.ts` (lecture des fixtures de parité figées).
 
 ## Ce qui est prouvé identique (tests de parité, verts)
 

@@ -4,7 +4,7 @@
 
 ## 0. Règle d'or
 
-« Toutes les features ont été minutieusement pensées et très bien réfléchies. » La référence est `origin/main` (`1c6a2d4`, v1.0.2), conservée dans `legacy/` comme oracle jusqu'à la fin de M2. On change la forme, jamais le contenu. Un comportement qui surprend est reproduit, et la question est posée (section 11). Ne sont corrigés que les points de la section 8, tous décidés par Arnaud.
+« Toutes les features ont été minutieusement pensées et très bien réfléchies. » La référence est `origin/main` (`1c6a2d4`, v1.0.2), conservée dans `legacy/` comme oracle jusqu'au 2026-12-02 (retiré ensuite, sorties figées dans `src/core/__fixtures__/`). On change la forme, jamais le contenu. Un comportement qui surprend est reproduit, et la question est posée (section 11). Ne sont corrigés que les points de la section 8, tous décidés par Arnaud.
 
 ## 1. Décisions
 
@@ -136,7 +136,7 @@ Sans React, sans DOM, testé par Vitest. L'aléa est injecté (`RandomInt = (max
 | `history.ts` | Entrée, tri, effacement qui garde les favoris, renommage | `HistoryPanel.jsx`, `App.jsx` |
 | `i18n/` | Dictionnaires FR et EN, repli EN puis clé, valeurs-fonctions | `translations.js` |
 
-### 5.1 Tests de parité (contre `legacy/src/utils/passwordGen.js`)
+### 5.1 Tests de parité (contre `src/utils/passwordGen.js` d'origine, figé en fixtures)
 - `buildCharset` : pour chaque jeu et chaque combinaison de cases, le tableau rendu est **identique élément par élément** à l'ancien (exclusions vides).
 - Tailles des jeux : identiques (elles s'affichent dans les tooltips et les pourcentages).
 - `generatePassword` avec la même source d'aléa injectée des deux côtés (l'ancien via un `window.crypto` simulé) : avant C1 et C3, sortie identique caractère par caractère ; ce test fixe la parité de structure (ordre des tirages), puis les trois corrections sont introduites une par une, chacune avec son test de repro.

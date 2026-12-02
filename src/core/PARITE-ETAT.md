@@ -1,6 +1,6 @@
 # Parité du cœur d'état (lot M1b)
 
-Ce fichier liste ce que le lot M1b a trouvé en reprenant `legacy/` : des comportements surprenants (reproduits, testés, **pas corrigés**) et des erreurs dans les textes d'origine (non réécrites). Chaque ligne se tranche par Arnaud. Les numéros continuent ceux de `docs/specs/refonte.md` §11 (Q1 à Q13).
+Ce fichier liste ce que le lot M1b a trouvé en reprenant l'origine (`origin/main`, v1.0.2, `1c6a2d4`, dossier `legacy/` jusqu'au 2026-12-02) : des comportements surprenants (reproduits, testés, **pas corrigés**) et des erreurs dans les textes d'origine (non réécrites). Chaque ligne se tranche par Arnaud. Les numéros continuent ceux de `docs/specs/refonte.md` §11 (Q1 à Q13).
 
 ## Questions
 
@@ -37,4 +37,4 @@ Ce fichier liste ce que le lot M1b a trouvé en reprenant `legacy/` : des compor
 
 ## Fichiers de ce lot
 
-`config.ts`, `presets.ts`, `stats.ts`, `crack.ts`, `unicode-check.ts`, `history.ts`, `storage-keys.ts`, `i18n/` (`en-legacy.ts` et `fr-legacy.ts` repris de `translations.js`, `extra.ts` pour les clés nouvelles, `index.ts`), `legacy-oracle.ts` (aide des tests de parité, à supprimer avec `legacy/` en fin de M2).
+`config.ts`, `presets.ts`, `stats.ts`, `crack.ts`, `unicode-check.ts`, `history.ts`, `storage-keys.ts`, `i18n/` (`en-legacy.ts` et `fr-legacy.ts` repris de `translations.js`, `extra.ts` pour les clés nouvelles, `index.ts`), `parite.test-utils.ts` (lecture des fixtures de parité figées, qui ont remplacé l'oracle `legacy/` retiré le 2026-12-02).
