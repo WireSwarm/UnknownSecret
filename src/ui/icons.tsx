@@ -38,6 +38,16 @@ const PATHS = {
     "M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21",
   reset: "M4 5v5h5M4.6 14a8 8 0 1 0 1.2-7.4L4 10",
   back: "M10 6l-6 6 6 6M4 12h16",
+  // Lot M2d : statistiques, Bcrypt, Compatibilité, analyse de sécurité, vérification Unicode.
+  "letter-lower": "M4 7V4h16v3M9 20h6M12 4v16",
+  "circle-up": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M16 12l-4-4-4 4M12 16V8",
+  hash: "M4 9h16M4 15h16M10 3L8 21M16 3l-2 18",
+  smile: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01",
+  zap: "M13 2L3 14h9l-1 8 10-12h-9z",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+  activity: "M22 12h-4l-3 9L9 3l-3 9H2",
+  "book-open": "M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z",
+  "clipboard-check": "M9 4h6v3H9zM8 5.5H6v15h12v-15h-2M9 14l2 2 4-4",
 } as const;
 
 export type IconName = keyof typeof PATHS;
