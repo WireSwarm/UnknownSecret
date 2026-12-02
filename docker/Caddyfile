@@ -1,0 +1,21 @@
+# Rôle : sert dist/ de UnknownSecret, le préfixe /secret/ est déjà retiré par le Caddy de l'ERP (handle_path).
+# Contrainte : pas de TLS ici, pas d'admin : le Caddy de l'ERP termine TLS et seul lui parle à ce conteneur.
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	root * /srv
+	encode gzip
+
+	# Les assets hachés ne changent jamais de contenu : cache long. L'index, lui, doit toujours être
+	# relu, sinon un onglet garde des chunks d'une image retirée.
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@index path / /index.html
+	header @index Cache-Control "no-cache"
+
+	# Pas de routeur côté client : un chemin inconnu est un vrai 404, pas l'index.
+	file_server
+}
