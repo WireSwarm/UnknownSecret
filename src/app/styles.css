@@ -4,6 +4,10 @@
 @theme static {
   /* Police (arbitrage S1 : B1) : Inter embarquée, la plus proche de SF Pro, identique sur tout poste. */
   --font-sans: "Inter Variable", system-ui, sans-serif;
+  /* Affichage des mots de passe (spec 3.7) : les quatre Noto d'origine (découpées par unicode-range, voir fonts.css), puis les polices du système. */
+  --font-secret:
+    "Noto Sans", "Noto Sans Math", "Noto Sans Symbols", "Noto Sans Symbols 2", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Apple Color Emoji", "Noto Color Emoji", ui-monospace, monospace;
 
   /* Neutres ardoise bleutée de L1.9 gardés (S1 : C2), accent et couleurs aux valeurs système d'Apple. */
   --color-surface: oklch(98% 0.005 250);
@@ -26,6 +30,14 @@
   --shadow-card: 0 2px 6px oklch(25% 0.03 250 / 16%);
 
   --text-2xs: 0.65rem;
+
+  /* Page : largeur max du contenu (1300 px à l'origine) et seuil des deux colonnes (1100 px à l'origine). */
+  --container-page: 81.25rem;
+  --breakpoint-wide: 68.75rem;
+
+  /* Marque : le dégradé du logo (orange vers framboise), jamais l'accent des contrôles. Identique en clair et en sombre. */
+  --color-brand-a: #d0672f;
+  --color-brand-b: #c83756;
 
   /* Halos de fond : orange et framboise de la marque (même dégradé que le logo), très dilués (la marque ne pilote pas l'accent). */
   --color-halo-a: oklch(72% 0.12 50 / 14%);
@@ -136,7 +148,39 @@ body {
   background-attachment: fixed;
 }
 
-/* Mouvement : entrée en fondu des vues et des toasts, coupée par prefers-reduced-motion. */
+/* Anneau de focus visible au clavier, commun à tous les contrôles du socle. */
+@utility us-focus {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Titre aux couleurs de la marque (texte en dégradé). */
+.us-brand-text {
+  background-image: linear-gradient(90deg, var(--color-brand-a), var(--color-brand-b));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Carte : le survol (ou l'aide ouverte, data-force-hover) la soulève d'un filet d'accent. */
+.us-card {
+  transition: box-shadow 200ms ease-out;
+}
+.us-card:hover,
+.us-card[data-force-hover] {
+  box-shadow:
+    var(--shadow-float),
+    0 0 0 1px var(--color-accent-soft);
+}
+
+/* Halo de la pomme entière. */
+.us-apple-glow {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 50%, transparent));
+}
+
+/* Mouvement : entrée en fondu des vues et des toasts, flottement du logo, coupés par prefers-reduced-motion. */
 @media (prefers-reduced-motion: no-preference) {
   .us-enter {
     animation: us-rise 280ms ease-out both;
@@ -148,6 +192,24 @@ body {
     from {
       opacity: 0;
       transform: translateY(6px);
+    }
+  }
+  /* Flottement d'origine (6 s, 10 px), gardé sur le logo seulement (défaut Q2). */
+  .us-float {
+    animation: us-float 6s ease-in-out infinite;
+  }
+  @keyframes us-float {
+    50% {
+      transform: translateY(-0.625rem);
+    }
+  }
+  .us-pop {
+    animation: us-pop 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes us-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.95) translateY(-0.625rem);
     }
   }
 }

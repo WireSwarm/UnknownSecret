@@ -12,7 +12,8 @@
       "!**/*.svg",
       "!legacy",
       "!scripts/scan_unicode_ranges.js",
-      "!src/core/data"
+      "!src/core/data",
+      "!src/app/fonts-noto.css"
     ]
   },
   "formatter": {
