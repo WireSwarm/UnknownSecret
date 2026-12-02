@@ -92,6 +92,15 @@ export interface AppState {
   clearHistory(): void;
   requestRegenerate(): void;
   requestCopy(): void;
+  /** Dernier mot de passe copié (mémoire de la session, jamais enregistrée) : sert à n'ajouter qu'une fois à l'historique. */
+  lastCopied: string | null;
+  /**
+   * À appeler à chaque copie du mot de passe affiché : la PREMIÈRE copie d'un mot de passe donné l'ajoute à
+   * l'historique, les suivantes ne font rien. Rend `true` si une entrée a été ajoutée.
+   */
+  recordCopy(password: string, entropy: number): boolean;
+  /** À appeler à chaque génération : le nouveau mot de passe n'a pas encore été copié (`setHasBeenCopied(false)`, l'oracle). */
+  resetCopied(): void;
   /** Génère un mot de passe depuis la configuration courante (garde anti-course par compteur, comme l'oracle). */
   generate(): Promise<void>;
   setStatsOpen(open: boolean): void;
@@ -128,6 +137,7 @@ export function createAppStore(deps: StoreDeps) {
     tab: "config",
     regenerateRequests: 0,
     copyRequests: 0,
+    lastCopied: null,
     result: { password: "", entropy: 0 },
     statsOpen: false,
     unicodeCheckOpen: false,
@@ -166,6 +176,14 @@ export function createAppStore(deps: StoreDeps) {
     clearHistory: () => set({ history: clearKeepingFavorites(get().history) }),
     requestRegenerate: () => set({ regenerateRequests: get().regenerateRequests + 1 }),
     requestCopy: () => set({ copyRequests: get().copyRequests + 1 }),
+    recordCopy: (password, entropy) => {
+      const already = get().lastCopied === password;
+      set({ lastCopied: password });
+      if (already) return false;
+      get().addCopied({ password, entropy, timestamp: deps.now(), alreadyCopied: false });
+      return true;
+    },
+    resetCopied: () => set({ lastCopied: null }),
     generate: async () => {
       const current = ++generationId;
       const { config } = get();
@@ -187,7 +205,8 @@ export function createAppStore(deps: StoreDeps) {
       );
       // Garde anti-course : un tirage plus récent a pris la main pendant l'attente.
       if (current !== generationId) return;
-      set({ result });
+      // Un nouveau tirage n'a pas encore été copié (`setHasBeenCopied(false)` de l'oracle).
+      set({ result, lastCopied: null });
     },
     setStatsOpen: (statsOpen) => set({ statsOpen }),
     toggleStats: () => set({ statsOpen: !get().statsOpen }),

@@ -55,6 +55,10 @@
   --color-ok: oklch(50% 0.14 150);
   --color-warn: oklch(52% 0.14 65);
   --color-danger-ink: oklch(52% 0.22 25);
+  /* Lot M2e : favori jaune (étoile de l'historique, jaune d'origine #FACC15 en sombre, assombri en clair), halo de la pastille active. */
+  --color-fav: oklch(62% 0.16 85);
+  --shadow-glow: 0 0 1.25rem var(--color-accent-soft);
+  --shadow-bar: 0 0 0.5rem var(--color-accent);
   /* Lot M2d : jaune « prudence » (#FACC15 d'origine) et bleu « information » (#60A5FA d'origine), texte 4,5:1 sur le panneau. */
   --color-caution: oklch(52% 0.12 90);
   --color-info: oklch(50% 0.17 255);
@@ -88,6 +92,7 @@
   --color-ok: oklch(78% 0.15 150);
   --color-warn: oklch(80% 0.14 70);
   --color-danger-ink: oklch(74% 0.17 25);
+  --color-fav: oklch(86% 0.17 95);
   --color-caution: oklch(86% 0.16 95);
   --color-info: oklch(76% 0.12 250);
 }

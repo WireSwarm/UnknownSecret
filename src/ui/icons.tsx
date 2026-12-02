@@ -38,6 +38,8 @@ const PATHS = {
     "M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21",
   reset: "M4 5v5h5M4.6 14a8 8 0 1 0 1.2-7.4L4 10",
   back: "M10 6l-6 6 6 6M4 12h16",
+  save: "M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6",
+  alert: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 8v5M12 16h.01",
   // Lot M2d : statistiques, Bcrypt, Compatibilité, analyse de sécurité, vérification Unicode.
   "letter-lower": "M4 7V4h16v3M9 20h6M12 4v16",
   "circle-up": "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M16 12l-4-4-4 4M12 16V8",
@@ -53,13 +55,22 @@ const PATHS = {
 export type IconName = keyof typeof PATHS;
 
 /** Pictogramme de trait ; `size` en px. Décoratif (`aria-hidden`) : le libellé est porté par le bouton. */
-export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
+export function Icon({
+  name,
+  size = 20,
+  filled = false,
+}: {
+  name: IconName;
+  size?: number;
+  /** Pictogramme plein (étoile de favori). */
+  filled?: boolean;
+}) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={filled ? "currentColor" : "none"}
       stroke="currentColor"
       strokeWidth={1.75}
       strokeLinecap="round"
