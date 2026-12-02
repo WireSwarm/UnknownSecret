@@ -13,29 +13,82 @@ describe("parité du pool avec handleGenerate", () => {
       for (const customCharset of customs) {
         for (const customWeight of weights) {
           for (const standardCharsetDisabled of [false, true]) {
-            for (const exclude of ["", "aé", "😀\\"]) {
-              const cfg = { tokens, exclude, customCharset, standardCharsetDisabled, customWeight };
-              expect(buildPool(cfg)).toEqual(legacyBuildPool({ ...cfg, include: "x" }));
-              n++;
-            }
+            const exclude = "";
+            const cfg = { tokens, exclude, customCharset, standardCharsetDisabled, customWeight };
+            expect(buildPool(cfg)).toEqual(legacyBuildPool({ ...cfg, include: "x" }));
+            n++;
           }
         }
       }
     }
-    expect(n).toBe(5 * 5 * 11 * 2 * 3);
+    expect(n).toBe(5 * 5 * 11 * 2);
   });
 
   it("même pool avec de grands jeux", () => {
     for (const customWeight of [0, 10, 99]) {
       const cfg = {
         tokens: ["active_languages"],
-        exclude: "é",
+        exclude: "",
         customCharset: "😀🔥",
         standardCharsetDisabled: false,
         customWeight,
       };
       expect(buildPool(cfg)).toEqual(legacyBuildPool({ ...cfg, include: "" }));
     }
+  });
+});
+
+describe("exclusions : mêmes pools que l'oracle quand le jeu standard n'est pas concerné", () => {
+  it("jeu standard désactivé, ou aucun caractère exclu dans le jeu standard", () => {
+    for (const exclude of ["a", "aé", "😀🔥"]) {
+      const disabled = {
+        tokens: ["ascii"],
+        exclude,
+        customCharset: "éèa😀",
+        standardCharsetDisabled: true,
+        customWeight: 40,
+      };
+      expect(buildPool(disabled)).toEqual(legacyBuildPool({ ...disabled, include: "" }));
+    }
+    const untouched = {
+      tokens: ["alphanums"],
+      exclude: "é😀",
+      customCharset: "éèà😀",
+      standardCharsetDisabled: false,
+      customWeight: 40,
+    };
+    expect(buildPool(untouched)).toEqual(legacyBuildPool({ ...untouched, include: "" }));
+  });
+});
+
+describe("C1 : écart voulu, les interdits filtrent aussi le jeu standard", () => {
+  it("égal à l'oracle avec le bon nom de paramètre (excludeChars) sur une grille", () => {
+    for (const tokens of [["alphanums"], ["ascii"], ["ascii_extended"], ["lowercase", "numbers"]]) {
+      for (const customCharset of ["", "éèà😀", "aa"]) {
+        for (const customWeight of [0, 10, 99]) {
+          for (const standardCharsetDisabled of [false, true]) {
+            for (const exclude of ["a", "aé", "😀\\<>", "abcdefghijklmnopqrstuvwxyz"]) {
+              const cfg = { tokens, exclude, customCharset, standardCharsetDisabled, customWeight };
+              expect(buildPool(cfg)).toEqual(
+                legacyBuildPool({ ...cfg, include: "" }, { fixForbiddenOnStandardSet: true }),
+              );
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it("un caractère interdit n'est jamais dans le pool, même en jeu standard", () => {
+    const pool = buildPool({
+      tokens: ["ascii"],
+      exclude: "\\<>aZ",
+      customCharset: "<é",
+      standardCharsetDisabled: false,
+      customWeight: 30,
+    });
+    for (const c of Array.from("\\<>aZ")) expect(pool).not.toContain(c);
+    expect(pool).toContain("é");
   });
 });
 

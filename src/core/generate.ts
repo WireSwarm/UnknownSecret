@@ -24,6 +24,11 @@ export interface GenerateParams {
   /** Mode octets : la longueur est ignorée, la taille UTF-8 cible fait foi. */
   targetByteSize?: number | null;
   activeGroups?: ActiveGroups;
+  /**
+   * Caractères interdits (C1) : jamais dans le résultat. Ils sont retirés du jeu, des classes
+   * de robustesse, du ratio ASCII et des caractères obligatoires (l'interdit gagne, Q11).
+   */
+  excludeChars?: string;
 }
 
 export interface GenerateResult {
@@ -44,7 +49,14 @@ export function charByteSize(char: string): number {
 
 const yieldToUi = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
-function robustnessSets(groups: ActiveGroups): string[][] {
+/** Classes de robustesse sans caractère interdit ; une classe entièrement interdite disparaît. */
+function robustnessSets(groups: ActiveGroups, forbidden: ReadonlySet<string>): string[][] {
+  return rawRobustnessSets(groups)
+    .map((set) => (forbidden.size === 0 ? set : set.filter((c) => !forbidden.has(c))))
+    .filter((set) => set.length > 0);
+}
+
+function rawRobustnessSets(groups: ActiveGroups): string[][] {
   const sets: string[][] = [];
   if (groups.lower) sets.push(Array.from(CHAR_SETS.lowercase));
   if (groups.upper) sets.push(Array.from(CHAR_SETS.uppercase));
@@ -70,11 +82,18 @@ export async function generatePassword(
     minAsciiPercent = 5,
     targetByteSize = null,
     activeGroups = { lower: true, upper: true, numbers: true, symbols: true },
+    excludeChars = "",
   }: GenerateParams,
   rng: RandomInt,
 ): Promise<GenerateResult> {
-  const charset: readonly string[] =
+  const forbidden: ReadonlySet<string> = new Set(Array.from(excludeChars));
+  const rawCharset: readonly string[] =
     typeof charsetParam === "string" ? Array.from(charsetParam) : charsetParam;
+  const charset = forbidden.size === 0 ? rawCharset : rawCharset.filter((c) => !forbidden.has(c));
+  const mandatory =
+    forbidden.size === 0
+      ? Array.from(mandatoryChars)
+      : Array.from(mandatoryChars).filter((c) => !forbidden.has(c));
 
   if (!charset || charset.length === 0) return { password: "", entropy: 0 };
 
@@ -84,9 +103,9 @@ export async function generatePassword(
     const buffer: string[] = [];
     const requiredChars: string[] = [];
 
-    if (mandatoryChars) requiredChars.push(...Array.from(mandatoryChars));
+    requiredChars.push(...mandatory);
     if (ensureRobustness) {
-      for (const set of robustnessSets(activeGroups)) {
+      for (const set of robustnessSets(activeGroups, forbidden)) {
         requiredChars.push(set[rng(set.length)] as string);
       }
     }
@@ -140,20 +159,23 @@ export async function generatePassword(
   }
 
   let requiredChars: string[] = [];
-  if (mandatoryChars) requiredChars.push(...Array.from(mandatoryChars));
+  requiredChars.push(...mandatory);
 
   if (ensureRobustness) {
-    for (const set of robustnessSets(activeGroups)) {
+    for (const set of robustnessSets(activeGroups, forbidden)) {
       requiredChars.push(set[rng(set.length)] as string);
     }
   }
 
   if (ensureMinAscii && minAsciiPercent > 0) {
     const targetAsciiCount = Math.ceil(actualLength * (minAsciiPercent / 100));
-    const asciiPool =
-      CHAR_SETS.lowercase + CHAR_SETS.uppercase + CHAR_SETS.numbers + CHAR_SETS.symbols;
-    for (let i = 0; i < targetAsciiCount; i++) {
-      requiredChars.push(asciiPool[rng(asciiPool.length)] as string);
+    const asciiPool = Array.from(
+      CHAR_SETS.lowercase + CHAR_SETS.uppercase + CHAR_SETS.numbers + CHAR_SETS.symbols,
+    ).filter((c) => !forbidden.has(c));
+    if (asciiPool.length > 0) {
+      for (let i = 0; i < targetAsciiCount; i++) {
+        requiredChars.push(asciiPool[rng(asciiPool.length)] as string);
+      }
     }
   }
 

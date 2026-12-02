@@ -1,5 +1,5 @@
 // Rôle : assemble le jeu final de tirage (jeu standard, jeu personnalisé, pondération) comme handleGenerate.
-// Contrainte : l'ordre et la répétition des éléments fixent l'indexation de l'aléa ; ne pas réordonner.
+// Contrainte : l'ordre et la répétition des éléments fixent l'indexation de l'aléa ; les interdits filtrent tout (C1).
 import { buildCharset } from "./charsets";
 
 /** Sous-ensemble minimal de la configuration dont le pool a besoin. */
@@ -29,7 +29,7 @@ export function customCopies(standardSize: number, customSize: number, weight: n
 export function buildPool(params: PoolParams): string[] {
   let finalCharset: string[] = [];
   if (!params.standardCharsetDisabled) {
-    finalCharset = buildCharset({ tokens: params.tokens });
+    finalCharset = buildCharset({ tokens: params.tokens, excludeChars: params.exclude });
   }
   if (params.customCharset) {
     const excludeSet = new Set(params.exclude);

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildCharset } from "./charsets";
 import { generatePassword } from "./generate";
 import { installOracleRandom, legacy } from "./oracle.test-utils";
+import { buildPool } from "./pool";
 import { moduloRandomInt, seededUint32 } from "./random.test-utils";
 
 type Params = Record<string, unknown>;
@@ -213,5 +214,201 @@ describe("parité entropie et combinaisons au seuil 50 000", () => {
     }
     await compare({ length: 49999, charset: ["a"] }, 1);
     await compare({ length: 50000, charset: ["a"] }, 2);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// C1 : écart voulu. Les caractères interdits ne sortent jamais, dans les deux modes.
+// ---------------------------------------------------------------------------
+
+const LOWER = "abcdefghijklmnopqrstuvwxyz";
+const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const DIGITS = "0123456789";
+const COMMON = "!@#$%^&*?";
+const SYMBOLS = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+
+const run = (params: Params & { excludeChars?: string }, seed: number) =>
+  generatePassword(params as never, moduloRandomInt(seededUint32(seed)));
+
+const contains = (password: string, forbidden: string) => {
+  const set = new Set(Array.from(forbidden));
+  return Array.from(password).some((c) => set.has(c));
+};
+
+describe("C1 : les interdits n'apparaissent jamais", () => {
+  it("repro : tout est interdit, rien n'est généré ni injecté", async () => {
+    const r = await run(
+      {
+        length: 30,
+        charset: Array.from("xyz"),
+        ensureRobustness: true,
+        excludeChars: LOWER + UPPER + DIGITS + SYMBOLS,
+        activeGroups: { lower: true, upper: true, numbers: true, symbols: ["advanced"] },
+      },
+      1,
+    );
+    // Le jeu "xyz" est entièrement interdit (lettres) : rien à générer, aucune injection.
+    expect(r.password).toBe("");
+  });
+
+  it("repro : une classe entièrement interdite n'injecte rien, les autres injectent", async () => {
+    for (let seed = 0; seed < 50; seed++) {
+      const r = await run(
+        {
+          length: 12,
+          charset: Array.from("éèàù"),
+          ensureRobustness: true,
+          excludeChars: DIGITS,
+          activeGroups: { lower: true, upper: true, numbers: true, symbols: false },
+        },
+        seed,
+      );
+      expect(contains(r.password, DIGITS)).toBe(false);
+      expect(/[a-z]/.test(r.password)).toBe(true);
+      expect(/[A-Z]/.test(r.password)).toBe(true);
+    }
+  });
+
+  it("repro : ratio ASCII, tout l'ASCII interdit : rien d'injecté", async () => {
+    const ascii = LOWER + UPPER + DIGITS + SYMBOLS;
+    const r = await run(
+      {
+        length: 40,
+        charset: Array.from("éèàù"),
+        ensureMinAscii: true,
+        minAsciiPercent: 100,
+        excludeChars: ascii,
+      },
+      3,
+    );
+    expect(r.password).toHaveLength(40);
+    expect(contains(r.password, ascii)).toBe(false);
+  });
+
+  it("repro : le ratio ASCII n'injecte que des caractères non interdits", async () => {
+    for (let seed = 0; seed < 30; seed++) {
+      const r = await run(
+        {
+          length: 60,
+          charset: Array.from("éèàù"),
+          ensureMinAscii: true,
+          minAsciiPercent: 50,
+          excludeChars: LOWER + SYMBOLS,
+        },
+        seed,
+      );
+      expect(contains(r.password, LOWER + SYMBOLS)).toBe(false);
+      expect(
+        Array.from(r.password).filter((c) => /[A-Z0-9]/.test(c)).length,
+      ).toBeGreaterThanOrEqual(30);
+    }
+  });
+
+  it("Q11 : un caractère à la fois obligatoire et interdit n'est pas injecté (l'interdit gagne)", async () => {
+    for (const length of [6, 20]) {
+      const r = await run(
+        { length, charset: Array.from("abc"), mandatoryChars: "Zé", excludeChars: "Z" },
+        length,
+      );
+      expect(r.password.includes("Z")).toBe(false);
+      expect(r.password.includes("é")).toBe(true);
+    }
+    const bytes = await run(
+      { charset: Array.from("abc"), targetByteSize: 16, mandatoryChars: "Zé", excludeChars: "Z" },
+      4,
+    );
+    expect(bytes.password.includes("Z")).toBe(false);
+    expect(bytes.password.includes("é")).toBe(true);
+  });
+
+  it("Q12 : les obligatoires sont injectés mais n'entrent pas dans le pool (comme l'oracle)", async () => {
+    // Le pool ne contient que "a" : tout "Z" du résultat vient de l'injection, et il y en a un seul.
+    const r = await run({ length: 20, charset: ["a"], mandatoryChars: "Z" }, 1);
+    expect(r.password.split("Z").length - 1).toBe(1);
+  });
+
+  it("défense en profondeur : un jeu non filtré fourni par l'appelant est filtré", async () => {
+    const r = await run({ length: 200, charset: Array.from("abcdef"), excludeChars: "abc" }, 1);
+    expect(contains(r.password, "abc")).toBe(false);
+    expect(r.password).toHaveLength(200);
+    // Entropie sur le jeu filtré (3 éléments).
+    expect(r.combinations).toBe(3n ** 200n);
+  });
+
+  it("jeu entièrement interdit : résultat vide, comme un jeu vide", async () => {
+    const r = await run({ length: 10, charset: Array.from("ab"), excludeChars: "ab" }, 1);
+    expect(r).toEqual({ password: "", entropy: 0 });
+  });
+
+  it("exclusions vides : sortie identique à l'oracle (garde-fou de l'étape 1)", async () => {
+    await compare(
+      {
+        length: 40,
+        charset: sets.ascii,
+        ensureRobustness: true,
+        ensureMinAscii: true,
+        mandatoryChars: "é",
+        excludeChars: "",
+      },
+      12,
+    );
+  });
+
+  it("propriété : sur de nombreuses graines et configurations, aucun interdit en sortie", async () => {
+    const tokenChoices = [["alphanums"], ["ascii"], ["ascii_extended"], ["emojis"], ["lowercase"]];
+    const excludeChoices = [
+      "",
+      "aeiouAEIOU",
+      LOWER,
+      UPPER,
+      DIGITS,
+      COMMON,
+      SYMBOLS,
+      LOWER + UPPER + DIGITS,
+      LOWER + UPPER + DIGITS + SYMBOLS,
+      "\\<>",
+      "é😀Ω",
+      LOWER + DIGITS + COMMON,
+    ];
+    const customs = ["", "éèà", "😀🔥", "aZ9!"];
+    const mandatories = ["", "Z", "é😀", "a1!"];
+    const rand = seededUint32(2024);
+    let runs = 0;
+    for (let i = 0; i < 1200; i++) {
+      const pick = <T>(xs: readonly T[]) => xs[rand() % xs.length] as T;
+      const exclude = pick(excludeChoices);
+      const pool = buildPool({
+        tokens: pick(tokenChoices),
+        exclude,
+        customCharset: pick(customs),
+        standardCharsetDisabled: rand() % 5 === 0,
+        customWeight: pick([0, 10, 50]),
+      });
+      const byteMode = rand() % 2 === 0;
+      const result = await run(
+        {
+          length: 1 + (rand() % 60),
+          charset: pool,
+          mandatoryChars: pick(mandatories),
+          ensureRobustness: rand() % 2 === 0,
+          ensureMinAscii: rand() % 2 === 0,
+          minAsciiPercent: pick([5, 30, 100]),
+          randomizeLength: rand() % 2 === 0,
+          lengthDeviation: pick([5, 50]),
+          targetByteSize: byteMode ? 1 + (rand() % 80) : null,
+          activeGroups: {
+            lower: rand() % 2 === 0,
+            upper: rand() % 2 === 0,
+            numbers: rand() % 2 === 0,
+            symbols: pick([false, true, ["basic"], ["advanced"]]),
+          },
+          excludeChars: exclude,
+        },
+        i + 1,
+      );
+      expect(contains(result.password, exclude)).toBe(false);
+      runs++;
+    }
+    expect(runs).toBe(1200);
   });
 });

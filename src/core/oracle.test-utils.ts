@@ -38,16 +38,22 @@ export interface LegacyPoolConfig {
 }
 
 /** Transcription littérale de la construction du pool de `handleGenerate` (GeneratorPanel.jsx:384-425). */
-export function legacyBuildPool(config: LegacyPoolConfig): string[] {
+export function legacyBuildPool(
+  config: LegacyPoolConfig,
+  options: { fixForbiddenOnStandardSet?: boolean } = {},
+): string[] {
   let finalCharset: string[] = [];
   if (!config.standardCharsetDisabled) {
     // L'appel d'origine passe `exclude` et `include`, que buildCharset ne lit pas (il lit
     // `excludeChars` et `includeChars`) : le jeu standard n'est donc jamais filtré.
-    finalCharset = legacy.buildCharset({
-      tokens: config.tokens,
-      exclude: config.exclude,
-      include: config.include,
-    } as unknown as Parameters<LegacyApi["buildCharset"]>[0]);
+    // `fixForbiddenOnStandardSet` donne le jeu tel que C1 le décide (l'oracle avec le bon nom).
+    finalCharset = options.fixForbiddenOnStandardSet
+      ? legacy.buildCharset({ tokens: config.tokens, excludeChars: config.exclude })
+      : (legacy.buildCharset({
+          tokens: config.tokens,
+          exclude: config.exclude,
+          include: config.include,
+        } as unknown as Parameters<LegacyApi["buildCharset"]>[0]) as string[]);
   }
   if (config.customCharset) {
     const excludeSet = new Set(config.exclude);
