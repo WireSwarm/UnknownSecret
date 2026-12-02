@@ -190,3 +190,17 @@ describe("actions (fonctions pures du cœur)", () => {
     expect(langs).toEqual(["en", "fr"]);
   });
 });
+
+describe("glisser du curseur de longueur (lot M2c)", () => {
+  it("part éteint, `setSliderDrag` pose l'état que la carte de sortie lira, sans toucher à la configuration", () => {
+    const { full } = deps();
+    const store = createAppStore(full);
+    expect(store.getState().sliderDrag).toEqual({ active: false, length: 0 });
+    const config = store.getState().config;
+    store.getState().setSliderDrag({ active: true, length: 33 });
+    expect(store.getState().sliderDrag).toEqual({ active: true, length: 33 });
+    expect(store.getState().config).toBe(config);
+    store.getState().setSliderDrag({ active: false, length: 33 });
+    expect(store.getState().sliderDrag.active).toBe(false);
+  });
+});
