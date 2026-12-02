@@ -1,6 +1,6 @@
 // Rôle : écran « statistiques et sécurité » : comptes par classe (repliables), cartes Bcrypt et Compatibilité avec leurs panneaux, analyse zxcvbn et bloc « Algorithme ».
 // Contrainte : état d'ouverture dans le magasin ; les deux panneaux d'information sont indépendants (comme l'oracle) ; zxcvbn tourne même statistiques fermées, la section n'est que masquée.
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 
 import {
   bcryptState,
@@ -11,7 +11,6 @@ import {
 } from "@/core";
 import { useT } from "../i18n";
 import { Icon } from "../icons";
-import { GlassCard } from "../kit/glass-card";
 import { useApp } from "../store";
 import { CrackTimesGrid } from "./crack-times";
 import { InfoPanel, WarnPanel } from "./info-panels";
@@ -28,7 +27,7 @@ function scrollToUnicodeCheck() {
   }, 100);
 }
 
-export function StatsPanel({ embedded = false }: { embedded?: boolean } = {}) {
+export function StatsPanel() {
   const t = useT();
   const password = useApp((s) => s.result.password);
   const open = useApp((s) => s.statsOpen);
@@ -48,42 +47,47 @@ export function StatsPanel({ embedded = false }: { embedded?: boolean } = {}) {
   });
   const bcrypt = bcryptState(password);
 
-  // Intégrée à la carte de sortie : même fond que le mot de passe (comme l'origine), sans carte propre.
-  const Wrapper = embedded ? "section" : GlassCard;
   return (
-    <Wrapper
-      aria-labelledby="stats-heading"
+    <div
+      id="password-stats-outer"
       data-testid="stats-panel"
-      className={`flex flex-col gap-2 ${embedded ? "pt-3" : ""}`}
+      className="fid-stats"
+      data-open={open || undefined}
     >
       <h2 id="stats-heading" className="sr-only">
         {t("slot_stats")}
       </h2>
 
-      {/* Ligne 1 : comptes par classe, repliables. */}
-      <div className="us-collapse" data-open={open || undefined} inert={!open}>
-        <div>
-          <div data-testid="stats-line1" className="grid grid-cols-2 gap-2 pb-2 sm:grid-cols-5">
-            {cards.slice(0, 5).map((c) => (
-              <StatCard key={c.id} card={c} />
-            ))}
-          </div>
+      <div id="password-stats-row" className="fid-stats-row">
+        {/* Ligne 1 : comptes par classe, repliables. */}
+        <div
+          id="password-stats-row-line1"
+          data-testid="stats-line1"
+          className="fid-stats-line1"
+          inert={!open}
+        >
+          {cards.slice(0, 5).map((c, i) => (
+            <div key={c.id} className="min-w-0">
+              <StatCard card={c} index={i} />
+            </div>
+          ))}
         </div>
-      </div>
 
-      {/* Ligne 2 : toujours visible. */}
-      <div className="grid grid-cols-2 gap-2">
-        {cards.slice(5).map((c) => (
-          <StatCard
-            key={c.id}
-            card={c}
-            expanded={c.id === "bcrypt" ? bcryptOpen : compatOpen}
-            controls={c.id === "bcrypt" ? "bcrypt-info-panel" : "compat-info-panel"}
-            onClick={() =>
-              c.id === "bcrypt" ? setBcryptOpen(!bcryptOpen) : setCompatOpen(!compatOpen)
-            }
-          />
-        ))}
+        {/* Ligne 2 : toujours visible. */}
+        <div id="password-stats-row-line2" className="fid-stats-line2">
+          {cards.slice(5).map((c) => (
+            <div key={c.id} className="min-w-0">
+              <StatCard
+                card={c}
+                expanded={c.id === "bcrypt" ? bcryptOpen : compatOpen}
+                controls={c.id === "bcrypt" ? "bcrypt-info-panel" : "compat-info-panel"}
+                onClick={() =>
+                  c.id === "bcrypt" ? setBcryptOpen(!bcryptOpen) : setCompatOpen(!compatOpen)
+                }
+              />
+            </div>
+          ))}
+        </div>
       </div>
 
       {bcryptOpen && (
@@ -133,53 +137,47 @@ export function StatsPanel({ embedded = false }: { embedded?: boolean } = {}) {
       )}
 
       {/* Analyse de sécurité (zxcvbn), repliée avec les statistiques. */}
-      <div className="us-collapse" data-open={open || undefined} inert={!open}>
+      <div id="password-stats-container" className="fid-zx" inert={!open}>
         <div>
           {(result || calculating) && (
-            <div
-              key={open ? "open" : "closed"}
-              id="zxcvbn-stats"
-              data-testid="zxcvbn-stats"
-              className="mt-4 border-t border-hair pt-4"
-            >
-              <div className="us-spectacular-1 mb-4 flex items-center gap-2 text-muted">
+            <div id="zxcvbn-stats" data-testid="zxcvbn-stats" className="fid-zx-body">
+              <div className="fid-slide fid-zx-head" style={{ "--d": "350ms" } as CSSProperties}>
                 <Icon name="activity" size={16} />
-                <h3 className="text-sm font-semibold text-ink">{t("security_analysis")}</h3>
+                <h3>{t("security_analysis")}</h3>
               </div>
-              <div className="us-spectacular-2">
+              <div className="fid-slide" style={{ "--d": "450ms" } as CSSProperties}>
                 <CrackTimesGrid
                   times={result ? result.crack_times_seconds : loadingTimes()}
                   postQuantum={postQuantum}
                   loading={calculating}
                 />
               </div>
-              <div className="us-spectacular-3 mb-4 flex gap-3 rounded-xl border border-hair bg-fill p-3 text-xs text-muted">
-                <span className="mt-0.5 shrink-0 opacity-70">
-                  <Icon name="book-open" size={16} />
-                </span>
+              <div className="fid-slide fid-algo" style={{ "--d": "550ms" } as CSSProperties}>
+                <Icon name="book-open" size={16} className="fid-algo-icon" />
                 <div>
-                  <strong className="mb-1 block text-ink">{t("algorithm_zxcvbn")}</strong>
+                  <strong>{t("algorithm_zxcvbn")}</strong>
                   {t("zxcvbn_desc")}
-                  <div className="mt-2 border-t border-hair pt-2 text-2xs italic">
-                    {t("zxcvbn_note")}
-                  </div>
+                  <div className="fid-algo-note">{t("zxcvbn_note")}</div>
                 </div>
               </div>
-              {!calculating && result?.feedback.warning && (
-                <div className="us-spectacular-4">
-                  <div
-                    data-testid="zxcvbn-warning"
-                    className="mb-3 rounded-xl border border-danger/25 bg-danger/10 p-3 text-xs text-danger-ink"
-                  >
-                    <strong className="mb-1 block">{t("warning")}</strong>
-                    <span lang="en">{result.feedback.warning}</span>
-                  </div>
+              {!calculating && result && (
+                <div className="fid-slide" style={{ "--d": "650ms" } as CSSProperties}>
+                  {result.feedback.warning && (
+                    <div
+                      id="zxcvbn-warning"
+                      data-testid="zxcvbn-warning"
+                      className="fid-zx-warning"
+                    >
+                      <strong>{t("warning")}</strong>
+                      <span lang="en">{result.feedback.warning}</span>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
           )}
         </div>
       </div>
-    </Wrapper>
+    </div>
   );
 }

@@ -38,7 +38,7 @@ export function PresetChip(props: {
         onClick={() => {
           if (!(removable && shift)) onApply();
         }}
-        className={`us-focus h-full cursor-pointer pl-4 text-xs font-bold tracking-wider uppercase transition-opacity duration-200 ${removable ? "pr-1" : "pr-4"} ${active ? "text-ink" : "text-muted"} ${overlay ? "opacity-30" : ""}`}
+        className={`us-focus h-full cursor-pointer pl-4 text-xs font-bold tracking-wider transition-opacity duration-200 ${removable ? "pr-1" : "pr-4"} ${active ? "text-ink" : "text-muted"} ${overlay ? "opacity-30" : ""}`}
       >
         {name}
       </button>

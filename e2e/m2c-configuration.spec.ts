@@ -547,12 +547,13 @@ test.describe("popover d'aide", () => {
   test("chaque option a son aide (2 hors avancé, 4 de plus dans l'avancé, 1 pour le poids)", async ({
     page,
   }) => {
-    await expect(page.locator(".help-trigger-btn")).toHaveCount(2);
+    const helps = page.locator("#panel-config .help-trigger-btn");
+    await expect(helps).toHaveCount(2);
     await openAdvanced(page);
-    await expect(page.locator(".help-trigger-btn")).toHaveCount(2 + 4);
+    await expect(helps).toHaveCount(2 + 4);
     await page.locator("#custom-charset-input").fill("x");
     await page.locator("#opt-enable-std").click();
-    await expect(page.locator(".help-trigger-btn")).toHaveCount(2 + 4 + 1);
+    await expect(helps).toHaveCount(2 + 4 + 1);
   });
 });
 

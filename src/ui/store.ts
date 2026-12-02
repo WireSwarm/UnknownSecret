@@ -11,8 +11,8 @@ import {
   type Config,
   type CopiedPassword,
   clearKeepingFavorites,
+  resetConfig as coreResetConfig,
   cryptoRandomInt,
-  defaultConfig,
   deleteEntry,
   deletePreset,
   type GenerateResult,
@@ -161,7 +161,8 @@ export function createAppStore(deps: StoreDeps) {
     setConfig: (config) => set({ config }),
     patchConfig: (patch) => set({ config: { ...get().config, ...patch } }),
     setActiveSet: (activeSet) => set({ activeSet }),
-    resetConfig: () => set({ config: defaultConfig(), activeSet: null }),
+    // Comme `handleResetConfig` de l'origine : défauts et jeu `ascii` (pas `null`).
+    resetConfig: () => set(coreResetConfig()),
     savePreset: (name) => {
       const { presets, created } = saveCurrentAsPreset(
         get().presets,

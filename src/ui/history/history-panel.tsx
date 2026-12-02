@@ -11,11 +11,9 @@ import {
 } from "@/core";
 import { useT } from "../i18n";
 import { Icon } from "../icons";
-import { Button } from "../kit/button";
 import { askConfirm } from "../kit/confirm";
 import { copyText } from "../kit/copy";
 import { GlassCard } from "../kit/glass-card";
-import { IconButton } from "../kit/icon-button";
 import { toast } from "../kit/toast";
 import { useApp } from "../store";
 
@@ -33,7 +31,7 @@ function EntryName(props: { entry: HistoryEntry; onRename: (name: string) => voi
       aria-label={t("history_rename_entry")}
       placeholder={t("name_placeholder")}
       data-testid="history-rename-input"
-      className="us-focus h-10 w-full rounded-lg bg-transparent px-1 text-sm font-semibold text-accent placeholder:text-muted"
+      className="us-focus fid-hist-edit"
       onClick={(e) => e.stopPropagation()}
       onKeyDown={(e) => {
         if (e.key === "Enter") e.currentTarget.blur();
@@ -85,133 +83,176 @@ export function HistoryPanel() {
   };
 
   return (
-    <div className="flex flex-col gap-4 p-4" data-testid="history-panel">
-      <div className="flex items-center justify-between">
+    <div className="flex h-full flex-col gap-4" id="history-panel" data-testid="history-panel">
+      <div className="flex items-center justify-between" id="history-header">
         <div className="flex items-center gap-2">
-          <h2 className="text-xl font-bold">{t("history_title")}</h2>
+          <h2 id="history-title" className="fid-hist-title">
+            {t("history_title")}
+          </h2>
           {history.length > 0 && (
-            <IconButton
-              icon={allVisible ? "eye-off" : "eye"}
-              label={allVisible ? t("hide_all") : t("show_all")}
-              size={16}
+            <button
+              type="button"
+              aria-label={allVisible ? t("hide_all") : t("show_all")}
+              title={allVisible ? t("hide_all") : t("show_all")}
               data-testid="history-toggle-all"
-              className="text-muted! hover:text-ink!"
+              className="us-icon-btn us-focus fid-hist-btn"
               onClick={() => setVisible(toggleAllVisible(history, visible))}
-            />
+            >
+              <Icon name={allVisible ? "eye-off" : "eye"} size={16} />
+            </button>
           )}
         </div>
         {history.length > 0 && (
-          <Button
-            variant="soft"
+          <button
+            type="button"
+            id="clear-history-btn"
             data-testid="history-clear"
-            className="h-8 px-3 text-xs"
+            className="us-btn us-btn-ghost us-focus leading-4"
             onClick={() => void confirmClear()}
           >
             {t("clear_history")}
-          </Button>
+          </button>
         )}
       </div>
 
-      <div className="flex flex-col gap-4 pb-4">
-        {history.length === 0 && (
-          <p data-testid="history-empty" className="py-8 text-center text-muted">
-            {t("no_history")}
-            <br />
-            <span className="text-xs">{t("no_history_sub")}</span>
-          </p>
-        )}
-        {sorted.map((item) => {
-          const shown = visible.has(item.id);
-          const time = new Date(item.timestamp).toLocaleTimeString();
-          return (
-            <GlassCard
-              key={item.id}
-              as="div"
-              data-testid="history-item"
-              data-favorite={item.favorite}
-              className="group flex cursor-pointer items-center justify-between gap-2 p-3"
-              onClick={() => void copyEntry(item.password)}
-            >
-              {editingId === item.id ? (
-                <EntryName entry={item} onRename={(name) => finishRename(item.id, name)} />
-              ) : (
-                <>
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <div className="flex items-center gap-2">
-                      {item.favorite && (
-                        <span className="text-fav" data-testid="history-fav-icon">
-                          <Icon name="star" size={12} filled />
-                        </span>
-                      )}
-                      {item.name && (
-                        <span
-                          data-testid="history-name"
-                          className="truncate text-xs font-semibold text-accent"
+      <div className="fid-hist-scroll" id="history-scroll-wrapper">
+        <div className="flex flex-col gap-4" id="history-items-container">
+          {/* Séparateur d'origine : le soulèvement du premier élément ne doit pas être rogné. */}
+          <div className="fid-hist-spacer" />
+          {history.length === 0 && (
+            <p data-testid="history-empty" id="history-empty-msg" className="fid-hist-empty">
+              {t("no_history")}
+              <br />
+              <span className="fid-hist-empty-sub">{t("no_history_sub")}</span>
+            </p>
+          )}
+          {sorted.map((item) => {
+            const shown = visible.has(item.id);
+            const time = new Date(item.timestamp).toLocaleTimeString();
+            const rename = (
+              <button
+                type="button"
+                aria-label={t("history_rename_entry")}
+                title={t("history_rename_entry")}
+                data-testid="history-rename"
+                data-tone="primary"
+                className="us-icon-btn us-focus fid-hist-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setEditingId(item.id);
+                }}
+              >
+                <Icon name="pencil" size={10} />
+              </button>
+            );
+            return (
+              <GlassCard
+                key={item.id}
+                as="div"
+                data-testid="history-item"
+                data-favorite={item.favorite}
+                id={`history-item-${item.id}`}
+                className="fid-hist-item flex items-center justify-between p-3 leading-[normal]"
+                onClick={() => void copyEntry(item.password)}
+              >
+                {editingId === item.id ? (
+                  <EntryName entry={item} onRename={(name) => finishRename(item.id, name)} />
+                ) : (
+                  <>
+                    <div className="min-w-0 flex-1 overflow-hidden">
+                      <div className="flex flex-col">
+                        <div className="fid-hist-meta">
+                          {item.favorite && (
+                            <Icon
+                              name="star"
+                              size={12}
+                              filled
+                              className="fid-hist-fav-icon"
+                              testId="history-fav-icon"
+                            />
+                          )}
+                          <div className="flex w-full items-center gap-2">
+                            {item.name ? (
+                              <>
+                                <span data-testid="history-name" className="fid-hist-name">
+                                  {item.name}
+                                </span>
+                                <div className="flex items-center gap-1">
+                                  <span data-testid="history-time" className="fid-hist-time-named">
+                                    {time}
+                                  </span>
+                                  {rename}
+                                </div>
+                              </>
+                            ) : (
+                              <>
+                                <span data-testid="history-time" className="fid-hist-time">
+                                  {time}
+                                </span>
+                                {rename}
+                              </>
+                            )}
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          aria-label={t("copy")}
+                          title={shown ? undefined : t("history_reveal_hint")}
+                          data-testid="history-password"
+                          className="us-focus fid-hist-pwd"
                         >
-                          {item.name}
-                        </span>
-                      )}
-                      <span
-                        data-testid="history-time"
-                        className={`whitespace-nowrap text-muted ${item.name ? "ml-auto text-2xs" : "text-xs"}`}
-                      >
-                        {time}
-                      </span>
-                      <IconButton
-                        icon="pencil"
-                        label={t("history_rename_entry")}
-                        size={12}
-                        data-testid="history-rename"
-                        className="size-5 text-muted! hover:text-ink!"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setEditingId(item.id);
-                        }}
-                      />
+                          {shown ? item.password : MASK}
+                        </button>
+                      </div>
                     </div>
-                    <button
-                      type="button"
-                      aria-label={t("copy")}
-                      title={shown ? undefined : t("history_reveal_hint")}
-                      data-testid="history-password"
-                      className="us-focus block cursor-pointer truncate rounded text-left font-secret text-sm"
-                    >
-                      {shown ? item.password : MASK}
-                    </button>
-                  </div>
-                  {/* biome-ignore lint/a11y/noStaticElementInteractions: simple enveloppe qui garde les clics des boutons loin du clic de carte. */}
-                  {/* biome-ignore lint/a11y/useKeyWithClickEvents: idem, les boutons enfants portent le clavier. */}
-                  <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
-                    <IconButton
-                      icon={shown ? "eye-off" : "eye"}
-                      label={t("history_toggle_reveal")}
-                      pressed={shown}
-                      data-testid="history-eye"
-                      className="text-muted!"
-                      onClick={() => setVisible(toggleVisible(visible, item.id))}
-                    />
-                    <IconButton
-                      icon="star"
-                      filled={item.favorite}
-                      label={t("history_toggle_favorite")}
-                      aria-pressed={item.favorite}
-                      data-testid="history-star"
-                      className={item.favorite ? "text-fav!" : "text-muted!"}
-                      onClick={() => toggleFavorite(item.id)}
-                    />
-                    <IconButton
-                      icon="trash"
-                      label={t("history_delete_entry")}
-                      data-testid="history-delete"
-                      className="text-danger-ink/70! hover:text-danger-ink!"
-                      onClick={() => deleteEntry(item.id)}
-                    />
-                  </div>
-                </>
-              )}
-            </GlassCard>
-          );
-        })}
+                    {/* biome-ignore lint/a11y/noStaticElementInteractions: simple enveloppe qui garde les clics des boutons loin du clic de carte. */}
+                    {/* biome-ignore lint/a11y/useKeyWithClickEvents: idem, les boutons enfants portent le clavier. */}
+                    <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
+                      <button
+                        type="button"
+                        aria-label={t("history_toggle_reveal")}
+                        title={t("history_toggle_reveal")}
+                        aria-pressed={shown}
+                        data-testid="history-eye"
+                        className="us-icon-btn us-focus fid-hist-btn"
+                        onClick={() => setVisible(toggleVisible(visible, item.id))}
+                      >
+                        <Icon name={shown ? "eye-off" : "eye"} size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={t("history_toggle_favorite")}
+                        title={t("history_toggle_favorite")}
+                        aria-pressed={item.favorite}
+                        data-testid="history-star"
+                        data-tone="secondary"
+                        className="us-icon-btn us-focus fid-hist-btn"
+                        onClick={() => toggleFavorite(item.id)}
+                      >
+                        <Icon
+                          name="star"
+                          size={18}
+                          filled={item.favorite}
+                          className={item.favorite ? "fid-hist-fav-icon" : ""}
+                        />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={t("history_delete_entry")}
+                        title={t("history_delete_entry")}
+                        data-testid="history-delete"
+                        className="us-icon-btn us-focus fid-hist-btn fid-hist-del"
+                        onClick={() => deleteEntry(item.id)}
+                      >
+                        <Icon name="trash" size={18} />
+                      </button>
+                    </div>
+                  </>
+                )}
+              </GlassCard>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 
 import { CRACK_SCENARIOS, type CrackTimes, formatDuration, scrambleLength } from "@/core";
+import { CfgHelp } from "../config/config-parts";
 import { useT } from "../i18n";
-import { HelpPopover } from "../kit/help-popover";
 
 const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
 
@@ -38,7 +38,7 @@ export function ScrambleText({ length }: { length: number }) {
     };
   }, [length]);
   return (
-    <span data-testid="scramble" className="font-mono opacity-70">
+    <span data-testid="scramble" className="fid-scramble">
       {text}
     </span>
   );
@@ -56,27 +56,20 @@ export function CrackTimesGrid({
   const t = useT();
   const [scrambleLen] = useState(() => scrambleLength(Math.random));
   return (
-    <div className="mb-4 grid grid-cols-2 gap-3" data-testid="crack-times">
+    <div className="fid-crack" data-testid="crack-times">
       {CRACK_SCENARIOS.map((s) => {
         const d = formatDuration(times[s.timesKey], postQuantum);
         return (
-          <div
-            key={s.id}
-            data-testid={`crack-${s.id}`}
-            className="flex flex-col rounded-xl bg-fill p-2"
-          >
-            <span className="mb-1 flex items-center text-2xs text-muted">
+          <div key={s.id} data-testid={`crack-${s.id}`} className="fid-crack-item">
+            <span className="fid-crack-label">
               {t(s.labelKey as never)}
-              <span className="ml-1 opacity-70">({s.rate})</span>
-              <HelpPopover title={t(s.labelKey as never)}>{t(s.tooltipKey as never)}</HelpPopover>
+              <span className="fid-crack-sub">({s.rate})</span>
+              <CfgHelp title={t(s.labelKey as never)} content={t(s.tooltipKey as never)} />
             </span>
-            <span
-              data-testid={`crack-${s.id}-value`}
-              className="min-h-5 text-sm font-semibold text-ink"
-            >
+            <span data-testid={`crack-${s.id}-value`} className="fid-crack-value">
               {loading ? <ScrambleText length={scrambleLen} /> : t(d.key, d.n)}
             </span>
-            {postQuantum && <span className="mt-0.5 text-2xs text-info">{PQ_MENTION}</span>}
+            {postQuantum && <span className="fid-crack-pq">{PQ_MENTION}</span>}
           </div>
         );
       })}

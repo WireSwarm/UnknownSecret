@@ -14,13 +14,17 @@ const PATHS = {
   trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
   pencil: "M4 20l1-5L16 4l4 4L9 19zM14 6l4 4",
   external: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
-  import: "M12 4v11M8 11l4 4 4-4M4 20h16",
-  export: "M12 15V4M8 8l4-4 4 4M4 20h16",
+  // Origine : Upload (flèche vers le haut) pour Importer, Download (flèche vers le bas) pour Exporter.
+  import: "M12 15V4M8 8l4-4 4 4M4 20h16",
+  export: "M12 4v11M8 11l4 4 4-4M4 20h16",
   plus: "M12 5v14M5 12h14",
   "chevron-down": "M6 9l6 6 6-6",
   "chevron-up": "M6 15l6-6 6 6",
   "chevron-right": "M9 6l6 6-6 6",
-  settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6",
+  sliders: "M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6",
+  // Engrenage maison (anneau, moyeu et huit dents) : « Configuration » (onglet, titre du panneau, palette).
+  settings:
+    "M12 5.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M16.6 7.4l2.1-2.1M16.6 16.6l2.1 2.1M7.4 16.6l-2.1 2.1M7.4 7.4L5.3 5.3",
   clock: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2",
   menu: "M4 6h16M4 12h16M4 18h16",
   globe: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
@@ -66,6 +70,7 @@ export function Icon({
   filled = false,
   strokeWidth = 1.75,
   className,
+  testId,
 }: {
   name: IconName;
   size?: number;
@@ -74,9 +79,11 @@ export function Icon({
   /** Épaisseur du trait (défaut 1,75). */
   strokeWidth?: number;
   className?: string;
+  testId?: string;
 }) {
   return (
     <svg
+      data-testid={testId}
       width={size}
       height={size}
       viewBox="0 0 24 24"

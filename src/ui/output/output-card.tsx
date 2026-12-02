@@ -66,6 +66,7 @@ export function OutputCard() {
       id="password-output-card"
       data-testid="output-card"
       data-us-card=""
+      data-still=""
       className="net-glass us-card flex flex-col gap-4 rounded-3xl border border-hair p-6 leading-[normal]"
     >
       <h2 className="sr-only">{t("slot_output")}</h2>
@@ -100,9 +101,7 @@ export function OutputCard() {
             title={t("toggle_statistics")}
             onClick={toggleStats}
           >
-            <span className={statsOpen ? "text-accent" : ""}>
-              <Icon name="stats" size={20} />
-            </span>
+            <Icon name="stats" size={20} className={statsOpen ? "text-accent" : ""} />
           </button>
           <button
             type="button"
@@ -121,7 +120,7 @@ export function OutputCard() {
         </div>
       </div>
 
-      <StatsPanel embedded />
+      <StatsPanel />
     </section>
   );
 }

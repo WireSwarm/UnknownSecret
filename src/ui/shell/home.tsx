@@ -1,5 +1,5 @@
 // Rôle : mise en page d'accueil des écrans (parité P4 et P44) : une colonne, puis deux colonnes 5.2fr et 3fr dès 1100 px ; gauche = carte de sortie (statistiques dépliables dedans), préréglages, vérification Unicode ; droite = onglets.
-// Contrainte : chaque écran est un composant dans son propre fichier (src/ui/output, stats, presets, unicode-check, config, history) pour que les lots suivants travaillent sans conflit.
+// Contrainte : cadre repris de `legacy/src/App.css` (`.app-main`, 98 % de large, 1300 px au plus, 6 rem sous le haut de page) ; chaque écran est un composant dans son propre fichier.
 import { OutputCard } from "../output/output-card";
 import { PresetsPanel } from "../presets/presets-panel";
 import { UnicodeCheckCard } from "../unicode-check/unicode-check-card";
@@ -7,12 +7,14 @@ import { RightTabs } from "./right-tabs";
 
 export function Home() {
   return (
-    <main className="us-enter mx-auto grid w-full max-w-page grid-cols-1 gap-6 wide:grid-cols-[minmax(0,5.2fr)_minmax(0,3fr)]">
-      <div className="flex min-w-0 flex-col gap-6">
-        <OutputCard />
-        <PresetsPanel />
-        <UnicodeCheckCard />
-      </div>
+    <main className="us-enter fid-page">
+      <section className="min-w-0">
+        <div className="flex flex-col gap-6">
+          <OutputCard />
+          <PresetsPanel />
+          <UnicodeCheckCard />
+        </div>
+      </section>
       <RightTabs />
     </main>
   );
