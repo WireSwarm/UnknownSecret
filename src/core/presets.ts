@@ -1,5 +1,5 @@
 // Rôle : préréglages (schéma, enregistrement, export et import JSON, fusion des doublons, préréglages par défaut, détection de l'actif).
-// Contrainte : format d'échange identique à l'oracle (`legacy/.../GeneratorPanel.jsx:642-701`) ; fonctions pures, ids et dates injectés.
+// Contrainte : format d'échange identique à l'oracle (l'origine (`origin/main`, v1.0.2, `1c6a2d4`), `GeneratorPanel.jsx:642-701`) ; fonctions pures, ids et dates injectés.
 import * as z from "zod";
 import {
   type ActiveSet,

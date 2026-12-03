@@ -1,17 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { buildCharset } from "./charsets";
 import { generatePassword } from "./generate";
-import { installOracleRandom, legacy } from "./oracle.test-utils";
+import { oracleGenerate } from "./parite.test-utils";
 import { buildPool } from "./pool";
 import { moduloRandomInt, seededUint32 } from "./random.test-utils";
 
 type Params = Record<string, unknown>;
 
-/** Exécute l'oracle et le port avec la même suite d'aléa ; vérifie sortie ET consommation de l'aléa. */
+/** Compare le port à la sortie figée de l'oracle (même suite d'aléa) ; vérifie sortie ET consommation de l'aléa. */
 async function compare(params: Params, seed: number) {
-  const nextOracle = seededUint32(seed);
-  installOracleRandom(nextOracle);
-  const expected = await legacy.generatePassword(params);
+  const expected = await oracleGenerate(params, seed);
 
   const nextMine = seededUint32(seed);
   const actual = await generatePassword(params, moduloRandomInt(nextMine));
@@ -20,7 +18,7 @@ async function compare(params: Params, seed: number) {
   expect(actual.entropy).toBe(expected.entropy);
   expect(actual.combinations).toBe(expected.combinations);
   // Même nombre de tirages consommés : la suite repart au même point.
-  expect(nextMine()).toBe(nextOracle());
+  expect(nextMine()).toBe(expected.next);
 }
 
 const sets = {

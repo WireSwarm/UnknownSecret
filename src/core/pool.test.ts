@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { legacyBuildPool } from "./oracle.test-utils";
+import { oraclePoolProof, proof } from "./parite.test-utils";
 import { buildPool, customCopies } from "./pool";
 
 describe("parité du pool avec handleGenerate", () => {
@@ -15,7 +15,7 @@ describe("parité du pool avec handleGenerate", () => {
           for (const standardCharsetDisabled of [false, true]) {
             const exclude = "";
             const cfg = { tokens, exclude, customCharset, standardCharsetDisabled, customWeight };
-            expect(buildPool(cfg)).toEqual(legacyBuildPool({ ...cfg, include: "x" }));
+            expect(proof(buildPool(cfg))).toEqual(oraclePoolProof({ ...cfg, include: "x" }));
             n++;
           }
         }
@@ -33,7 +33,7 @@ describe("parité du pool avec handleGenerate", () => {
         standardCharsetDisabled: false,
         customWeight,
       };
-      expect(buildPool(cfg)).toEqual(legacyBuildPool({ ...cfg, include: "" }));
+      expect(proof(buildPool(cfg))).toEqual(oraclePoolProof({ ...cfg, include: "" }));
     }
   });
 });
@@ -48,7 +48,7 @@ describe("exclusions : mêmes pools que l'oracle quand le jeu standard n'est pas
         standardCharsetDisabled: true,
         customWeight: 40,
       };
-      expect(buildPool(disabled)).toEqual(legacyBuildPool({ ...disabled, include: "" }));
+      expect(proof(buildPool(disabled))).toEqual(oraclePoolProof({ ...disabled, include: "" }));
     }
     const untouched = {
       tokens: ["alphanums"],
@@ -57,7 +57,7 @@ describe("exclusions : mêmes pools que l'oracle quand le jeu standard n'est pas
       standardCharsetDisabled: false,
       customWeight: 40,
     };
-    expect(buildPool(untouched)).toEqual(legacyBuildPool({ ...untouched, include: "" }));
+    expect(proof(buildPool(untouched))).toEqual(oraclePoolProof({ ...untouched, include: "" }));
   });
 });
 
@@ -69,8 +69,8 @@ describe("C1 : écart voulu, les interdits filtrent aussi le jeu standard", () =
           for (const standardCharsetDisabled of [false, true]) {
             for (const exclude of ["a", "aé", "😀\\<>", "abcdefghijklmnopqrstuvwxyz"]) {
               const cfg = { tokens, exclude, customCharset, standardCharsetDisabled, customWeight };
-              expect(buildPool(cfg)).toEqual(
-                legacyBuildPool({ ...cfg, include: "" }, { fixForbiddenOnStandardSet: true }),
+              expect(proof(buildPool(cfg))).toEqual(
+                oraclePoolProof({ ...cfg, include: "" }, { fixForbiddenOnStandardSet: true }),
               );
             }
           }

@@ -1,5 +1,5 @@
 // Rôle : pictogrammes maison (trait seul, 24x24, currentColor), pomme à 5 stades et dé d'origine de l'ancien outil ; aucune banque tierce.
-// Contrainte : les tracés de la pomme et du dé sont ceux de `legacy/.../GeneratorPanel.jsx` (en-tête et `AppleIcon`), sans modification.
+// Contrainte : les tracés de la pomme et du dé sont ceux de l'origine (`origin/main`, v1.0.2, `1c6a2d4`), `GeneratorPanel.jsx` (en-tête et `AppleIcon`), sans modification.
 const PATHS = {
   search: "M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-4-4",
   eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6",

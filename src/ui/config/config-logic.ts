@@ -1,5 +1,5 @@
 // Rôle : règles d'interface pures du panneau Configuration (apparence d'un jeu, tooltips, position du popover, longueur affichée, validation d'un champ à l'Entrée ou à la perte de focus).
-// Contrainte : sans React ni DOM (testable seul) ; chaque règle reprend `legacy/.../GeneratorPanel.jsx` et `HelpPopover.jsx`, référence de ligne en commentaire.
+// Contrainte : sans React ni DOM (testable seul) ; chaque règle reprend l'origine (`origin/main`, v1.0.2, `1c6a2d4`), `GeneratorPanel.jsx` et `HelpPopover.jsx`, référence de ligne en commentaire.
 import type { NestedSet } from "@/core";
 
 export type SetLook = "active" | "hover" | "included" | "child" | "idle";

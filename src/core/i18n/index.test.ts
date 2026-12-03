@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-// @ts-expect-error l'oracle est un module JS sans types
-import { translations as legacy } from "../../../legacy/src/i18n/translations.js";
+import { readFixture } from "../parite.test-utils";
 import { enExtra, frExtra } from "./extra";
 import {
   detectLanguage,
@@ -16,7 +15,30 @@ const FORBIDDEN_DASHES = new RegExp(
   `[${String.fromCharCode(0x2010)}-${String.fromCharCode(0x2015)}${String.fromCharCode(0x2212)}]`,
 );
 type Dict = Record<string, string | ((n: number) => string)>;
-const oracle = legacy as { fr: Dict; en: Dict };
+
+type FrozenEntry = { key: string; value: string } | { key: string; fn: [number | null, string][] };
+
+/** Dictionnaires d'origine (`translations.js`, v1.0.2) reconstruits depuis la fixture figée : les fonctions rendent les sorties capturées. */
+function frozenDict(entries: FrozenEntry[]): Dict {
+  const dict: Dict = {};
+  for (const entry of entries) {
+    if ("value" in entry) {
+      dict[entry.key] = entry.value;
+      continue;
+    }
+    const outputs = new Map(entry.fn.map(([arg, out]) => [arg, out]));
+    dict[entry.key] = (n: number) => {
+      const out = outputs.get(n === undefined ? null : n);
+      if (out === undefined) throw new Error(`sortie non figée pour ${entry.key}(${n})`);
+      return out;
+    };
+  }
+  return dict;
+}
+
+const frozen = readFixture<{ fr: FrozenEntry[]; en: FrozenEntry[] }>("i18n");
+const oracle = { fr: frozenDict(frozen.fr), en: frozenDict(frozen.en) };
+const legacy = oracle;
 
 describe("parité des dictionnaires avec translations.js", () => {
   for (const lang of ["fr", "en"] as const) {

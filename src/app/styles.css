@@ -625,7 +625,7 @@ body {
 }
 
 /* ==========================================================================================
-   Lot M2c : panneau Configuration, reproduction fidèle de l'origine (legacy/src/index.css et GeneratorPanel.jsx).
+   Lot M2c : panneau Configuration, reproduction fidèle de l'origine (origine : `index.css` et `GeneratorPanel.jsx` de `origin/main`, v1.0.2, `1c6a2d4`).
    Chaque dimension est celle de l'origine, nommée ici ; seules les COULEURS passent par les tokens du socle :
    les blancs translucides de l'origine deviennent l'encre du thème (`--color-ink`) au même taux de transparence,
    l'indigo `--primary` devient l'accent bleu. Les couleurs porteuses de sens gardent leur teinte.
@@ -1541,7 +1541,7 @@ input[type="range"].cfg-range::-moz-range-track {
 
 /* ==========================================================================
    Lot M2f : passe de parité, coquille, onglets de droite, statistiques, préréglages, vérification Unicode, historique.
-   Valeurs de legacy/src (App.css, index.css, PasswordStats.jsx, UnicodeChecker.jsx, HistoryPanel.jsx), couleurs en tokens.
+   Valeurs de l'origine (`origin/main`, v1.0.2, `1c6a2d4` : App.css, index.css, PasswordStats.jsx, UnicodeChecker.jsx, HistoryPanel.jsx), couleurs en tokens.
    ========================================================================== */
 :root {
   --fid-page-margin-top: 6rem;

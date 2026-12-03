@@ -1,6 +1,4 @@
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   BIGINT_LENGTH_LIMIT,
   barWidthCss,
@@ -10,11 +8,7 @@ import {
   strengthTier,
 } from "./entropy";
 
-vi.mock("lucide-react", () => ({ Edit2: () => null }));
-vi.mock("../../legacy/src/i18n", () => ({ useLanguage: () => ({ t: (k: string) => k }) }));
-
-// @ts-expect-error : composant d'origine en JSX sans types, rendu côté serveur comme oracle
-import { EntropyMeter } from "../../legacy/src/components/generator/EntropyMeter.jsx";
+import { readFixture } from "./parite.test-utils";
 
 interface Rendered {
   tier: string;
@@ -23,37 +17,28 @@ interface Rendered {
   helix: boolean;
   trackDimmed: boolean;
   bitsText: string;
-  combText: string | null;
 }
 
-/** Rend le vrai composant d'origine et en extrait ce que l'interface en lit. */
-function oracle(entropy: number, postQuantum: boolean, combinations?: bigint): Rendered {
-  const html = renderToStaticMarkup(
-    createElement(EntropyMeter as never, {
-      entropy,
-      combinations,
-      password: "x",
-      id: "m",
-      isPostQuantum: postQuantum,
-    }),
-  );
-  const tier = /id="m-strength">strength_([a-z_]+)</.exec(html)?.[1] as string;
-  const fill = /id="m-bar-fill"[^>]*style="([^"]*)"/.exec(html)?.[1] as string;
-  const width = /width:([^;]*);/.exec(fill)?.[1] as string;
-  const shadow = /box-shadow:([^;]*);/.exec(fill)?.[1] as string;
-  const halo = shadow === "none" ? "none" : shadow.includes("40px") ? "demon" : "glow";
-  const track = /id="m-bar-track" style="([^"]*)"/.exec(html)?.[1] as string;
-  const bitsText = /entropy_label<\/span><span>([^<]*)</.exec(html)?.[1] as string;
-  const combText = /comb<\/span><span>([^<]*)</.exec(html)?.[1] ?? null;
-  return {
-    tier,
-    width,
-    halo,
-    helix: html.includes('id="m-helix"'),
-    trackDimmed: track.includes("opacity:0.3"),
-    bitsText,
-    combText,
-  };
+/** Sorties figées du composant d'origine `EntropyMeter` (rendu côté serveur, v1.0.2) pour chaque (bits, post-quantique). */
+const frozen = readFixture<{
+  meter: Record<string, [string, string, Rendered["halo"], boolean, boolean, string]>;
+  combinations: Record<string, string | null>;
+  absent: { width0: string; combText: string | null };
+}>("entropy");
+
+function oracle(entropy: number, postQuantum: boolean): Rendered {
+  const row = frozen.meter[`${postQuantum}|${entropy}`];
+  if (!row)
+    throw new Error(`sortie non figée pour ${entropy} bits (post-quantique : ${postQuantum})`);
+  const [tier, width, halo, helix, trackDimmed, bitsText] = row;
+  return { tier, width, halo, helix, trackDimmed, bitsText };
+}
+
+/** Texte des combinaisons rendu par l'interface d'origine pour une valeur donnée. */
+function oracleCombText(c: bigint): string | null {
+  const text = frozen.combinations[c.toString()];
+  if (text === undefined) throw new Error(`combinaisons non figées pour ${c}`);
+  return text;
 }
 
 function mine(entropy: number, postQuantum: boolean) {
@@ -103,7 +88,7 @@ describe("parité des paliers et de la géométrie avec EntropyMeter", () => {
   it("entropie absente ou nulle : très faible, comme `entropy || 0`", () => {
     expect(strengthTier(undefined, false).tier).toBe("very_weak");
     expect(strengthTier(0, false)).toEqual(strengthTier(null, false));
-    expect(barWidthCss(strengthTier(0, false).bar)).toBe(oracle(0, false).width);
+    expect(barWidthCss(strengthTier(0, false).bar)).toBe(frozen.absent.width0);
   });
 
   it("8 paliers, seuils croissants", () => {
@@ -133,11 +118,11 @@ describe("parité de la notation scientifique", () => {
   ];
   it("même texte que l'interface d'origine", () => {
     for (const c of values) {
-      expect(formatCombinations(c)).toBe(oracle(100, false, c).combText);
+      expect(formatCombinations(c)).toBe(oracleCombText(c));
     }
   });
   it("combinaisons absentes : ligne masquée dans l'original, texte vide ici", () => {
-    expect(oracle(100, false, undefined).combText).toBeNull();
+    expect(frozen.absent.combText).toBeNull();
     expect(formatCombinations(undefined)).toBe("");
   });
 });

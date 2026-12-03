@@ -5,7 +5,7 @@ Générateur de mots de passe à support UTF-8 complet : jeux de caractères emb
 - Langues : docs et commentaires = FR. Code, identifiants, commits = EN. Interface = FR par défaut, EN disponible.
 - Tutoiement : tu tutoies Arnaud. **Un seul tiret : `-`**, jamais de cadratin (imposé par `check:tirets`).
 - **Règle d'or : on ne retire aucune feature de `origin/main`** (référence `1c6a2d4`, v1.0.2). On restyle, on ne simplifie pas. Une fonction qui pose problème = une question à Arnaud, et elle reste en attendant. Les seuls écarts décidés sont listés dans `docs/CHANTIER.md` (réponses à la salve).
-- **Oracle de parité : `legacy/`** (ancien `src/`, `index.html`, `vite.config.js`, `eslint.config.js`, déplacés sans modification). Il sert aux tests de parité du cœur (M1) et sera supprimé en fin de M2. Il est exclu de Biome, de tsc, des contrôles `check:*` et du build : on ne le modifie pas.
+- **Parité figée** : l'oracle `legacy/` (ancien code) a été retiré le 2026-12-02. Ses sorties sont figées dans `src/core/__fixtures__/parite-*.json` (générées une fois depuis l'origine, `origin/main`, v1.0.2, `1c6a2d4`) ; les tests de parité du cœur comparent à ces fixtures, on ne les réécrit pas à la main. Le code d'origine reste lisible via git (`1c6a2d4`).
 - Outil statique : aucun serveur, aucun compte, aucune donnée hors du navigateur. Seule sortie vers un tiers : le clic d'inspection vers compart.com, gardé (avec `noopener`). Aucun `fetch` vers l'ERP. Rien ne suppose qu'on tourne sous l'ERP (base par `UNKNOWNSECRET_BASE`).
 - Déploiement d'origine : Cloudflare Pages (`wrangler.toml`, devDependency `wrangler`), intouché pendant la refonte.
 
@@ -26,7 +26,7 @@ Bun, Vite 8, React 19, TypeScript strict, Tailwind 4 (`@theme`), Zustand, Zod, B
 - Polices ou ressources chargées depuis un tiers (aucune requête vers Google).
 
 ## Frontières d'import
-- `src/core` n'importe ni React ni `src/ui` ni `src/app` ; se teste sans DOM. Seule exception : les tests de parité lisent `legacy/` (jusqu'à la fin de M2).
+- `src/core` n'importe ni React ni `src/ui` ni `src/app` ; se teste sans DOM. Les tests de parité lisent leurs fixtures figées (`src/core/__fixtures__/`), plus aucun ancien code.
 - `src/ui` importe `src/core`. `src/app` importe les deux.
 
 ## Conventions

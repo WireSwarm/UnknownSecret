@@ -1,5 +1,5 @@
 // Rôle : configuration du générateur (schéma Zod, défauts, lecture tolérante) et règles d'édition de l'écran Configuration.
-// Contrainte : fonctions pures, sans DOM ; chaque règle reprend `legacy/.../GeneratorPanel.jsx` (référence de ligne en commentaire).
+// Contrainte : fonctions pures, sans DOM ; chaque règle reprend l'origine (`origin/main`, v1.0.2, `1c6a2d4`), `GeneratorPanel.jsx` (référence de ligne en commentaire).
 import * as z from "zod";
 
 /** Jeux emboîtés, du plus petit au plus grand (`GeneratorPanel.jsx:327`) : chacun inclut ceux de gauche. */

@@ -1,4 +1,4 @@
-// Rôle : dictionnaire français repris mot pour mot de `legacy/src/i18n/translations.js` (ne pas retoucher : le test de parité le compare à l'oracle).
+// Rôle : dictionnaire français repris mot pour mot de `translations.js`, fichier de l'origine (`origin/main`, v1.0.2, `1c6a2d4`) ; ne pas retoucher : le test de parité le compare à la fixture figée `__fixtures__/parite-i18n.json`.
 // Contrainte : texte d'origine inchangé, même quand il vouvoie ou contient une erreur (liste dans `src/core/PARITE-ETAT.md`).
 export const frLegacy = {
   app_subtitle: "Générateur de mots de passe premium",

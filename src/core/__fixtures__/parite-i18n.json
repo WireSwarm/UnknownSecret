@@ -1,0 +1,1994 @@
+{
+ "fr": [
+  {
+   "key": "app_subtitle",
+   "value": "Générateur de mots de passe premium"
+  },
+  {
+   "key": "tab_config",
+   "value": "Configuration"
+  },
+  {
+   "key": "tab_history",
+   "value": "Historique"
+  },
+  {
+   "key": "menu_lang",
+   "value": "Langue"
+  },
+  {
+   "key": "menu_source_code",
+   "value": "Code source"
+  },
+  {
+   "key": "menu_about",
+   "value": "À propos"
+  },
+  {
+   "key": "about_title",
+   "value": "À propos"
+  },
+  {
+   "key": "about_close",
+   "value": "Fermer"
+  },
+  {
+   "key": "about_desc",
+   "value": "UnknownSecret génère des mots de passe cryptographiquement sûrs via window.crypto.getRandomValues(). Supporte les caractères ASCII, Unicode étendu, emojis et plus de 60 langues."
+  },
+  {
+   "key": "stop_inspecting",
+   "value": "Arrêter l'inspection"
+  },
+  {
+   "key": "hide",
+   "value": "Masquer"
+  },
+  {
+   "key": "show",
+   "value": "Afficher"
+  },
+  {
+   "key": "regenerate",
+   "value": "Régénérer"
+  },
+  {
+   "key": "inspect_characters",
+   "value": "Inspecter les caractères"
+  },
+  {
+   "key": "copy_password",
+   "value": "Copier"
+  },
+  {
+   "key": "copied",
+   "value": "Copié !"
+  },
+  {
+   "key": "toggle_statistics",
+   "value": "Afficher les statistiques"
+  },
+  {
+   "key": "custom_configurations",
+   "value": "Configurations personnalisées"
+  },
+  {
+   "key": "preset_name_placeholder",
+   "value": "Nom de la configuration..."
+  },
+  {
+   "key": "drop_json_import",
+   "value": "Déposer un fichier JSON pour importer"
+  },
+  {
+   "key": "presets_added_to_list",
+   "value": "Les préréglages seront ajoutés à votre liste"
+  },
+  {
+   "key": "clear",
+   "value": "Effacer"
+  },
+  {
+   "key": "sure",
+   "value": "Sûr ?"
+  },
+  {
+   "key": "really",
+   "value": "VRAIMENT ?"
+  },
+  {
+   "key": "save_current",
+   "value": "Sauvegarder"
+  },
+  {
+   "key": "hold_shift_pre",
+   "value": "Maintenez "
+  },
+  {
+   "key": "hold_shift_post",
+   "value": " pour supprimer des préréglages"
+  },
+  {
+   "key": "import_presets_title",
+   "value": "Importer des préréglages"
+  },
+  {
+   "key": "export_presets_title",
+   "value": "Exporter les préréglages"
+  },
+  {
+   "key": "default_configurations",
+   "value": "Configurations par défaut"
+  },
+  {
+   "key": "duplicate_presets_title",
+   "value": "Préréglages en double"
+  },
+  {
+   "key": "duplicate_presets_exist",
+   "value": "Les préréglages suivants existent déjà :"
+  },
+  {
+   "key": "new_presets_added_n",
+   "fn": [
+    [
+     null,
+     "undefined nouveau préréglage sera ajouté."
+    ],
+    [
+     0,
+     "0 nouveau préréglage sera ajouté."
+    ],
+    [
+     1,
+     "1 nouveau préréglage sera ajouté."
+    ],
+    [
+     2,
+     "2 nouveaux préréglages seraont ajoutés."
+    ],
+    [
+     3,
+     "3 nouveaux préréglages seraont ajoutés."
+    ],
+    [
+     5,
+     "5 nouveaux préréglages seraont ajoutés."
+    ],
+    [
+     10,
+     "10 nouveaux préréglages seraont ajoutés."
+    ],
+    [
+     59,
+     "59 nouveaux préréglages seraont ajoutés."
+    ],
+    [
+     100,
+     "100 nouveaux préréglages seraont ajoutés."
+    ],
+    [
+     1000,
+     "1000 nouveaux préréglages seraont ajoutés."
+    ]
+   ]
+  },
+  {
+   "key": "overwrite",
+   "value": "Écraser"
+  },
+  {
+   "key": "skip_duplicates",
+   "value": "Ignorer les doublons"
+  },
+  {
+   "key": "confirm_save",
+   "value": "Confirmer"
+  },
+  {
+   "key": "cancel_save",
+   "value": "Annuler"
+  },
+  {
+   "key": "delete_preset_title",
+   "value": "Supprimer le préréglage"
+  },
+  {
+   "key": "configuration",
+   "value": "Configuration"
+  },
+  {
+   "key": "reset_config",
+   "value": "Réinitialiser"
+  },
+  {
+   "key": "reset_config_title",
+   "value": "Réinitialiser la configuration par défaut"
+  },
+  {
+   "key": "password_length",
+   "value": "Longueur du mot de passe"
+  },
+  {
+   "key": "click_edit_length",
+   "value": "Cliquer pour modifier la longueur"
+  },
+  {
+   "key": "click_edit_max",
+   "value": "Cliquer pour modifier le maximum"
+  },
+  {
+   "key": "charset_title",
+   "value": "Jeu de caractères"
+  },
+  {
+   "key": "lowercase",
+   "value": "Minuscules"
+  },
+  {
+   "key": "uppercase",
+   "value": "Majuscules"
+  },
+  {
+   "key": "numbers",
+   "value": "Chiffres"
+  },
+  {
+   "key": "basic_symbols",
+   "value": "Symboles basiques"
+  },
+  {
+   "key": "advanced_symbols",
+   "value": "Symboles avancés"
+  },
+  {
+   "key": "set_title_ascii_extended",
+   "value": "ASCII Étendu"
+  },
+  {
+   "key": "set_title_symbols_set",
+   "value": "Avec Symboles"
+  },
+  {
+   "key": "set_title_active_languages",
+   "value": "Langues Actives"
+  },
+  {
+   "key": "set_title_emojis",
+   "value": "Avec Emojis"
+  },
+  {
+   "key": "set_title_all_unicode",
+   "value": "Tout Unicode"
+  },
+  {
+   "key": "set_desc_ascii_extended",
+   "value": "+ Plus de symboles (Latin étendu A & B (U+0100-024F))"
+  },
+  {
+   "key": "set_desc_symbols_set",
+   "value": "+ Flèches, Maths, Monnaie (→∑€...)"
+  },
+  {
+   "key": "set_desc_active_languages",
+   "value": "+ Grec, Cyrillique, Hébreu, Arabe (αБא...)"
+  },
+  {
+   "key": "set_desc_emojis",
+   "value": "+ Emojis (🎉🔥💻...)"
+  },
+  {
+   "key": "set_desc_all_unicode",
+   "value": "+ BMP complet (CJK, Technique...)"
+  },
+  {
+   "key": "charset_characters",
+   "value": "caractères"
+  },
+  {
+   "key": "included_by",
+   "value": "Inclus dans "
+  },
+  {
+   "key": "options_title",
+   "value": "Options"
+  },
+  {
+   "key": "randomize_length_label",
+   "value": "Longueur aléatoire (jusqu'à -"
+  },
+  {
+   "key": "click_change_deviation",
+   "value": "Cliquer pour modifier l'écart %"
+  },
+  {
+   "key": "randomize_length_help_title",
+   "value": "Longueur aléatoire"
+  },
+  {
+   "key": "randomize_length_help",
+   "value": "Obscurcit les patterns d'utilisation en randomisant légèrement la longueur. Utile contre les attaques en boîte blanche ou pour éviter des patterns de longueur fixe."
+  },
+  {
+   "key": "ensure_compat_label",
+   "value": "Assurer la compatibilité"
+  },
+  {
+   "key": "ensure_compat_help_title",
+   "value": "Assurer la compatibilité"
+  },
+  {
+   "key": "ensure_compat_help",
+   "value": "Restreint le jeu de caractères pour garantir la présence d'au moins un caractère de chaque bloc actif (minuscules, majuscules, chiffres, symboles)."
+  },
+  {
+   "key": "compat_desc",
+   "value": "Garantit au moins un caractère de chaque option de jeu de caractères actif."
+  },
+  {
+   "key": "advanced_title",
+   "value": "Avancé"
+  },
+  {
+   "key": "post_quantum_label",
+   "value": "Résistance Post-Quantique"
+  },
+  {
+   "key": "post_quantum_help_title",
+   "value": "Résistance Post-Quantique"
+  },
+  {
+   "key": "post_quantum_help",
+   "value": "Estime la sécurité face aux futures attaques quantiques. L'algorithme de Grover divise l'entropie effective par deux (racine carrée), donc nous divisons l'entropie par 2."
+  },
+  {
+   "key": "post_quantum_desc",
+   "value": "Simule l'impact de l'algorithme de Grover : l'entropie effective est divisée par deux (N/2)."
+  },
+  {
+   "key": "guarantee_ascii_label",
+   "value": "Garantir ASCII (>="
+  },
+  {
+   "key": "click_change_ascii",
+   "value": "Cliquer pour modifier le % ASCII minimum"
+  },
+  {
+   "key": "custom_charset_label",
+   "value": "Jeu de caractères personnalisé"
+  },
+  {
+   "key": "custom_charset_desc",
+   "value": "Le mot de passe sera uniquement composé des caractères suivants :"
+  },
+  {
+   "key": "add_chars_label",
+   "value": "Ajouter des caractères au jeu"
+  },
+  {
+   "key": "add_chars_desc",
+   "value": "J'ajoute les caractères suivants dans les mots de passe :"
+  },
+  {
+   "key": "custom_charset_help_title",
+   "value": "Jeu de caractères personnalisé"
+  },
+  {
+   "key": "custom_charset_help",
+   "value": "Permet un contrôle précis des caractères autorisés pour des exigences spécifiques."
+  },
+  {
+   "key": "add_chars_help_title",
+   "value": "Ajouter des caractères"
+  },
+  {
+   "key": "add_chars_help",
+   "value": "Injecte manuellement des caractères spécifiques dans le pool de génération."
+  },
+  {
+   "key": "custom_charset_placeholder",
+   "value": "Ajouter des caractères (ex. ñçµ...)"
+  },
+  {
+   "key": "enable_std_charset",
+   "value": "Inclure les caractères standards"
+  },
+  {
+   "key": "boost_custom_label",
+   "value": "Augmenter prob. personnalisée (~"
+  },
+  {
+   "key": "click_change_weight",
+   "value": "Cliquer pour modifier le poids %"
+  },
+  {
+   "key": "boost_custom_help_title",
+   "value": "Augmenter la probabilité personnalisée"
+  },
+  {
+   "key": "boost_custom_help",
+   "value": "Augmente significativement la probabilité d'apparition de vos caractères personnalisés. Utile quand le pool de base est immense (ex. Unicode)."
+  },
+  {
+   "key": "must_include_label",
+   "value": "Caractères obligatoires"
+  },
+  {
+   "key": "must_include_help_title",
+   "value": "Caractères obligatoires"
+  },
+  {
+   "key": "must_include_help",
+   "value": "Garantit la présence de ces caractères dans le mot de passe final. Peut aussi servir de liste autorisée."
+  },
+  {
+   "key": "must_include_placeholder",
+   "value": "ex. @ö5"
+  },
+  {
+   "key": "forbidden_label",
+   "value": "Caractères interdits"
+  },
+  {
+   "key": "forbidden_help_title",
+   "value": "Caractères interdits"
+  },
+  {
+   "key": "forbidden_help",
+   "value": "Supprime des caractères spécifiques du pool, empêchant leur rejet par des services avec des contraintes strictes."
+  },
+  {
+   "key": "forbidden_placeholder",
+   "value": "ex. I1l0O"
+  },
+  {
+   "key": "remove_forbidden_dupe",
+   "value": "Supprimer les caractères présents dans 'Interdits'"
+  },
+  {
+   "key": "remove_include_dupe",
+   "value": "Supprimer les caractères présents dans 'Obligatoires'"
+  },
+  {
+   "key": "remove_duplicate",
+   "value": "Supprimer le doublon"
+  },
+  {
+   "key": "conflict_title",
+   "value": "Conflit détecté"
+  },
+  {
+   "key": "conflict_desc_pre",
+   "value": "Certains caractères apparaissent dans les deux champs « Obligatoires » et « Interdits ». C'est impossible à satisfaire ("
+  },
+  {
+   "key": "conflict_desc_post",
+   "value": ")."
+  },
+  {
+   "key": "import_failed",
+   "value": "Échec de l'importation : format JSON invalide"
+  },
+  {
+   "key": "history_title",
+   "value": "Historique"
+  },
+  {
+   "key": "hide_all",
+   "value": "Tout masquer"
+  },
+  {
+   "key": "show_all",
+   "value": "Tout afficher"
+  },
+  {
+   "key": "clear_history",
+   "value": "Effacer"
+  },
+  {
+   "key": "clear_history_confirm",
+   "value": "Effacer tout l'historique ? Les favoris seront conservés."
+  },
+  {
+   "key": "no_history",
+   "value": "Aucun historique."
+  },
+  {
+   "key": "no_history_sub",
+   "value": "Les mots de passe générés apparaîtront ici quand copiés."
+  },
+  {
+   "key": "copied_clipboard",
+   "value": "Copié dans le presse-papiers"
+  },
+  {
+   "key": "name_placeholder",
+   "value": "Nom"
+  },
+  {
+   "key": "stat_lowercase",
+   "value": "Minuscules"
+  },
+  {
+   "key": "stat_uppercase",
+   "value": "Majuscules"
+  },
+  {
+   "key": "stat_numbers",
+   "value": "Chiffres"
+  },
+  {
+   "key": "stat_emojis",
+   "value": "Emojis"
+  },
+  {
+   "key": "stat_symbols",
+   "value": "Symboles"
+  },
+  {
+   "key": "stat_bcrypt",
+   "value": "Bcrypt"
+  },
+  {
+   "key": "stat_compatibility",
+   "value": "Compatibilité"
+  },
+  {
+   "key": "bcrypt_compat_title",
+   "value": "Compatibilité Bcrypt"
+  },
+  {
+   "key": "bcrypt_compat_desc",
+   "value": "Bcrypt est un algorithme de hachage legacy courant avec une limite technique stricte : il ignore toute entrée dépassant 72 octets."
+  },
+  {
+   "key": "bcrypt_exceeded_title",
+   "value": "Limite d'octets dépassée"
+  },
+  {
+   "key": "bcrypt_exceeded_desc",
+   "value": "Vos caractères multi-octets complexes (emojis, symboles) ont dépassé la limite de 72 octets. Le site cible pourrait tronquer silencieusement le mot de passe."
+  },
+  {
+   "key": "set_to_72",
+   "value": "Limiter à 72 octets"
+  },
+  {
+   "key": "unicode_compat_title",
+   "value": "Compatibilité Unicode"
+  },
+  {
+   "key": "unicode_compat_desc",
+   "value": "Tous les backends ne supportent pas pleinement UTF-8. Les systèmes legacy peuvent remplacer ou rejeter des symboles complexes, réduisant la force du mot de passe."
+  },
+  {
+   "key": "compat_risk_title",
+   "value": "Risque de compatibilité détecté"
+  },
+  {
+   "key": "compat_risk_desc",
+   "value": "Votre jeu de caractères inclut des caractères Unicode complexes non supportés par tous les systèmes. Suivez les étapes dans la vérification de compatibilité Unicode ci-dessous."
+  },
+  {
+   "key": "goto_compat_check",
+   "value": "Aller à la vérification"
+  },
+  {
+   "key": "security_analysis",
+   "value": "Analyse de sécurité"
+  },
+  {
+   "key": "algorithm_zxcvbn",
+   "value": "Algorithme : zxcvbn"
+  },
+  {
+   "key": "zxcvbn_desc",
+   "value": "Conçu pour détecter les mots de passe facilement mémorisables en analysant les mots du dictionnaire, répétitions et patterns communs souvent manqués par les calculateurs d'entropie traditionnels."
+  },
+  {
+   "key": "zxcvbn_note",
+   "value": "Note : Cette analyse est moins pertinente pour les mots de passe purement aléatoires générés par cet outil."
+  },
+  {
+   "key": "warning",
+   "value": "Avertissement"
+  },
+  {
+   "key": "crack_offline_fast_label",
+   "value": "Fuite de données (Sécurité faible)"
+  },
+  {
+   "key": "crack_offline_fast_tooltip",
+   "value": "La base de données a fuité et l'algorithme de hachage (ex. MD5) est très rapide. L'attaquant teste 10 milliards de combinaisons par seconde."
+  },
+  {
+   "key": "crack_offline_slow_label",
+   "value": "Fuite de données (Sécurité forte)"
+  },
+  {
+   "key": "crack_offline_slow_tooltip",
+   "value": "La base de données a fuité, mais le mot de passe est protégé par un algorithme lent (ex. Bcrypt, Argon2). L'attaquant est limité à ~10 000 tests par seconde."
+  },
+  {
+   "key": "crack_unthrottled_label",
+   "value": "Tentatives de connexion (Illimitées)"
+  },
+  {
+   "key": "crack_unthrottled_tooltip",
+   "value": "Attaque en ligne : le formulaire de connexion n'a pas de protection contre les bots."
+  },
+  {
+   "key": "crack_throttled_label",
+   "value": "Tentatives de connexion (Limitées)"
+  },
+  {
+   "key": "crack_throttled_tooltip",
+   "value": "Attaque en ligne : le système bloque ou ralentit l'attaquant après quelques tentatives (rate limiting)."
+  },
+  {
+   "key": "size_utf8",
+   "value": "Taille (utf-8) :"
+  },
+  {
+   "key": "bytes_unit",
+   "value": "octets"
+  },
+  {
+   "key": "comb",
+   "value": "Comb. :"
+  },
+  {
+   "key": "entropy_label",
+   "value": "Entropie :"
+  },
+  {
+   "key": "security_strength",
+   "value": "Niveau de sécurité"
+  },
+  {
+   "key": "strength_very_weak",
+   "value": "Très Faible"
+  },
+  {
+   "key": "strength_weak",
+   "value": "Faible"
+  },
+  {
+   "key": "strength_medium",
+   "value": "Moyen"
+  },
+  {
+   "key": "strength_strong",
+   "value": "Fort"
+  },
+  {
+   "key": "strength_excellent",
+   "value": "Excellent"
+  },
+  {
+   "key": "strength_overkill",
+   "value": "Excessif"
+  },
+  {
+   "key": "strength_paranoiac",
+   "value": "Paranoïaque"
+  },
+  {
+   "key": "strength_absolute_demon",
+   "value": "Démon Absolu"
+  },
+  {
+   "key": "time_instantly",
+   "value": "Instantanément"
+  },
+  {
+   "key": "time_seconds",
+   "fn": [
+    [
+     null,
+     "undefined secondes"
+    ],
+    [
+     0,
+     "0 secondes"
+    ],
+    [
+     1,
+     "1 secondes"
+    ],
+    [
+     2,
+     "2 secondes"
+    ],
+    [
+     3,
+     "3 secondes"
+    ],
+    [
+     5,
+     "5 secondes"
+    ],
+    [
+     10,
+     "10 secondes"
+    ],
+    [
+     59,
+     "59 secondes"
+    ],
+    [
+     100,
+     "100 secondes"
+    ],
+    [
+     1000,
+     "1000 secondes"
+    ]
+   ]
+  },
+  {
+   "key": "time_minutes",
+   "fn": [
+    [
+     null,
+     "undefined minutes"
+    ],
+    [
+     0,
+     "0 minutes"
+    ],
+    [
+     1,
+     "1 minutes"
+    ],
+    [
+     2,
+     "2 minutes"
+    ],
+    [
+     3,
+     "3 minutes"
+    ],
+    [
+     5,
+     "5 minutes"
+    ],
+    [
+     10,
+     "10 minutes"
+    ],
+    [
+     59,
+     "59 minutes"
+    ],
+    [
+     100,
+     "100 minutes"
+    ],
+    [
+     1000,
+     "1000 minutes"
+    ]
+   ]
+  },
+  {
+   "key": "time_hours",
+   "fn": [
+    [
+     null,
+     "undefined heures"
+    ],
+    [
+     0,
+     "0 heures"
+    ],
+    [
+     1,
+     "1 heures"
+    ],
+    [
+     2,
+     "2 heures"
+    ],
+    [
+     3,
+     "3 heures"
+    ],
+    [
+     5,
+     "5 heures"
+    ],
+    [
+     10,
+     "10 heures"
+    ],
+    [
+     59,
+     "59 heures"
+    ],
+    [
+     100,
+     "100 heures"
+    ],
+    [
+     1000,
+     "1000 heures"
+    ]
+   ]
+  },
+  {
+   "key": "time_days",
+   "fn": [
+    [
+     null,
+     "undefined jours"
+    ],
+    [
+     0,
+     "0 jours"
+    ],
+    [
+     1,
+     "1 jours"
+    ],
+    [
+     2,
+     "2 jours"
+    ],
+    [
+     3,
+     "3 jours"
+    ],
+    [
+     5,
+     "5 jours"
+    ],
+    [
+     10,
+     "10 jours"
+    ],
+    [
+     59,
+     "59 jours"
+    ],
+    [
+     100,
+     "100 jours"
+    ],
+    [
+     1000,
+     "1000 jours"
+    ]
+   ]
+  },
+  {
+   "key": "time_years",
+   "fn": [
+    [
+     null,
+     "undefined ans"
+    ],
+    [
+     0,
+     "0 ans"
+    ],
+    [
+     1,
+     "1 ans"
+    ],
+    [
+     2,
+     "2 ans"
+    ],
+    [
+     3,
+     "3 ans"
+    ],
+    [
+     5,
+     "5 ans"
+    ],
+    [
+     10,
+     "10 ans"
+    ],
+    [
+     59,
+     "59 ans"
+    ],
+    [
+     100,
+     "100 ans"
+    ],
+    [
+     1000,
+     "1000 ans"
+    ]
+   ]
+  },
+  {
+   "key": "time_centuries",
+   "value": "Des siècles"
+  },
+  {
+   "key": "time_millennia",
+   "value": "Des millénaires"
+  },
+  {
+   "key": "time_millions_years",
+   "value": "Des millions d'années"
+  },
+  {
+   "key": "time_billions_years",
+   "value": "Des milliards d'années"
+  },
+  {
+   "key": "time_universe_age",
+   "value": "Âge de l'univers"
+  },
+  {
+   "key": "unicode_check_title",
+   "value": "Vérification de compatibilité Unicode"
+  },
+  {
+   "key": "unicode_check_sub",
+   "value": "Testez si votre service gère correctement les caractères rares"
+  },
+  {
+   "key": "lockout_warning_title",
+   "value": "Avertissement : Risque de blocage de compte"
+  },
+  {
+   "key": "lockout_warning_desc",
+   "value": "Assurez-vous d'avoir toujours des options de récupération de compte (numéro de téléphone, email de secours). Si le mot de passe Unicode n'est pas supporté lors de la connexion, il sera considéré comme perdu et il deviendra impossible de se reconnecter."
+  },
+  {
+   "key": "step1_title",
+   "value": "Créer un compte ou changer de mot de passe"
+  },
+  {
+   "key": "step1_desc",
+   "value": "Utilisez ce mot de passe pour créer un nouveau compte ou modifier votre mot de passe actuel."
+  },
+  {
+   "key": "step2_title",
+   "value": "Se déconnecter et se reconnecter"
+  },
+  {
+   "key": "step2_desc",
+   "value": "Déconnectez-vous, puis tentez de vous reconnecter avec le même mot de passe."
+  },
+  {
+   "key": "step3_title",
+   "value": "Vérifier que ces variantes sont refusées"
+  },
+  {
+   "key": "step3_desc",
+   "value": "Ces deux mots de passe doivent être rejetés par le système. S'ils sont acceptés, le service ne gère pas l'Unicode correctement."
+  },
+  {
+   "key": "compat_confirmed",
+   "value": "Si les 3 étapes réussissent, votre système est compatible Unicode, vous pouvez utiliser des mots de passe contenant des caractères rares en toute sécurité."
+  },
+  {
+   "key": "field1_label",
+   "value": "Mot de passe Unicode"
+  },
+  {
+   "key": "field1_status",
+   "value": "✅ UTF-8 valide"
+  },
+  {
+   "key": "field2_label",
+   "value": "Avec U+FFFD (caractère de remplacement)"
+  },
+  {
+   "key": "field2_status",
+   "value": "❌ Contient � (U+FFFD)"
+  },
+  {
+   "key": "field3_label",
+   "value": "Sans suffixe Unicode"
+  },
+  {
+   "key": "field3_status",
+   "value": "❌ Caractère requis manquant"
+  }
+ ],
+ "en": [
+  {
+   "key": "app_subtitle",
+   "value": "Premium Password Generator"
+  },
+  {
+   "key": "tab_config",
+   "value": "Configuration"
+  },
+  {
+   "key": "tab_history",
+   "value": "History"
+  },
+  {
+   "key": "menu_lang",
+   "value": "Language"
+  },
+  {
+   "key": "menu_source_code",
+   "value": "Source Code"
+  },
+  {
+   "key": "menu_about",
+   "value": "About"
+  },
+  {
+   "key": "about_title",
+   "value": "About"
+  },
+  {
+   "key": "about_close",
+   "value": "Close"
+  },
+  {
+   "key": "about_desc",
+   "value": "UnknownSecret generates cryptographically secure passwords via window.crypto.getRandomValues(). Supports ASCII characters, extended Unicode, emojis and more than 60 languages."
+  },
+  {
+   "key": "stop_inspecting",
+   "value": "Stop Inspecting"
+  },
+  {
+   "key": "hide",
+   "value": "Hide"
+  },
+  {
+   "key": "show",
+   "value": "Show"
+  },
+  {
+   "key": "regenerate",
+   "value": "Regenerate"
+  },
+  {
+   "key": "inspect_characters",
+   "value": "Inspect Characters"
+  },
+  {
+   "key": "copy_password",
+   "value": "Copy Password"
+  },
+  {
+   "key": "copied",
+   "value": "Copied!"
+  },
+  {
+   "key": "toggle_statistics",
+   "value": "Toggle Statistics"
+  },
+  {
+   "key": "custom_configurations",
+   "value": "Custom Configurations"
+  },
+  {
+   "key": "preset_name_placeholder",
+   "value": "Configuration name..."
+  },
+  {
+   "key": "drop_json_import",
+   "value": "Drop JSON file to import"
+  },
+  {
+   "key": "presets_added_to_list",
+   "value": "Presets will be added to your list"
+  },
+  {
+   "key": "clear",
+   "value": "Clear"
+  },
+  {
+   "key": "sure",
+   "value": "Sure?"
+  },
+  {
+   "key": "really",
+   "value": "REALLY?"
+  },
+  {
+   "key": "save_current",
+   "value": "Save Current"
+  },
+  {
+   "key": "hold_shift_pre",
+   "value": "Hold "
+  },
+  {
+   "key": "hold_shift_post",
+   "value": " to delete individual presets"
+  },
+  {
+   "key": "import_presets_title",
+   "value": "Import Presets"
+  },
+  {
+   "key": "export_presets_title",
+   "value": "Export Presets"
+  },
+  {
+   "key": "default_configurations",
+   "value": "Default Configurations"
+  },
+  {
+   "key": "duplicate_presets_title",
+   "value": "Duplicate Presets Found"
+  },
+  {
+   "key": "duplicate_presets_exist",
+   "value": "The following presets already exist:"
+  },
+  {
+   "key": "new_presets_added_n",
+   "fn": [
+    [
+     null,
+     "undefined new preset will be added regardless."
+    ],
+    [
+     0,
+     "0 new preset will be added regardless."
+    ],
+    [
+     1,
+     "1 new preset will be added regardless."
+    ],
+    [
+     2,
+     "2 new presets will be added regardless."
+    ],
+    [
+     3,
+     "3 new presets will be added regardless."
+    ],
+    [
+     5,
+     "5 new presets will be added regardless."
+    ],
+    [
+     10,
+     "10 new presets will be added regardless."
+    ],
+    [
+     59,
+     "59 new presets will be added regardless."
+    ],
+    [
+     100,
+     "100 new presets will be added regardless."
+    ],
+    [
+     1000,
+     "1000 new presets will be added regardless."
+    ]
+   ]
+  },
+  {
+   "key": "overwrite",
+   "value": "Overwrite"
+  },
+  {
+   "key": "skip_duplicates",
+   "value": "Skip Duplicates"
+  },
+  {
+   "key": "confirm_save",
+   "value": "Confirm Save"
+  },
+  {
+   "key": "cancel_save",
+   "value": "Cancel"
+  },
+  {
+   "key": "delete_preset_title",
+   "value": "Delete preset"
+  },
+  {
+   "key": "configuration",
+   "value": "Configuration"
+  },
+  {
+   "key": "reset_config",
+   "value": "Reset"
+  },
+  {
+   "key": "reset_config_title",
+   "value": "Reset to default configuration"
+  },
+  {
+   "key": "password_length",
+   "value": "Password Length"
+  },
+  {
+   "key": "click_edit_length",
+   "value": "Click to edit length"
+  },
+  {
+   "key": "click_edit_max",
+   "value": "Click to edit max limit"
+  },
+  {
+   "key": "charset_title",
+   "value": "Character Set"
+  },
+  {
+   "key": "lowercase",
+   "value": "Lowercase"
+  },
+  {
+   "key": "uppercase",
+   "value": "Uppercase"
+  },
+  {
+   "key": "numbers",
+   "value": "Numbers"
+  },
+  {
+   "key": "basic_symbols",
+   "value": "Basic Symbols"
+  },
+  {
+   "key": "advanced_symbols",
+   "value": "Advanced Symbols"
+  },
+  {
+   "key": "set_title_ascii_extended",
+   "value": "ASCII Extended"
+  },
+  {
+   "key": "set_title_symbols_set",
+   "value": "With Symbols"
+  },
+  {
+   "key": "set_title_active_languages",
+   "value": "Active Languages"
+  },
+  {
+   "key": "set_title_emojis",
+   "value": "With Emojis"
+  },
+  {
+   "key": "set_title_all_unicode",
+   "value": "All Unicode"
+  },
+  {
+   "key": "set_desc_ascii_extended",
+   "value": "+ More symbols (Latin Extended A & B (U+0100-024F))"
+  },
+  {
+   "key": "set_desc_symbols_set",
+   "value": "+ Arrows, Math, Currency (→∑€...)"
+  },
+  {
+   "key": "set_desc_active_languages",
+   "value": "+ Greek, Cyrillic, Hebrew, Arabic (αБא...)"
+  },
+  {
+   "key": "set_desc_emojis",
+   "value": "+ Emojis (🎉🔥💻...)"
+  },
+  {
+   "key": "set_desc_all_unicode",
+   "value": "+ Full BMP (CJK, Technical...)"
+  },
+  {
+   "key": "charset_characters",
+   "value": "characters"
+  },
+  {
+   "key": "included_by",
+   "value": "Included by"
+  },
+  {
+   "key": "options_title",
+   "value": "Options"
+  },
+  {
+   "key": "randomize_length_label",
+   "value": "Randomize Length (down to -"
+  },
+  {
+   "key": "click_change_deviation",
+   "value": "Click to change deviation %"
+  },
+  {
+   "key": "randomize_length_help_title",
+   "value": "Randomize Length"
+  },
+  {
+   "key": "randomize_length_help",
+   "value": "Obfuscates usage patterns by slightly randomizing the password length. Useful against white-box attacks (where the attacker knows you use this tool) or to avoid predictable fixed-length patterns."
+  },
+  {
+   "key": "ensure_compat_label",
+   "value": "Ensure Compatibility"
+  },
+  {
+   "key": "ensure_compat_help_title",
+   "value": "Ensure Compatibility"
+  },
+  {
+   "key": "ensure_compat_help",
+   "value": "Restricts the character set to ensure at least one character from each active character block (lowercase, uppercase, numbers, symbols) is present in the generated password."
+  },
+  {
+   "key": "compat_desc",
+   "value": "Guarantees at least one character from each active character set option."
+  },
+  {
+   "key": "advanced_title",
+   "value": "Advanced"
+  },
+  {
+   "key": "post_quantum_label",
+   "value": "Post-Quantum Strength"
+  },
+  {
+   "key": "post_quantum_help_title",
+   "value": "Post-Quantum Strength"
+  },
+  {
+   "key": "post_quantum_help",
+   "value": "Estimates security against future quantum attacks. Since Grover's algorithm effectively halves the bit strength (square root of the search space), we divide the entropy by 2 to measure post-quantum resilience."
+  },
+  {
+   "key": "post_quantum_desc",
+   "value": "Simulates Grover's algorithm impact: effective entropy is halved (N/2)."
+  },
+  {
+   "key": "guarantee_ascii_label",
+   "value": "Guarantee ASCII (>="
+  },
+  {
+   "key": "click_change_ascii",
+   "value": "Click to change min ASCII %"
+  },
+  {
+   "key": "custom_charset_label",
+   "value": "Custom Charset"
+  },
+  {
+   "key": "custom_charset_desc",
+   "value": "The password will only consist of the following characters:"
+  },
+  {
+   "key": "add_chars_label",
+   "value": "Add characters to the charset"
+  },
+  {
+   "key": "add_chars_desc",
+   "value": "I add the following characters to the passwords:"
+  },
+  {
+   "key": "custom_charset_help_title",
+   "value": "Custom Charset"
+  },
+  {
+   "key": "custom_charset_help",
+   "value": "Enables precise control over the allowed characters for specific requirements."
+  },
+  {
+   "key": "add_chars_help_title",
+   "value": "Add Characters"
+  },
+  {
+   "key": "add_chars_help",
+   "value": "Manually injects specific characters into the generation pool."
+  },
+  {
+   "key": "custom_charset_placeholder",
+   "value": "Add characters (e.g. ñçµ...)"
+  },
+  {
+   "key": "enable_std_charset",
+   "value": "Include standard characters"
+  },
+  {
+   "key": "boost_custom_label",
+   "value": "Boost Custom Prob. (~"
+  },
+  {
+   "key": "click_change_weight",
+   "value": "Click to change weight %"
+  },
+  {
+   "key": "boost_custom_help_title",
+   "value": "Boost Custom Probability"
+  },
+  {
+   "key": "boost_custom_help",
+   "value": "Significantly increases the probability of your custom characters appearing. Useful when the base pool is huge (e.g., Unicode), ensuring your additions aren't statistically drowned out."
+  },
+  {
+   "key": "must_include_label",
+   "value": "Must Include Characters"
+  },
+  {
+   "key": "must_include_help_title",
+   "value": "Must Include Characters"
+  },
+  {
+   "key": "must_include_help",
+   "value": "Guarantees these specific characters appear in the final password. Can also be used as an 'Allowed List' by selecting Alphanumeric mode and pasting accepted symbols here."
+  },
+  {
+   "key": "must_include_placeholder",
+   "value": "e.g. @ö5"
+  },
+  {
+   "key": "forbidden_label",
+   "value": "Forbidden Characters"
+  },
+  {
+   "key": "forbidden_help_title",
+   "value": "Forbidden Characters"
+  },
+  {
+   "key": "forbidden_help",
+   "value": "Removes specific characters from the pool, preventing rejection by services with strict character constraints."
+  },
+  {
+   "key": "forbidden_placeholder",
+   "value": "e.g. I1l0O"
+  },
+  {
+   "key": "remove_forbidden_dupe",
+   "value": "Remove characters that are also in 'Forbidden'"
+  },
+  {
+   "key": "remove_include_dupe",
+   "value": "Remove characters that are also in 'Must Include'"
+  },
+  {
+   "key": "remove_duplicate",
+   "value": "Remove Duplicate"
+  },
+  {
+   "key": "conflict_title",
+   "value": "Conflict Detected"
+  },
+  {
+   "key": "conflict_desc_pre",
+   "value": "Some characters appear in both \"Must Include\" and \"Forbidden\" fields. This is impossible to satisfy ("
+  },
+  {
+   "key": "conflict_desc_post",
+   "value": ")."
+  },
+  {
+   "key": "import_failed",
+   "value": "Failed to import presets: Invalid JSON format"
+  },
+  {
+   "key": "history_title",
+   "value": "History"
+  },
+  {
+   "key": "hide_all",
+   "value": "Hide all"
+  },
+  {
+   "key": "show_all",
+   "value": "Show all"
+  },
+  {
+   "key": "clear_history",
+   "value": "Clear"
+  },
+  {
+   "key": "clear_history_confirm",
+   "value": "Clear all history? Favorites will be kept."
+  },
+  {
+   "key": "no_history",
+   "value": "No history yet."
+  },
+  {
+   "key": "no_history_sub",
+   "value": "Generated passwords will appear here when copied."
+  },
+  {
+   "key": "copied_clipboard",
+   "value": "Copied to clipboard"
+  },
+  {
+   "key": "name_placeholder",
+   "value": "Name"
+  },
+  {
+   "key": "stat_lowercase",
+   "value": "Lowercase"
+  },
+  {
+   "key": "stat_uppercase",
+   "value": "Uppercase"
+  },
+  {
+   "key": "stat_numbers",
+   "value": "Numbers"
+  },
+  {
+   "key": "stat_emojis",
+   "value": "Emojis"
+  },
+  {
+   "key": "stat_symbols",
+   "value": "Symbols"
+  },
+  {
+   "key": "stat_bcrypt",
+   "value": "Bcrypt"
+  },
+  {
+   "key": "stat_compatibility",
+   "value": "Compatibility"
+  },
+  {
+   "key": "bcrypt_compat_title",
+   "value": "Bcrypt Compatibility"
+  },
+  {
+   "key": "bcrypt_compat_desc",
+   "value": "Bcrypt is a common legacy password hashing algorithm with a strict technical limit: it ignores any input beyond 72 bytes."
+  },
+  {
+   "key": "bcrypt_exceeded_title",
+   "value": "Byte-Size Exceeded"
+  },
+  {
+   "key": "bcrypt_exceeded_desc",
+   "value": "Because you are using complex multi-byte characters (like emojis or symbols), your generated password has exceeded this 72-byte limit. It may be silently truncated by the target website."
+  },
+  {
+   "key": "set_to_72",
+   "value": "Set to 72 Bytes"
+  },
+  {
+   "key": "unicode_compat_title",
+   "value": "Unicode Compatibility"
+  },
+  {
+   "key": "unicode_compat_desc",
+   "value": "Not all backends fully support UTF-8. Legacy systems might replace or reject complex symbols, reducing password strength."
+  },
+  {
+   "key": "compat_risk_title",
+   "value": "Compatibility Risk Detected"
+  },
+  {
+   "key": "compat_risk_desc",
+   "value": "Your active charset includes complex Unicode characters that may not be supported by all systems. Please follow the steps in the Unicode Compatibility Check card below."
+  },
+  {
+   "key": "goto_compat_check",
+   "value": "Go to Compatibility Check"
+  },
+  {
+   "key": "security_analysis",
+   "value": "Security Analysis"
+  },
+  {
+   "key": "algorithm_zxcvbn",
+   "value": "Algorithm: zxcvbn"
+  },
+  {
+   "key": "zxcvbn_desc",
+   "value": "Specifically designed to detect human-friendly passwords by analyzing dictionary words, repetitions, and common patterns often missed by traditional entropy calculators."
+  },
+  {
+   "key": "zxcvbn_note",
+   "value": "Note: This analysis is less relevant for purely random passwords generated by this tool."
+  },
+  {
+   "key": "warning",
+   "value": "Warning"
+  },
+  {
+   "key": "crack_offline_fast_label",
+   "value": "Data Breach (Weak Security)"
+  },
+  {
+   "key": "crack_offline_fast_tooltip",
+   "value": "The database leaked and the hashing algorithm (e.g., MD5) is very fast to compute. The attacker uses hardware to test 10 billion combinations per second."
+  },
+  {
+   "key": "crack_offline_slow_label",
+   "value": "Data Breach (Strong Security)"
+  },
+  {
+   "key": "crack_offline_slow_tooltip",
+   "value": "The database leaked, but the password is defended by a slow algorithm (e.g., Bcrypt, Argon2). The attacker is limited to about 10,000 tests per second."
+  },
+  {
+   "key": "crack_unthrottled_label",
+   "value": "Login Attempts (Unlimited)"
+  },
+  {
+   "key": "crack_unthrottled_tooltip",
+   "value": "Online attack: the login form has no protection against bots. The attacker tests passwords as fast as the network allows."
+  },
+  {
+   "key": "crack_throttled_label",
+   "value": "Login Attempts (With Max Attempts)"
+  },
+  {
+   "key": "crack_throttled_tooltip",
+   "value": "Online attack: the login page has a security system that blocks or slows down the attacker after a few failed tries (rate limiting, max attempts)."
+  },
+  {
+   "key": "size_utf8",
+   "value": "Size (utf-8):"
+  },
+  {
+   "key": "bytes_unit",
+   "value": "bytes"
+  },
+  {
+   "key": "comb",
+   "value": "Comb:"
+  },
+  {
+   "key": "entropy_label",
+   "value": "Entropy:"
+  },
+  {
+   "key": "security_strength",
+   "value": "Security Strength"
+  },
+  {
+   "key": "strength_very_weak",
+   "value": "Very Weak"
+  },
+  {
+   "key": "strength_weak",
+   "value": "Weak"
+  },
+  {
+   "key": "strength_medium",
+   "value": "Medium"
+  },
+  {
+   "key": "strength_strong",
+   "value": "Strong"
+  },
+  {
+   "key": "strength_excellent",
+   "value": "Excellent"
+  },
+  {
+   "key": "strength_overkill",
+   "value": "Overkill"
+  },
+  {
+   "key": "strength_paranoiac",
+   "value": "Paranoiac"
+  },
+  {
+   "key": "strength_absolute_demon",
+   "value": "Absolute Demon"
+  },
+  {
+   "key": "time_instantly",
+   "value": "Instantly"
+  },
+  {
+   "key": "time_seconds",
+   "fn": [
+    [
+     null,
+     "undefined seconds"
+    ],
+    [
+     0,
+     "0 seconds"
+    ],
+    [
+     1,
+     "1 seconds"
+    ],
+    [
+     2,
+     "2 seconds"
+    ],
+    [
+     3,
+     "3 seconds"
+    ],
+    [
+     5,
+     "5 seconds"
+    ],
+    [
+     10,
+     "10 seconds"
+    ],
+    [
+     59,
+     "59 seconds"
+    ],
+    [
+     100,
+     "100 seconds"
+    ],
+    [
+     1000,
+     "1000 seconds"
+    ]
+   ]
+  },
+  {
+   "key": "time_minutes",
+   "fn": [
+    [
+     null,
+     "undefined minutes"
+    ],
+    [
+     0,
+     "0 minutes"
+    ],
+    [
+     1,
+     "1 minutes"
+    ],
+    [
+     2,
+     "2 minutes"
+    ],
+    [
+     3,
+     "3 minutes"
+    ],
+    [
+     5,
+     "5 minutes"
+    ],
+    [
+     10,
+     "10 minutes"
+    ],
+    [
+     59,
+     "59 minutes"
+    ],
+    [
+     100,
+     "100 minutes"
+    ],
+    [
+     1000,
+     "1000 minutes"
+    ]
+   ]
+  },
+  {
+   "key": "time_hours",
+   "fn": [
+    [
+     null,
+     "undefined hours"
+    ],
+    [
+     0,
+     "0 hours"
+    ],
+    [
+     1,
+     "1 hours"
+    ],
+    [
+     2,
+     "2 hours"
+    ],
+    [
+     3,
+     "3 hours"
+    ],
+    [
+     5,
+     "5 hours"
+    ],
+    [
+     10,
+     "10 hours"
+    ],
+    [
+     59,
+     "59 hours"
+    ],
+    [
+     100,
+     "100 hours"
+    ],
+    [
+     1000,
+     "1000 hours"
+    ]
+   ]
+  },
+  {
+   "key": "time_days",
+   "fn": [
+    [
+     null,
+     "undefined days"
+    ],
+    [
+     0,
+     "0 days"
+    ],
+    [
+     1,
+     "1 days"
+    ],
+    [
+     2,
+     "2 days"
+    ],
+    [
+     3,
+     "3 days"
+    ],
+    [
+     5,
+     "5 days"
+    ],
+    [
+     10,
+     "10 days"
+    ],
+    [
+     59,
+     "59 days"
+    ],
+    [
+     100,
+     "100 days"
+    ],
+    [
+     1000,
+     "1000 days"
+    ]
+   ]
+  },
+  {
+   "key": "time_years",
+   "fn": [
+    [
+     null,
+     "undefined years"
+    ],
+    [
+     0,
+     "0 years"
+    ],
+    [
+     1,
+     "1 years"
+    ],
+    [
+     2,
+     "2 years"
+    ],
+    [
+     3,
+     "3 years"
+    ],
+    [
+     5,
+     "5 years"
+    ],
+    [
+     10,
+     "10 years"
+    ],
+    [
+     59,
+     "59 years"
+    ],
+    [
+     100,
+     "100 years"
+    ],
+    [
+     1000,
+     "1000 years"
+    ]
+   ]
+  },
+  {
+   "key": "time_centuries",
+   "value": "Centuries"
+  },
+  {
+   "key": "time_millennia",
+   "value": "Millennia"
+  },
+  {
+   "key": "time_millions_years",
+   "value": "Millions of years"
+  },
+  {
+   "key": "time_billions_years",
+   "value": "Billions of years"
+  },
+  {
+   "key": "time_universe_age",
+   "value": "Age of the Universe"
+  },
+  {
+   "key": "unicode_check_title",
+   "value": "Unicode Compatibility Check"
+  },
+  {
+   "key": "unicode_check_sub",
+   "value": "Test whether your service correctly handles rare characters"
+  },
+  {
+   "key": "lockout_warning_title",
+   "value": "Warning: Risk of Account Lockout"
+  },
+  {
+   "key": "lockout_warning_desc",
+   "value": "Make sure you always have account recovery options (phone number, extra info, backup email). If the Unicode password is not supported during login, you can consider the password lost and it becomes impossible to log back into the account."
+  },
+  {
+   "key": "step1_title",
+   "value": "Create an account or change your password"
+  },
+  {
+   "key": "step1_desc",
+   "value": "Use this password to create a new account or update your current password."
+  },
+  {
+   "key": "step2_title",
+   "value": "Log out and log back in"
+  },
+  {
+   "key": "step2_desc",
+   "value": "Log out, then try to log back in using the same password."
+  },
+  {
+   "key": "step3_title",
+   "value": "Verify these variants are rejected"
+  },
+  {
+   "key": "step3_desc",
+   "value": "Both passwords below must be refused by the system. If either is accepted, the service does not handle Unicode correctly."
+  },
+  {
+   "key": "compat_confirmed",
+   "value": "If all 3 steps pass, your system is Unicode compatible \u2014 you can safely use passwords containing rare characters."
+  },
+  {
+   "key": "field1_label",
+   "value": "Unicode Password"
+  },
+  {
+   "key": "field1_status",
+   "value": "✅ Valid UTF-8"
+  },
+  {
+   "key": "field2_label",
+   "value": "With U+FFFD (replacement char)"
+  },
+  {
+   "key": "field2_status",
+   "value": "❌ Contains � (U+FFFD)"
+  },
+  {
+   "key": "field3_label",
+   "value": "Without Unicode suffix"
+  },
+  {
+   "key": "field3_status",
+   "value": "❌ Missing required char"
+  }
+ ]
+}

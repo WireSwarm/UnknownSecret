@@ -1,5 +1,5 @@
 // Rôle : pièces fidèles à l'origine du panneau Configuration (interrupteur, case, champ, curseur, popover d'aide), assemblées par `config-panel.tsx`.
-// Contrainte : mêmes structures DOM et mêmes comportements que `legacy/src/components/ui/` et `CheckboxOption` ; styles par les classes `cfg-*` de `src/app/styles.css` ; ajout permis : atteignables au clavier.
+// Contrainte : mêmes structures DOM et mêmes comportements que l'origine (`origin/main`, v1.0.2, `1c6a2d4`), `components/ui/` et `CheckboxOption` ; styles par les classes `cfg-*` de `src/app/styles.css` ; ajout permis : atteignables au clavier.
 import {
   type ChangeEvent,
   type CSSProperties,
