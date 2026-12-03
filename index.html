@@ -1,23 +1,22 @@
 <!doctype html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="darkreader-lock">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="color-scheme" content="dark">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans&family=Noto+Sans+Math&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap"
-    rel="stylesheet">
-  <title>UnknownSecret</title>
-</head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>UnknownSecret</title>
+    <link rel="icon" type="image/svg+xml" href="/src/app/logo-mark.svg" />
+    <meta name="darkreader-lock" />
+    <!-- Écran de démarrage : peint avant le bundle, même fond que l'application (valeurs de styles.css). -->
+    <style>
+      #splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: oklch(98% 0.005 250); }
+      @media (prefers-color-scheme: dark) { #splash { background: oklch(20% 0.014 250); } }
+      #splash img { height: 9rem; max-width: 70vw; }
+    </style>
+  </head>
+  <body>
+    <div id="splash"><img src="/src/app/logo-mark.svg" alt="UnknownSecret" /></div>
+    <div id="root"></div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
 </html>
